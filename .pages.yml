@@ -39,7 +39,7 @@ content:
       - { name: automatico, type: boolean, hidden: true }
       - { name: impronta, type: string, hidden: true }
   - name: spunti
-    label: Radar degli spunti (solo per te)
+    label: Radar degli spunti (non va sul sito)
     type: file
     path: src/data/spunti.json
     fields:
