@@ -1,8 +1,8 @@
 name: Notizie automatiche
 on:
   schedule:
-    # Orari UTC. Ogni mezz'ora dalle 11 alle 23 circa in Italia, più due giri al mattino.
-    - cron: '7,37 10-22 * * *'
+    # Orari UTC. Ogni quarto d'ora dalle 11 alle 23 circa in Italia, più due giri al mattino.
+    - cron: '4,19,34,49 10-22 * * *'
     - cron: '7 5,8 * * *'
   workflow_dispatch:
 permissions:
