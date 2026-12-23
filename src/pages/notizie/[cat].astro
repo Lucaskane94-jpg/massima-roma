@@ -1,0 +1,5 @@
+---
+import Elenco from '../../components/Elenco.astro'; import { CAT } from '../../lib/dati';
+export const getStaticPaths = () => Object.keys(CAT).map((cat) => ({ params: { cat } }));
+---
+<Elenco cat={Astro.params.cat} />

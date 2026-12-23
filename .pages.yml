@@ -1,0 +1,54 @@
+media:
+  input: public/immagini
+  output: /immagini
+content:
+  - name: articoli
+    label: Articoli
+    type: collection
+    path: src/content/articoli
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      fields: [titolo, categoria, bozza, data]
+      primary: titolo
+      sort: [data, titolo]
+      default: { sort: data, order: desc }
+    fields:
+      - { name: titolo, label: Titolo, type: string, required: true, description: 'Meglio sotto i 70 caratteri, con il nome della squadra o del giocatore all''inizio' }
+      - { name: titoloSeo, label: Titolo per Google (facoltativo), type: string }
+      - { name: sommario, label: Sommario, type: text, required: true, description: 'È il testo che appare su Google. Circa 150 caratteri' }
+      - name: categoria
+        label: Categoria
+        type: select
+        required: true
+        options:
+          values:
+            - { value: serie-a, label: Serie A }
+            - { value: eurocup, label: EuroCup }
+            - { value: analisi, label: Analisi }
+            - { value: mercato, label: Mercato }
+            - { value: club, label: Club }
+            - { value: tifosi, label: Tifosi }
+      - { name: data, label: Data e ora, type: date, required: true, options: { time: true, format: "yyyy-MM-dd'T'HH:mm:ssXXX" } }
+      - { name: aggiornato, label: Ultimo aggiornamento, type: date, options: { time: true, format: "yyyy-MM-dd'T'HH:mm:ssXXX" } }
+      - { name: bozza, label: 'Bozza (se acceso, non si vede sul sito)', type: boolean, default: false }
+      - { name: immagine, label: 'Immagine (vuoto: la crea il sito)', type: image }
+      - { name: fonti, label: Fonti, type: object, list: true, fields: [ { name: nome, label: Nome, type: string }, { name: link, label: Link, type: string } ] }
+      - { name: body, label: Testo, type: rich-text }
+      - { name: tipo, type: string, hidden: true }
+      - { name: partita, type: string, hidden: true }
+      - { name: automatico, type: boolean, hidden: true }
+      - { name: impronta, type: string, hidden: true }
+  - name: spunti
+    label: Radar degli spunti (solo per te)
+    type: file
+    path: src/data/spunti.json
+    fields:
+      - name: spunti
+        label: Titoli usciti altrove
+        type: object
+        list: true
+        fields:
+          - { name: titolo, label: Titolo, type: string }
+          - { name: fonte, label: Fonte, type: string }
+          - { name: data, label: Uscito il, type: string }
+          - { name: link, label: Link, type: string }

@@ -1,0 +1,1 @@
+export const GET = ({ site }) => new Response(`User-agent: *\nAllow: /\n\nSitemap: ${new URL('/sitemap-index.xml', site).href}\nSitemap: ${new URL('/news-sitemap.xml', site).href}\n`, { headers: { 'content-type': 'text/plain' } });

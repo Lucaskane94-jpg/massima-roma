@@ -1,0 +1,8 @@
+---
+const { nome, b, noi } = Astro.props; import { slugGiocatore } from '../lib/dati';
+const R = b.righe.filter((r: any) => r.min > 0), t = b.tot;
+---
+<div class="card c12"><h3>{nome}</h3><div class="scorri"><table>
+<thead><tr><th>Giocatore</th><th>Min</th><th>Punti</th><th>Da 2</th><th>Da 3</th><th>Liberi</th><th>Rimb.</th><th>Assist</th><th>Rec.</th><th>Perse</th><th>Val.</th></tr></thead>
+<tbody>{R.map((r: any) => <tr><td>{noi ? <a href={`/squadra/${slugGiocatore(r.nome)}/`}>{r.nome}</a> : r.nome}</td><td>{r.min}</td><td><b>{r.pt}</b></td><td>{r.t2.join('/')}</td><td>{r.t3.join('/')}</td><td>{r.tl.join('/')}</td><td>{r.rimb}</td><td>{r.ass}</td><td>{r.rec}</td><td>{r.perse}</td><td>{r.val}</td></tr>)}
+<tr class="soglia"><td><b>Totale</b></td><td></td><td><b>{t.pt}</b></td><td>{t.t2.join('/')}</td><td>{t.t3.join('/')}</td><td>{t.tl.join('/')}</td><td>{t.rimb}</td><td>{t.ass}</td><td>{t.rec}</td><td>{t.perse}</td><td>{t.val}</td></tr></tbody></table></div></div>

@@ -1,0 +1,4 @@
+---
+import Base from './Base.astro'; const { titolo, h1, descrizione, sommario, percorso, noindex, schema } = Astro.props;
+---
+<Base titolo={titolo} descrizione={descrizione} briciole={[[h1, percorso]]} noindex={noindex} schema={schema}><div class="art"><header><h1>{h1}</h1><p class="somm">{sommario}</p></header><div class="corpo"><slot /></div></div></Base>

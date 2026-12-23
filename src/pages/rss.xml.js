@@ -1,0 +1,2 @@
+import rss from '@astrojs/rss'; import { articoli, SITO, CAT } from '../lib/dati';
+export async function GET(c) { return rss({ title: SITO.nome, description: SITO.descrizione, site: c.site, customData: '<language>it-it</language>', items: (await articoli()).slice(0, 40).map((a) => ({ title: a.data.titolo, description: a.data.sommario, pubDate: a.data.data, link: `/articoli/${a.id}/`, categories: [CAT[a.data.categoria].nome] })) }); }

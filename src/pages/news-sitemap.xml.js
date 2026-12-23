@@ -1,0 +1,4 @@
+// Mappa per Google News: solo gli articoli delle ultime 48 ore, come chiede Google.
+import { articoli, SITO } from '../lib/dati'; const x = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+export async function GET({ site }) { const v = (await articoli()).filter((a) => Date.now() - a.data.data.getTime() < 48 * 36e5);
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">${v.map((a) => `\n<url><loc>${new URL(`/articoli/${a.id}/`, site).href}</loc><news:news><news:publication><news:name>${x(SITO.nome)}</news:name><news:language>it</news:language></news:publication><news:publication_date>${a.data.data.toISOString()}</news:publication_date><news:title>${x(a.data.titolo)}</news:title></news:news></url>`).join('')}\n</urlset>\n`, { headers: { 'content-type': 'application/xml' } }); }

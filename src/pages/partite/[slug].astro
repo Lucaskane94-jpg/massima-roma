@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro'; import Tabellino from '../../components/Tabellino.astro'; import Notizia from '../../components/Notizia.astro'; import Gara from '../../components/Gara.astro';
+import { partite, COMP, nome, avv, giocate, giornoLungo, giornoAnno, ora, evento, articoli } from '../../lib/dati';
+export const getStaticPaths = () => partite.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+const { p } = Astro.props, fin = p.finita && p.verificata, N = nome(p), art = (await articoli()).filter((a) => a.data.partita === p.slug), altre = giocate.filter((q) => avv(q).breve === avv(p).breve && q !== p);
+const T = fin ? `${N} ${p.punti.join('-')}: tabellino ${COMP[p.comp]}` : `${N}: data, orario e TV, ${COMP[p.comp]} 2026/27`;
+const S = fin ? `${N} ${p.punti.join('-')}, ${p.giornata}ª giornata di ${COMP[p.comp]} del ${giornoAnno(p.data)}: tabellino completo, parziali e statistiche di tutti i giocatori.` : `${N}, ${p.giornata}ª giornata di ${COMP[p.comp]}: ${p.confermata ? `si gioca ${giornoLungo(p.data)} alle ${ora(p.data)}` : 'orario ancora da definire'}${p.palazzo ? `, ${p.palazzo}` : ''}.${p.tv.length ? ` In TV su ${p.tv.join(' e ')}.` : ''}`;
+---
+<Base titolo={T} descrizione={S} immagine={`/og/partita-${p.slug}.png`} schema={[evento(p, Astro.site!)]} briciole={[['Partite', '/partite/'], [N, Astro.url.pathname]]} noindex={!p.confermata}>
+<div class="largo"><div class="titolo"><span class="occhiello">{COMP[p.comp]}, {p.giornata}ª giornata</span><h1>{N}{fin && <> <span class="num">{p.punti.join('-')}</span></>}</h1><p>{p.confermata ? `${giornoLungo(p.data)}, ore ${ora(p.data)}` : `Prevista per ${giornoLungo(p.data)}, orario da definire`}{p.palazzo && `. ${p.palazzo}`}{p.spettatori && `, ${p.spettatori.toLocaleString('it-IT')} spettatori`}.</p></div>
+<div class="griglia">
+{fin && <div class="card c12"><h2>Parziali</h2><div class="scorri"><table><thead><tr><th>Squadra</th>{p.quarti.map((_: any, i: number) => <th>{i < 4 ? `${i + 1}°` : 'TS'}</th>)}<th>Finale</th></tr></thead><tbody>{[p.casa, p.ospite].map((s: any, k: number) => <tr><td>{s.nome}</td>{p.quarti.map((q: number[]) => <td>{q[k]}</td>)}<td><b>{p.punti[k]}</b></td></tr>)}</tbody></table></div></div>}
+{fin && <Tabellino nome={p.casa.nome} b={p.box.casa} noi={p.inCasa} />}{fin && <Tabellino nome={p.ospite.nome} b={p.box.ospite} noi={!p.inCasa} />}
+{!fin && p.tv.length > 0 && <div class="card c12"><h2>Dove vederla</h2><p class="t">Diretta su {p.tv.join(' e ')}.</p></div>}
+{art.map((a) => <Notizia a={a} />)}
+{altre.length > 0 && <div class="card c12"><h2>Le altre sfide con {avv(p).breve}</h2>{altre.map((q) => <Gara p={q} />)}</div>}
+</div></div>
+</Base>

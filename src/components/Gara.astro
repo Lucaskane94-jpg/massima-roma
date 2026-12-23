@@ -1,0 +1,9 @@
+---
+import { COMP, giornoLungo, ora, nome, vinta } from '../lib/dati';
+const { p } = Astro.props;
+---
+<a class="gara" href={`/partite/${p.slug}/`}>
+  <span class="q">{giornoLungo(p.data)}</span>
+  <span class="n">{nome(p)}<small>{COMP[p.comp]}, {p.giornata}ª giornata{p.palazzo && `, ${p.palazzo}`}</small></span>
+  {p.finita && p.punti ? <span class:list={['r', 'num', vinta(p) ? 'v' : 'p']}>{p.punti.join('-')}</span> : <span class="r num">{p.confermata ? ora(p.data) : 'Orario da definire'}</span>}
+</a>

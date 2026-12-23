@@ -1,0 +1,9 @@
+---
+import Testo from '../layouts/Testo.astro'; import { future, nome, giornoLungo, ora, COMP } from '../lib/dati'; const casa = future.filter((p) => p.inCasa && p.confermata && p.palazzo);
+---
+<Testo titolo="Dove gioca la Maxima Roma: PalaEur o PalaTiziano?" h1="Dove gioca la Maxima Roma" percorso="/dove-gioca-maxima-roma/" descrizione="PalaEur o PalaTiziano? Il palazzetto di ogni prossima partita in casa della Maxima Roma, con indirizzo e link alla mappa." sommario="La squadra alterna due palazzetti. Ecco quello giusto per ogni partita in casa.">
+<h2>Le prossime partite in casa</h2><table><thead><tr><th>Partita</th><th>Quando</th><th>Dove</th></tr></thead><tbody>{casa.map((p) => <tr><td><a href={`/partite/${p.slug}/`}>{nome(p)}</a> ({COMP[p.comp]})</td><td>{giornoLungo(p.data)}, {ora(p.data)}</td><td><b>{p.palazzo === 'Palazzetto dello Sport' ? 'PalaTiziano' : p.palazzo}</b></td></tr>)}</tbody></table>
+<h2>PalaEur, Palazzo dello Sport</h2><p>Piazzale Pier Luigi Nervi 1, 00144 Roma. È la sede principale, con circa 11.200 posti. <a href="https://maps.google.com/?q=Palazzo+dello+Sport+Piazzale+Pier+Luigi+Nervi+1+Roma" rel="noopener">Apri nella mappa</a>.</p>
+<h2>PalaTiziano, Palazzetto dello Sport</h2><p>Piazza Apollodoro 10, Roma, al Flaminio. Nei calendari ufficiali compare come "Palazzetto dello Sport". <a href="https://maps.google.com/?q=Palazzetto+dello+Sport+Piazza+Apollodoro+10+Roma" rel="noopener">Apri nella mappa</a>.</p>
+<p>La sede può cambiare: prima di comprare il biglietto verifica sul <a href="https://maximaroma.it/calendario" rel="noopener">sito ufficiale della società</a>.</p>
+</Testo>

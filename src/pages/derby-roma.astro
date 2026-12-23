@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro'; import Gara from '../components/Gara.astro'; import { D, giocate, future, avv, vinta, giornoAnno, ora, evento } from '../lib/dati';
+const f = (l: any[]) => l.filter((p) => avv(p).breve === 'BC Roma'), g = f(giocate), n = f(future), A = D.classifiche.serieA, a = A.find((r: any) => r.breve === 'Maxima Roma'), b = A.find((r: any) => r.breve === 'BC Roma'), v = g.filter(vinta).length;
+---
+<Base titolo="Derby di Roma di basket: Maxima Roma-BC Roma" descrizione={`Il derby di Roma di basket tra Maxima Roma e BC Roma: precedenti, prossima sfida${n[0] ? ` (${giornoAnno(n[0].data)})` : ''}, classifica e confronto tra le due squadre.`} briciole={[['Derby di Roma', '/derby-roma/']]} schema={n.map((p) => evento(p, Astro.site!))}>
+<div class="largo"><div class="titolo"><h1>Il derby di Roma</h1><p>Maxima Roma contro BC Roma. In questa stagione: {v} {v === 1 ? 'vittoria' : 'vittorie'} Maxima, {g.length - v} BC Roma.</p></div><div class="griglia">
+{n.length > 0 && <div class="card c12"><h2>Il prossimo derby</h2>{n.map((p) => <Gara p={p} />)}</div>}{g.length > 0 && <div class="card c12"><h2>I precedenti</h2>{g.map((p) => <Gara p={p} />)}</div>}
+{b && <div class="card c12"><h2>Le due squadre in Serie A</h2><div class="scorri"><table><thead><tr><th></th><th>Maxima Roma</th><th>BC Roma</th></tr></thead><tbody>{[['Posizione', a.pos, b.pos], ['Punti', a.pt, b.pt], ['Vittorie e sconfitte', `${a.v}-${a.p}`, `${b.v}-${b.p}`], ['In casa', a.casa, b.casa], ['In trasferta', a.fuori, b.fuori], ['Punti segnati', a.pf, b.pf], ['Punti subiti', a.ps, b.ps]].map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody></table></div></div>}</div></div></Base>
