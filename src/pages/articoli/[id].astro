@@ -1,17 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro'; import Notizia from '../../components/Notizia.astro'; import { render } from 'astro:content';
-import { CAT, SITO, articoli, partite, evento, giornoAnno, ora, nome } from '../../lib/dati';
+import { CAT, SITO, linkCat, lettura, articoli, partite, evento, giornoAnno, ora, nome } from '../../lib/dati';
 export async function getStaticPaths() { const t = await articoli(); return t.map((a) => ({ params: { id: a.id }, props: { a, altri: [...t.filter((b) => b.id !== a.id && b.data.categoria === a.data.categoria), ...t.filter((b) => b.id !== a.id && b.data.categoria !== a.data.categoria)].slice(0, 3) } })); }
 const { a, altri } = Astro.props, d = a.data, { Content } = await render(a), p = d.partita && partite.find((x) => x.slug === d.partita);
 const agg = d.aggiornato && d.aggiornato.getTime() - d.data.getTime() > 5 * 6e4 ? d.aggiornato : null, url = new URL(Astro.url.pathname, Astro.site).href, og = d.immagine || `/og/${a.id}.png`;
 const id = { '@id': new URL('/#organizzazione', Astro.site).href };
-const schema: any[] = [{ '@type': 'NewsArticle', headline: d.titolo.slice(0, 110), description: d.sommario, image: [new URL(og, Astro.site).href], datePublished: d.data.toISOString(), dateModified: (d.aggiornato || d.data).toISOString(), author: { '@type': 'Organization', name: `Redazione ${SITO.nome}`, url: new URL('/come-lavoriamo/', Astro.site).href }, publisher: id, mainEntityOfPage: url, articleSection: CAT[d.categoria].nome, inLanguage: 'it-IT', isAccessibleForFree: true, about: [{ '@type': 'SportsTeam', name: 'Maxima Roma' }] }];
+const schema: any[] = [{ '@type': 'NewsArticle', wordCount: (a.body || '').split(/\s+/).length, headline: d.titolo.slice(0, 110), description: d.sommario, image: [new URL(og, Astro.site).href], datePublished: d.data.toISOString(), dateModified: (d.aggiornato || d.data).toISOString(), author: { '@type': 'Organization', name: `Redazione ${SITO.nome}`, url: new URL('/come-lavoriamo/', Astro.site).href }, publisher: id, mainEntityOfPage: url, articleSection: CAT[d.categoria].nome, inLanguage: 'it-IT', isAccessibleForFree: true, about: [{ '@type': 'SportsTeam', name: 'Maxima Roma' }] }];
 if (p) schema.push(evento(p, Astro.site!));
 ---
-<Base titolo={d.titoloSeo || d.titolo} descrizione={d.sommario} immagine={og} tipo="article" schema={schema} pubblicato={d.data} modificato={d.aggiornato || d.data} briciole={[['Notizie', '/notizie/'], [CAT[d.categoria].nome, `/notizie/${d.categoria}/`], [d.titolo, Astro.url.pathname]]}>
+<Base titolo={d.titoloSeo || d.titolo} descrizione={d.sommario} immagine={og} tipo="article" schema={schema} pubblicato={d.data} modificato={d.aggiornato || d.data} briciole={[['Notizie', '/notizie/'], [CAT[d.categoria].nome, linkCat(d.categoria)], [d.titolo, Astro.url.pathname]]}>
 <article>
-  <div class="art"><header><a class="occhiello" href={`/notizie/${d.categoria}/`}>{CAT[d.categoria].nome}</a><h1>{d.titolo}</h1><p class="somm">{d.sommario}</p>
-  <p class="meta">Di <a href="/come-lavoriamo/" rel="author">Redazione {SITO.nome}</a>, <time datetime={d.data.toISOString()}>{giornoAnno(d.data)} alle {ora(d.data)}</time>{agg && <>. Aggiornato il <time datetime={agg.toISOString()}>{giornoAnno(agg)} alle {ora(agg)}</time></>}</p></header></div>
+  <div class="art"><header><a class="occhiello" href={linkCat(d.categoria)}>{CAT[d.categoria].nome}</a><h1>{d.titolo}</h1><p class="somm">{d.sommario}</p>
+  <p class="meta">Di <a href="/come-lavoriamo/" rel="author">Redazione {SITO.nome}</a>, <time datetime={d.data.toISOString()}>{giornoAnno(d.data)} alle {ora(d.data)}</time>{d.categoria === 'approfondimenti' && `, ${lettura(a.body)} minuti di lettura`}{agg && <>. Aggiornato il <time datetime={agg.toISOString()}>{giornoAnno(agg)} alle {ora(agg)}</time></>}</p></header></div>
   <img class="cop" src={og} alt={d.titolo} width="1200" height="675" fetchpriority="high" />
   <div class="art"><div class="corpo"><Content /></div>
   {d.fonti?.length ? <div class="avviso"><b>Fonti:</b> {d.fonti.map((f, i) => <>{i > 0 && ', '}<a href={f.link} rel="noopener">{f.nome}</a></>)}</div> : null}

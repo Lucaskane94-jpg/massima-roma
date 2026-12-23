@@ -25,7 +25,7 @@ export async function getStaticPaths() {
 }
 export async function GET({ props: { a, p } }) {
   const m = p || (a?.partita && partite.find((x) => x.slug === a.partita));
-  const albero = m ? gara(m, m.finita && m.verificata && (p || a.tipo === 'risultato')) : a ? testo(TEMI.carta, a.titolo, CAT[a.categoria].nome) : testo(TEMI.notte, 'Notizie, risultati e classifica della Maxima Roma', 'Basket, Serie A ed EuroCup');
+  const albero = m ? gara(m, m.finita && m.verificata && (p || a.tipo === 'risultato')) : a ? testo(a.categoria === 'approfondimenti' ? TEMI.oro : TEMI.carta, a.titolo, CAT[a.categoria].nome) : testo(TEMI.notte, 'Notizie, risultati e classifica della Maxima Roma', 'Basket, Serie A ed EuroCup');
   const svg = await satori(albero, { width: 1200, height: 675, fonts });
   return new Response(new Resvg(svg).render().asPng(), { headers: { 'content-type': 'image/png' } });
 }

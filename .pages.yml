@@ -24,6 +24,7 @@ content:
           values:
             - { value: serie-a, label: Serie A }
             - { value: eurocup, label: EuroCup }
+            - { value: approfondimenti, label: Approfondimenti }
             - { value: analisi, label: Analisi }
             - { value: mercato, label: Mercato }
             - { value: club, label: Club }

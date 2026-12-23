@@ -16,6 +16,7 @@ export const COMP: Record<string, string> = { 'serie-a': 'Serie A', eurocup: 'Eu
 export const CAT: Record<string, { nome: string; descr: string }> = {
   'serie-a': { nome: 'Serie A', descr: 'Presentazioni, risultati, tabellini e pagelle della Maxima Roma in Serie A di basket.' },
   eurocup: { nome: 'EuroCup', descr: 'La Maxima Roma in EuroCup: partite, risultati, tabellini e corsa agli ottavi.' },
+  approfondimenti: { nome: 'Approfondimenti', descr: 'Le storie lunghe sulla Maxima Roma: numeri, tattica, personaggi e retroscena.' },
   analisi: { nome: 'Analisi', descr: 'Numeri, classifiche e approfondimenti sulla Maxima Roma.' },
   mercato: { nome: 'Mercato', descr: 'Il mercato della Maxima Roma: arrivi, partenze e trattative.' },
   club: { nome: 'Club', descr: 'La società Maxima Roma: progetto, palazzetto, iniziative.' },
@@ -36,6 +37,9 @@ export const squadra = (() => {
 })();
 /** Solo chi ha giocato almeno un terzo delle partite, come negli articoli. */
 export const marcatori = squadra.filter((g: any) => g.stat && g.stat.g >= giocate.length / 3);
+/** Minuti di lettura, a 200 parole al minuto. */
+export const lettura = (t = '') => Math.max(1, Math.round(t.replace(/[|*#-]/g, ' ').split(/\s+/).length / 200));
+export const linkCat = (c: string) => (c === 'approfondimenti' ? '/approfondimenti/' : `/notizie/${c}/`);
 const ID = (site: URL) => new URL('/#organizzazione', site).href;
 export const org = (site: URL) => ({ '@type': 'NewsMediaOrganization', '@id': ID(site), name: SITO.nome, url: site.href, logo: { '@type': 'ImageObject', url: new URL('/icona-512.png', site).href, width: 512, height: 512 }, description: SITO.descrizione, publishingPrinciples: new URL('/come-lavoriamo/', site).href });
 export const TEAM = { '@type': 'SportsTeam', name: 'Maxima Roma', sport: 'Basketball', url: 'https://maximaroma.it/', coach: { '@type': 'Person', name: 'Matteo Cotelli' } };

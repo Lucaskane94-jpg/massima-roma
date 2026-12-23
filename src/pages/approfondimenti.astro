@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro'; import Lungo from '../components/Lungo.astro'; import { CAT, articoli } from '../lib/dati';
+const art = (await articoli()).filter((a) => a.data.categoria === 'approfondimenti');
+---
+<Base titolo="Approfondimenti sulla Maxima Roma: numeri, tattica e storie" descrizione={CAT.approfondimenti.descr} briciole={[['Approfondimenti', '/approfondimenti/']]} noindex={!art.length}>
+<div class="largo"><div class="titolo"><h1>Approfondimenti</h1><p>{CAT.approfondimenti.descr}</p></div>{art.map((a) => <Lungo a={a} />)}{!art.length && <p>Il primo approfondimento è in arrivo.</p>}</div></Base>

@@ -121,3 +121,9 @@ footer{border-top:1px solid var(--linea);padding:40px 0 48px;font-size:14px;colo
 @media(prefers-reduced-motion:reduce){.palla svg{animation:none}}
 a.nero .flusso{margin-top:auto;padding-top:22px;gap:16px}a.nero .flusso i{height:18px}
 @media(min-width:621px){.eroe .motto{display:none}}
+.lungo{display:grid;grid-template-columns:1fr 1.05fr;background:#fff;border-radius:var(--r);overflow:hidden;margin-bottom:20px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}.lungo:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(0,0,0,.09)}.lungo>div{padding:36px;display:flex;flex-direction:column}.lungo h3{font-size:clamp(26px,3.3vw,38px);margin:10px 0 14px}.lungo .t{color:var(--sec)}.lungo time{margin-top:auto;padding-top:22px;font-size:14px;color:var(--sec)}.lungo img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:760px){.lungo{grid-template-columns:1fr}.lungo img{order:-1;height:auto}.lungo>div{padding:24px 22px}}
+@media(max-width:620px){.barra .largo{gap:10px}.barra nav{gap:16px;overflow-x:auto;scrollbar-width:none}.barra nav a{white-space:nowrap}}
+.lungo{grid-template-columns:1fr 1.3fr}.lungo>div{padding:30px 32px}
+@media(max-width:760px){.lungo{grid-template-columns:1fr}}
+@media(max-width:620px){.barra nav{gap:11px;font-size:12.5px}.barra nav a{padding:18px 0}.marchio .lg{width:32px;height:32px}}

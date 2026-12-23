@@ -1,0 +1,4 @@
+---
+import { giornoAnno, lettura } from '../lib/dati'; const { a } = Astro.props, d = a.data;
+---
+<a class="lungo" href={`/articoli/${a.id}/`}><div><span class="occhiello">Approfondimento, {lettura(a.body)} min</span><h3>{d.titolo}</h3><p class="t">{d.sommario}</p><time datetime={d.data.toISOString()}>{giornoAnno(d.data)}</time></div><img src={d.immagine || `/og/${a.id}.png`} alt="" width="1200" height="675" loading="lazy" decoding="async" /></a>

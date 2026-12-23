@@ -1,7 +1,7 @@
 ---
-import Base from '../layouts/Base.astro'; import Notizia from '../components/Notizia.astro'; import Figurina from '../components/Figurina.astro'; import Maglia from '../components/Maglia.astro'; import { logo } from '../lib/logo.mjs'; import Gara from '../components/Gara.astro';
+import Base from '../layouts/Base.astro'; import Notizia from '../components/Notizia.astro'; import Figurina from '../components/Figurina.astro'; import Maglia from '../components/Maglia.astro'; import { logo } from '../lib/logo.mjs'; import Lungo from '../components/Lungo.astro'; import Gara from '../components/Gara.astro';
 import { D, SITO, articoli, giocate, future, COMP, nome, vinta, avv, giornoLungo, ora, evento, TEAM, marcatori, squadra, slugGiocatore, dec } from '../lib/dati';
-const tutti = await articoli(), pros = future.find((p) => new Date(p.data).getTime() > Date.now() - 3 * 36e5), ult = giocate.at(-1), sa = D.classifiche.serieA, io = sa.find((r: any) => r.breve === 'Maxima Roma'), ec = D.classifiche.eurocup;
+const ogni = await articoli(), tutti = ogni.filter((a) => a.data.categoria !== 'approfondimenti'), pros = future.find((p) => new Date(p.data).getTime() > Date.now() - 3 * 36e5), ult = giocate.at(-1), sa = D.classifiche.serieA, io = sa.find((r: any) => r.breve === 'Maxima Roma'), ec = D.classifiche.eurocup;
 const pezzo = pros && tutti.find((a) => a.data.partita === pros.slug), dopo = future.filter((p) => p !== pros && p.confermata).slice(0, 4), top = marcatori.slice(0, 5);
 // Nelle 36 ore prima della partita la presentazione va in apertura.
 const vigilia = pezzo && new Date(pros.data).getTime() - Date.now() < 36 * 36e5, art = vigilia ? [pezzo, ...tutti.filter((a) => a !== pezzo)] : tutti;
@@ -11,6 +11,7 @@ const righe = ult.box[ult.inCasa ? 'casa' : 'ospite'].righe, mvpR = [...righe].f
 const inCasa = future.find((p) => p.inCasa && p.confermata && p.palazzo), derby = future.find((p) => avv(p).breve === 'BC Roma');
 const tot = (k: string) => giocate.reduce((a, p) => a + p.box[p.inCasa ? 'casa' : 'ospite'].tot[k], 0) / giocate.length;
 const trip = giocate.reduce((a, p) => { const t = p.box[p.inCasa ? 'casa' : 'ospite'].tot.t3; return [a[0] + t[0], a[1] + t[1]]; }, [0, 0]);
+const fondo = ogni.filter((a) => a.data.categoria === 'approfondimenti').slice(0, 2);
 const schema = [TEAM, ...(pros ? [evento(pros, Astro.site!)] : [])];
 ---
 <Base titolo="Massima Roma: notizie e risultati della Maxima Roma basket" descrizione={SITO.descrizione} schema={schema} scuro>
@@ -35,6 +36,7 @@ const schema = [TEAM, ...(pros ? [evento(pros, Astro.site!)] : [])];
     {altre.map((a) => <Notizia a={a} meta={altre.length % 3 === 2 && altre.length < 5} />)}
   </div>
 </div></section>
+{fondo.length > 0 && <section class="s"><div class="largo"><div class="testa"><h2>Approfondimenti</h2><a class="avanti" href="/approfondimenti/">Tutti gli approfondimenti ›</a></div>{fondo.map((a) => <Lungo a={a} />)}</div></section>}
 <section class="stagione"><div class="largo">
   <div class="testa"><h2>{vinte} vittorie, {giocate.length - vinte} sconfitte</h2><a class="avanti" href="/partite/">Tutti i risultati ›</a></div>
   <p class="sp">Ogni barra è una partita: verso l'alto le vittorie, verso il basso le sconfitte. Più è lunga, più è largo lo scarto.</p>

@@ -8,7 +8,7 @@ const articoli = defineCollection({
     titolo: z.string(),
     titoloSeo: z.string().nullish(),
     sommario: z.string(),
-    categoria: z.enum(['serie-a', 'eurocup', 'analisi', 'mercato', 'club', 'tifosi']),
+    categoria: z.enum(['serie-a', 'eurocup', 'approfondimenti', 'analisi', 'mercato', 'club', 'tifosi']),
     tipo: z.string().nullish(),
     data: z.coerce.date(),
     aggiornato: z.coerce.date().nullish(),
