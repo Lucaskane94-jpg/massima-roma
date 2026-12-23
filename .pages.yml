@@ -33,6 +33,8 @@ content:
       - { name: aggiornato, label: Ultimo aggiornamento, type: date, options: { time: true, format: "yyyy-MM-dd'T'HH:mm:ssXXX" } }
       - { name: bozza, label: 'Bozza (se acceso, non si vede sul sito)', type: boolean, default: false }
       - { name: immagine, label: 'Immagine (vuoto: la crea il sito)', type: image }
+      - { name: grafico, label: 'Grafico di copertina (se non carichi un''immagine)', type: object, list: true, fields: [ { name: voce, label: Voce, type: string }, { name: valore, label: Valore, type: number } ] }
+      - { name: graficoDidascalia, label: Didascalia del grafico, type: string }
       - { name: fonti, label: Fonti, type: object, list: true, fields: [ { name: nome, label: Nome, type: string }, { name: link, label: Link, type: string } ] }
       - { name: body, label: Testo, type: rich-text }
       - { name: tipo, type: string, hidden: true }

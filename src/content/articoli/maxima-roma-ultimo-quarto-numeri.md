@@ -8,6 +8,16 @@ data: "2026-12-23T15:47:35Z"
 aggiornato: "2026-12-23T15:47:35Z"
 bozza: false
 automatico: false
+grafico:
+  - voce: "Primo quarto"
+    valore: 0.6
+  - voce: "Secondo"
+    valore: 3.1
+  - voce: "Terzo"
+    valore: 2
+  - voce: "Ultimo"
+    valore: -3.6
+graficoDidascalia: "Differenza media tra punti segnati e subiti in ogni quarto, nelle prime 22 partite della stagione."
 fonti:
   - nome: "Lega Basket Serie A, tabellini ufficiali"
     link: "https://www.legabasket.it/"

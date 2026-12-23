@@ -1,66 +1,40 @@
 ---
-import Base from '../layouts/Base.astro'; import Notizia from '../components/Notizia.astro'; import Figurina from '../components/Figurina.astro'; import Maglia from '../components/Maglia.astro'; import { logo } from '../lib/logo.mjs'; import Lungo from '../components/Lungo.astro'; import Gara from '../components/Gara.astro';
-import { D, SITO, articoli, giocate, future, COMP, nome, vinta, avv, giornoLungo, ora, evento, TEAM, marcatori, squadra, slugGiocatore, dec } from '../lib/dati';
-const ogni = await articoli(), tutti = ogni.filter((a) => a.data.categoria !== 'approfondimenti'), pros = future.find((p) => new Date(p.data).getTime() > Date.now() - 3 * 36e5), ult = giocate.at(-1), sa = D.classifiche.serieA, io = sa.find((r: any) => r.breve === 'Maxima Roma'), ec = D.classifiche.eurocup;
-const pezzo = pros && tutti.find((a) => a.data.partita === pros.slug), dopo = future.filter((p) => p !== pros && p.confermata).slice(0, 4), top = marcatori.slice(0, 5);
+import Base from '../layouts/Base.astro'; import Notizia from '../components/Notizia.astro'; import Lungo from '../components/Lungo.astro'; import Gara from '../components/Gara.astro'; import Figurina from '../components/Figurina.astro';
+import { D, SITO, articoli, giocate, future, COMP, nome, vinta, avv, giornoLungo, giornoCorto, ora, evento, TEAM, marcatori, dec } from '../lib/dati';
+const ogni = await articoli(), tutti = ogni.filter((a) => a.data.categoria !== 'approfondimenti'), fondo = ogni.filter((a) => a.data.categoria === 'approfondimenti').slice(0, 2);
+const pros = future.find((p) => new Date(p.data).getTime() > Date.now() - 3 * 36e5), pezzo = pros && tutti.find((a) => a.data.partita === pros.slug), dopo = future.filter((p) => p !== pros && p.confermata);
 // Nelle 36 ore prima della partita la presentazione va in apertura.
 const vigilia = pezzo && new Date(pros.data).getTime() - Date.now() < 36 * 36e5, art = vigilia ? [pezzo, ...tutti.filter((a) => a !== pezzo)] : tutti;
-const altre = art.slice(1, art.length >= 7 ? 7 : art.length >= 4 ? 4 : 3);
-const ultime = giocate.slice(-10).reverse(), vinte = giocate.filter(vinta).length, marg = (p: any) => (p.inCasa ? 1 : -1) * (p.punti[0] - p.punti[1]), maxM = Math.max(...giocate.map((p) => Math.abs(marg(p))));
-const righe = ult.box[ult.inCasa ? 'casa' : 'ospite'].righe, mvpR = [...righe].filter((r: any) => r.min > 0).sort((a: any, b: any) => b.val - a.val || b.pt - a.pt)[0], mvp = squadra.find((g: any) => g.slug === slugGiocatore(mvpR.nome));
-const inCasa = future.find((p) => p.inCasa && p.confermata && p.palazzo), derby = future.find((p) => avv(p).breve === 'BC Roma');
-const tot = (k: string) => giocate.reduce((a, p) => a + p.box[p.inCasa ? 'casa' : 'ospite'].tot[k], 0) / giocate.length;
-const trip = giocate.reduce((a, p) => { const t = p.box[p.inCasa ? 'casa' : 'ospite'].tot.t3; return [a[0] + t[0], a[1] + t[1]]; }, [0, 0]);
-const fondo = ogni.filter((a) => a.data.categoria === 'approfondimenti').slice(0, 2);
-const schema = [TEAM, ...(pros ? [evento(pros, Astro.site!)] : [])];
+const sa = D.classifiche.serieA, io = sa.findIndex((r: any) => r.breve === 'Maxima Roma'), ec = D.classifiche.eurocup, da = Math.max(0, Math.min(io - 2, sa.length - 6));
+const marg = (p: any) => (p.inCasa ? 1 : -1) * (p.punti[0] - p.punti[1]), maxM = Math.max(...giocate.map((p) => Math.abs(marg(p)))), v = giocate.filter(vinta).length;
+const strip = [...giocate.slice(-4), ...(pros ? [pros] : []), ...dopo.slice(0, 2)];
 ---
-<Base titolo="Massima Roma: notizie e risultati della Maxima Roma basket" descrizione={SITO.descrizione} schema={schema} scuro>
-<div class="eroe"><div class="largo due">
-  <div class="testo">
-    <p class="motto">{SITO.sottotitolo}</p>
-    {pros ? <><p class="quando">Prossima partita, {giornoLungo(pros.data)} alle {ora(pros.data)}</p>
-    <h1><span>{pros.casa.breve}</span><span>{pros.ospite.breve}</span></h1>
-    <p class="dove">{COMP[pros.comp]}, {pros.giornata}ª giornata. {pros.palazzo}{pros.tv.length > 0 && `, in diretta su ${pros.tv.join(' e ')}`}</p>
-    <div class="conto num" data-inizio={pros.data} aria-hidden="true"><div><b data-g>--</b><small>giorni</small></div><div><b data-o>--</b><small>ore</small></div><div><b data-m>--</b><small>minuti</small></div></div>
-    <div class="bottoni">{pezzo && <a class="bt" href={`/articoli/${pezzo.id}/`}>Dove vederla</a>}<a class="bt vuoto" href={`/partite/${pros.slug}/`}>Scheda partita</a></div></> : <h1><span>Massima</span><span>Roma</span></h1>}
+<Base titolo="Massima Roma: notizie e risultati della Maxima Roma basket" descrizione={SITO.descrizione} schema={[TEAM, ...(pros ? [evento(pros, Astro.site!)] : [])]}>
+<h1 class="salta">Massima Roma, notizie sulla Maxima Roma basket</h1>
+<div class="tabellone"><div class="largo scorri"><ol>{strip.map((p) => <li class={p === pros ? 'pross' : ''}><a href={`/partite/${p.slug}/`}><span class="q">{p === pros ? 'Prossima' : giornoCorto(p.data)}, {COMP[p.comp]}</span>{[p.casa, p.ospite].map((s: any, k: number) => <span class:list={['s', { w: p.finita && p.punti[k] > p.punti[1 - k] }]}><span>{s.breve}</span><span class="num">{p.finita ? p.punti[k] : k === 0 ? ora(p.data) : ''}</span></span>)}</a></li>)}</ol></div></div>
+<div class="largo">
+<div class="prima">
+  <div class="lato">{art.slice(1, 4).map((a) => <Notizia a={a} stile="testo" />)}</div>
+  <div class="centro">{art[0] && <Notizia a={art[0]} stile="apre" subito />}</div>
+  <div class="colonna">
+    {pros && <div class="sfida"><h2 class="cap">La prossima partita</h2><b>{nome(pros)}</b><p class="maiu">{giornoLungo(pros.data)} alle {ora(pros.data)}, {pros.palazzo}. {COMP[pros.comp]}, {pros.giornata}ª giornata.</p>{pros.tv.length > 0 && <p>In TV su {pros.tv.join(' e ')}.</p>}<p class="conto num" data-inizio={pros.data}></p><p class="az">{pezzo && <a href={`/articoli/${pezzo.id}/`}>Dove vederla</a>}<a href={`/partite/${pros.slug}/`}>Scheda partita</a></p></div>}
+    <div><h2 class="cap">Serie A</h2><table><tbody>{sa.slice(da, da + 6).map((r: any) => <tr class={r.breve === 'Maxima Roma' ? 'noi' : ''}><td>{r.pos}</td><td class="sx">{r.breve}</td><td>{r.pt}</td></tr>)}</tbody></table><p style="margin-top:10px"><a class="vai" style="font-size:14.5px;font-weight:600" href="/classifica/">Classifiche complete</a></p></div>
   </div>
-  <div class="palla" set:html={logo({ id: 'e' })} />
-</div></div>
-<div class="nastro"><div class="largo"><span class="nt">Ultime {ultime.length}</span><div class="scorri"><ol>{ultime.map((p) => <li><a class={vinta(p) ? 'v' : 'p'} href={`/partite/${p.slug}/`}><b>{vinta(p) ? 'V' : 'P'}</b><span class="num">{avv(p).breve} {p.punti.join('-')}</span></a></li>)}</ol></div></div></div>
-<section class="s"><div class="largo">
-  <div class="testa"><h2>Ultime notizie</h2><a class="avanti" href="/notizie/">Tutte le notizie ›</a></div>
-  <div class="griglia">
-    {art.slice(0, 1).map((a) => <Notizia a={a} grande subito />)}
-    {ult && <a class="card nero" href={`/partite/${ult.slug}/`}><span class="occhiello">Ultimo risultato</span><p class="punt num">{ult.punti.join('-')}</p><h3>{nome(ult)}</h3><p class="t">{vinta(ult) ? 'Vittoria' : 'Sconfitta'} in {COMP[ult.comp]}, {giornoLungo(ult.data)}.</p>
-      <div class="flusso num">{ult.quarti.map((q: number[]) => { const n = q[ult.inCasa ? 0 : 1], l = q[ult.inCasa ? 1 : 0]; return <div><span class="l">{n}</span><i class="n" style={`width:${n * 2.4}%;justify-self:end`} /><i style={`width:${l * 2.4}%`} /><span>{l}</span></div>; })}</div><p class="t" style="font-size:14px;margin-top:12px">Punti per quarto: Maxima a sinistra, {avv(ult).breve} a destra.</p></a>}
-    {altre.map((a) => <Notizia a={a} meta={altre.length % 3 === 2 && altre.length < 5} />)}
-  </div>
+</div>
+{fondo.length > 0 && <section class="sezione"><div class="capo"><h2>Approfondimenti</h2><a class="vai" href="/approfondimenti/">Vedi tutti</a></div>{fondo.map((a) => <Lungo a={a} />)}</section>}
+{art.length > 4 && <section class="sezione"><div class="capo"><h2>Altre notizie</h2><a class="vai" href="/notizie/">Tutte le notizie</a></div><div class="tre">{art.slice(4, 7).map((a) => <Notizia a={a} />)}</div></section>}
+<section class="sezione"><div class="duecol">
+  <div><div class="capo"><h2>{v} vittorie e {giocate.length - v} sconfitte</h2></div><p class="capt">Lo scarto di ogni partita della stagione, dalla prima all'ultima. Tocca una barra per aprire il tabellino.</p>
+    <div class="barre">{giocate.map((p) => <a href={`/partite/${p.slug}/`} class={vinta(p) ? 'v' : 'p'} title={`${nome(p)} ${p.punti.join('-')}`} aria-label={`${nome(p)} ${p.punti.join('-')}`}><i style={`height:${Math.max(3, Math.round((Math.abs(marg(p)) / maxM) * 100))}%`} /></a>)}</div><p class="leg"><span><i />Vittorie</span><span><i class="g" />Sconfitte</span></p></div>
+  <div><div class="capo"><h2>EuroCup, girone {ec.gruppo}</h2></div><table><thead><tr><th>#</th><th class="sx">Squadra</th><th>Vinte</th><th>Perse</th></tr></thead><tbody>{ec.righe.map((r: any) => <tr class:list={[{ noi: r.breve === 'Maxima Roma', soglia: r.pos === 5 }]}><td>{r.pos}</td><td class="sx">{r.breve}</td><td>{r.v}</td><td>{r.p}</td></tr>)}</tbody></table><p class="capt" style="margin-top:10px">Le prime quattro passano agli ottavi.</p></div>
 </div></section>
-{fondo.length > 0 && <section class="s"><div class="largo"><div class="testa"><h2>Approfondimenti</h2><a class="avanti" href="/approfondimenti/">Tutti gli approfondimenti ›</a></div>{fondo.map((a) => <Lungo a={a} />)}</div></section>}
-<section class="stagione"><div class="largo">
-  <div class="testa"><h2>{vinte} vittorie, {giocate.length - vinte} sconfitte</h2><a class="avanti" href="/partite/">Tutti i risultati ›</a></div>
-  <p class="sp">Ogni barra è una partita: verso l'alto le vittorie, verso il basso le sconfitte. Più è lunga, più è largo lo scarto.</p>
-  <div class="barre">{giocate.map((p) => <a href={`/partite/${p.slug}/`} class={vinta(p) ? 'v' : 'p'} title={`${nome(p)} ${p.punti.join('-')}`} aria-label={`${nome(p)} ${p.punti.join('-')}`}><i style={`height:${Math.max(5, Math.round((Math.abs(marg(p)) / maxM) * 100))}%`} /></a>)}</div>
-  <div class="cifre num">{[[dec(tot('pt')), 'punti segnati a partita'], [dec(tot('rimb')), 'rimbalzi a partita'], [dec(tot('ass')), 'assist a partita'], [`${Math.round((100 * trip[0]) / trip[1])}%`, 'nel tiro da tre']].map(([n, t]) => <div><b>{n}</b><span>{t}</span></div>)}</div>
-</div></section>
-<section class="s"><div class="largo"><div class="griglia">
-  {mvp && <a class="card c6 mvp" href={`/squadra/${mvp.slug}/`}><div><span class="occhiello">Il migliore dell'ultima partita</span><h2>{mvp.nome}</h2><p class="t">{mvpR.pt} punti, {mvpR.rimb} rimbalzi e {mvpR.ass} assist in {nome(ult)}. Valutazione {mvpR.val}.</p></div><Maglia g={mvp} id="mvp" /></a>}
-  {inCasa && <a class="card arancio" style="grid-column:span 3" href="/dove-gioca-maxima-roma/"><span class="occhiello">Prossima in casa</span><h3>{nome(inCasa)}</h3><p class="t">{giornoLungo(inCasa.data)}, ore {ora(inCasa.data)}</p><p class="gr">{inCasa.palazzo === 'Palazzetto dello Sport' ? 'PalaTiziano' : inCasa.palazzo}</p></a>}
-  {derby && <a class="card oro" style="grid-column:span 3" href="/derby-roma/"><span class="occhiello">Derby di Roma</span><h3>{nome(derby)}</h3><p class="t">{giornoLungo(derby.data)}{derby.confermata && `, ore ${ora(derby.data)}`}</p><p class="gr num">Tra {Math.max(0, Math.ceil((new Date(derby.data).getTime() - Date.now()) / 864e5))} giorni</p></a>}
-</div></div></section>
-<section class="s"><div class="largo">
-  <div class="testa"><h2>Le classifiche</h2><a class="avanti" href="/classifica/">Classifiche complete ›</a></div>
-  <div class="griglia">
-    <div class="card c6"><span class="occhiello">Serie A</span><h3>{io.pos}° posto, {io.pt} punti</h3><div class="scorri"><table><thead><tr><th>#</th><th class="sx">Squadra</th><th>Punti</th><th>V-P</th></tr></thead><tbody>{sa.slice(Math.max(0, io.pos - 4), Math.max(7, io.pos + 3)).map((r: any) => <tr class={r === io ? 'noi' : ''}><td>{r.pos}</td><td class="sx">{r.breve}</td><td>{r.pt}</td><td>{r.v}-{r.p}</td></tr>)}</tbody></table></div></div>
-    <div class="card c6"><span class="occhiello">EuroCup, girone {ec.gruppo}</span><h3>Passano le prime quattro</h3><div class="scorri"><table><thead><tr><th>#</th><th class="sx">Squadra</th><th>V-P</th></tr></thead><tbody>{ec.righe.map((r: any) => <tr class:list={[{ noi: r.breve === 'Maxima Roma', soglia: r.pos === 5 }]}><td>{r.pos}</td><td class="sx">{r.breve}</td><td>{r.v}-{r.p}</td></tr>)}</tbody></table></div></div>
-    <div class="card c6"><span class="occhiello">Prossime partite</span>{dopo.map((p) => <Gara p={p} />)}</div>
-    <div class="card c6"><span class="occhiello">I migliori marcatori</span><h3>Punti a partita</h3><div class="scorri"><table><tbody>{top.map((g: any) => <tr><td><a href={`/squadra/${g.slug}/`}>{g.nome}</a></td><td><b>{dec(g.stat.mpt)}</b></td></tr>)}</tbody></table></div></div>
-  </div>
-</div></section>
-<section class="s"><div class="largo"><div class="testa"><h2>La squadra</h2><a class="avanti" href="/squadra/">Roster completo ›</a></div></div><div class="fila">{squadra.filter((g: any) => g.stat).map((g: any) => <Figurina g={g} />)}</div></section>
+<section class="sezione"><div class="capo"><h2>I migliori marcatori</h2><a class="vai" href="/squadra/">Tutta la squadra</a></div><div class="rosa cinque">{marcatori.slice(0, 6).map((g: any) => <Figurina g={g} />)}</div></section>
+<section class="sezione"><div class="capo"><h2>In calendario</h2><a class="vai" href="/partite/">Calendario completo</a></div>{dopo.slice(0, 5).map((p) => <Gara p={p} />)}</section>
+</div>
 <script>
+  const st = document.querySelector<HTMLElement>('.tabellone .scorri'), pr = document.querySelector<HTMLElement>('.pross'); if (st && pr) st.scrollLeft = pr.offsetLeft - st.offsetLeft - 90;
   const c = document.querySelector<HTMLElement>('[data-inizio]');
-  if (c) { const t = +new Date(c.dataset.inizio!), s = (k: string, v: number) => (c.querySelector(`[data-${k}]`)!.textContent = String(v));
-    const giro = () => { const m = Math.floor((t - Date.now()) / 6e4); if (m < 0) { c.innerHTML = '<div><b>In campo</b></div>'; return; } s('g', Math.floor(m / 1440)); s('o', Math.floor((m % 1440) / 60)); s('m', m % 60); setTimeout(giro, 15000); }; giro(); }
+  if (c) { const t = +new Date(c.dataset.inizio!), q = (n: number, s: string, p: string) => (n ? `${n} ${n === 1 ? s : p}` : '');
+    const giro = () => { const m = Math.floor((t - Date.now()) / 6e4); if (m < 0) { c.textContent = 'In campo adesso'; return; } c.textContent = 'Si gioca tra ' + ([q(Math.floor(m / 1440), 'giorno', 'giorni'), q(Math.floor((m % 1440) / 60), 'ora', 'ore'), m < 1440 ? q(m % 60, 'minuto', 'minuti') : ''].filter(Boolean).join(' e ') || 'meno di un minuto'); setTimeout(giro, 15000); }; giro(); }
 </script>
 </Base>

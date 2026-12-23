@@ -1,5 +1,5 @@
 ---
-import Base from '../layouts/Base.astro'; import Notizia from './Notizia.astro'; import { CAT, articoli, linkCat } from '../lib/dati';
+import Base from '../layouts/Base.astro'; import { CAT, articoli, linkCat, giornoAnno, ora } from '../lib/dati';
 const { cat } = Astro.props; const tutti = await articoli(), art = cat ? tutti.filter((a) => a.data.categoria === cat) : tutti, c = cat && CAT[cat];
 const usate = Object.keys(CAT).filter((k) => tutti.some((a) => a.data.categoria === k));
 const T = c ? `Maxima Roma in ${c.nome}: le notizie` : 'Notizie Maxima Roma: ultime news di basket'; const titolo = c && !['serie-a', 'eurocup'].includes(cat) ? `${c.nome}: le notizie sulla Maxima Roma` : T;
@@ -7,5 +7,5 @@ const T = c ? `Maxima Roma in ${c.nome}: le notizie` : 'Notizie Maxima Roma: ult
 <Base titolo={titolo} descrizione={c ? c.descr : 'Tutte le ultime notizie sulla Maxima Roma: partite, risultati, pagelle, mercato e classifica, aggiornate in tempo reale.'} briciole={c ? [['Notizie', '/notizie/'], [c.nome, `/notizie/${cat}/`]] : [['Notizie', '/notizie/']]} noindex={art.length === 0}>
 <div class="largo"><div class="titolo"><h1>{c ? c.nome : 'Notizie'}</h1><p>{c ? c.descr : 'Tutto sulla Maxima Roma, dalla vigilia al tabellino.'}</p></div>
 <nav class="filtri" aria-label="Categorie"><a href="/notizie/" aria-current={!cat ? 'page' : undefined}>Tutte</a>{usate.map((k) => <a href={linkCat(k)} aria-current={k === cat ? 'page' : undefined}>{CAT[k].nome}</a>)}</nav>
-<div class="griglia">{art.map((a, i) => <Notizia a={a} subito={i < 2} />)}</div>{!art.length && <p>Non ci sono ancora articoli in questa sezione.</p>}</div>
+{art.map((a, i) => <a class="fiume" href={`/articoli/${a.id}/`}><time datetime={a.data.data.toISOString()}>{giornoAnno(a.data.data)}<br />{ora(a.data.data)}</time><div><h2>{a.data.titolo}</h2><p class="t">{a.data.sommario}</p><p class="m sez">{CAT[a.data.categoria].nome}</p></div><img src={a.data.immagine || `/og/${a.id}.png`} alt="" width="1200" height="675" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" /></a>)}{!art.length && <p>Non ci sono ancora articoli in questa sezione.</p>}</div>
 </Base>

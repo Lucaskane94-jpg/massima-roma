@@ -1,8 +1,6 @@
 ---
 import { CAT, giornoAnno, ora } from '../lib/dati';
-const { a, grande = false, meta = false, subito = false } = Astro.props; const d = a.data;
+// stile: 'apre' (apertura), 'foto' (con copertina), 'testo' (solo titolo e sommario)
+const { a, stile = 'foto', subito = false } = Astro.props, d = a.data, H = stile === 'apre' ? 'h2' : 'h3';
 ---
-<a class:list={['card', 'notizia', { c8: grande, c6: meta }]} href={`/articoli/${a.id}/`}>
-  <img class="img" src={d.immagine || `/og/${a.id}.png`} alt="" width="1200" height="675" loading={subito ? 'eager' : 'lazy'} decoding="async" />
-  <div class="int"><span class="occhiello">{CAT[d.categoria].nome}</span><h3>{d.titolo}</h3><p class="t">{d.sommario}</p><time datetime={d.data.toISOString()}>{giornoAnno(d.data)}, {ora(d.data)}</time></div>
-</a>
+<a class:list={['pezzo', stile]} href={`/articoli/${a.id}/`}>{stile !== 'testo' && <img src={d.immagine || `/og/${a.id}.png`} alt="" width="1200" height="675" loading={subito ? 'eager' : 'lazy'} fetchpriority={subito ? 'high' : undefined} decoding="async" />}<H>{d.titolo}</H><p class="t">{d.sommario}</p><p class="m"><span class="sez">{CAT[d.categoria].nome}</span>, <time datetime={d.data.toISOString()}>{giornoAnno(d.data)}, {ora(d.data)}</time></p></a>

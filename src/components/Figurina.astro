@@ -1,4 +1,4 @@
 ---
-import Maglia from './Maglia.astro'; import { dec } from '../lib/dati'; const { g } = Astro.props;
+import { dec } from '../lib/dati'; const { g } = Astro.props;
 ---
-<a class="figurina" href={`/squadra/${g.slug}/`}><div class="fi"><Maglia g={g} id={`f${g.slug}`} /></div><b>{g.nome}</b><span>{g.ruolo || 'Giocatore'}</span>{g.stat && <span class="num">{dec(g.stat.mpt)} punti a partita</span>}</a>
+<a class="gioc" href={`/squadra/${g.slug}/`}><div class="rq num">{g.foto ? <img src={g.foto.foto} alt="" loading="lazy" /> : g.numero}</div><b>{g.nome}</b><span>{g.ruolo || 'Giocatore'}{g.stat && `, ${dec(g.stat.mpt)} punti`}</span></a>

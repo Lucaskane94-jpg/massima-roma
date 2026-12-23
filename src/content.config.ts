@@ -15,6 +15,8 @@ const articoli = defineCollection({
     partita: z.string().nullish(),
     immagine: z.string().nullish(),
     immagineCredito: z.string().nullish(),
+    grafico: z.array(z.object({ voce: z.string(), valore: z.number() })).nullish(),
+    graficoDidascalia: z.string().nullish(),
     fonti: z.array(z.object({ nome: z.string(), link: z.string() })).nullish(),
     bozza: z.boolean().default(false),
     automatico: z.boolean().default(false),

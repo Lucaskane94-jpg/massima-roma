@@ -4,7 +4,7 @@ const pros = future.filter((p) => p.confermata), poi = future.filter((p) => !p.c
 ---
 <Base titolo="Calendario Maxima Roma 2026/27: partite, orari e risultati" descrizione={`Il calendario completo della Maxima Roma in Serie A ed EuroCup: ${pros.length} prossime partite con orario e palazzetto, e i ${giocate.length} risultati già giocati.`} briciole={[['Partite', '/partite/']]} schema={pros.slice(0, 8).map((p) => evento(p, Astro.site!))}>
 <div class="largo"><div class="titolo"><h1>Calendario e risultati</h1><p>Serie A ed EuroCup insieme. Finora {v} vittorie e {giocate.length - v} sconfitte.</p></div>
-<div class="griglia"><div class="card c12"><h2>Prossime partite</h2>{pros.map((p) => <Gara p={p} />)}</div>
-<div class="card c12"><h2>Risultati</h2>{[...giocate].reverse().map((p) => <Gara p={p} />)}</div>
-{poi.length > 0 && <div class="card c12"><h2>Più avanti</h2><p class="t">La Lega Basket non ha ancora fissato gli orari: il giorno può cambiare.</p>{poi.map((p) => <Gara p={p} />)}</div>}</div></div>
+<div><div class="blocco"><h2>Prossime partite</h2>{pros.map((p) => <Gara p={p} />)}</div>
+<div class="blocco"><h2>Risultati</h2>{[...giocate].reverse().map((p) => <Gara p={p} />)}</div>
+{poi.length > 0 && <div class="blocco"><h2>Più avanti</h2><p class="capt">La Lega Basket non ha ancora fissato gli orari: il giorno può cambiare.</p>{poi.map((p) => <Gara p={p} />)}</div>}</div></div>
 </Base>

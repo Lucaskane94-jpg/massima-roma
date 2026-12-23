@@ -1,31 +1,30 @@
-import { logo } from '../../lib/logo.mjs';
-// Immagini 1200x675 per Google Discover e i social, disegnate al momento della pubblicazione.
+// Copertine 1200x675: ogni immagine mostra i dati dell'articolo. Servono nel sito, su Google Discover e sui social.
 import satori from 'satori'; import { Resvg } from '@resvg/resvg-js'; import fs from 'node:fs'; import path from 'node:path';
-import { articoli, partite, COMP, CAT, SITO, vinta, giornoLungo, ora } from '../../lib/dati';
-const font = (w) => { const d = path.resolve('node_modules/@fontsource/inter/files'); return ['latin', 'latin-ext'].map((s) => ({ name: 'Inter', weight: w, style: 'normal', data: fs.readFileSync(`${d}/inter-${s}-${w}-normal.woff`) })); };
-const fonts = [...font(400), ...font(700)];
+import { articoli, partite, giocate, COMP, SITO, vinta, avv, giornoLungo, ora } from '../../lib/dati';
+const file = (fam, w) => ['latin', 'latin-ext'].map((s) => fs.readFileSync(path.resolve(`node_modules/@fontsource/${fam}/files/${fam}-${s}-${w}-normal.woff`)));
+const fonts = [...file('libre-caslon-condensed', 600).map((data) => ({ name: 'Caslon', weight: 600, style: 'normal', data })), ...file('libre-franklin', 500).map((data) => ({ name: 'Franklin', weight: 500, style: 'normal', data }))];
 const h = (style, children) => ({ type: 'div', props: { style: { display: 'flex', ...style }, children } });
-const palla = `data:image/svg+xml;base64,${Buffer.from(logo().replace('<svg ', '<svg width="512" height="512" ')).toString('base64')}`;
-// Un colore per ogni tipo di pezzo, così le copertine non sono tutte uguali.
-const TEMI = {
-  notte: { bg: 'linear-gradient(120deg, #000 30%, #4a1d04 100%)', t: '#fff', o: '#f0b840', s: '#c9c4bd' },
-  oro: { bg: 'linear-gradient(120deg, #ffd978 0%, #eda41f 100%)', t: '#160f00', o: '#6b3d00', s: '#4d3200' },
-  arancio: { bg: 'linear-gradient(120deg, #e96a14 0%, #a33806 100%)', t: '#fff', o: '#ffe2a6', s: '#ffe9d6' },
-  carta: { bg: 'linear-gradient(120deg, #fffaf0 0%, #f0dfbd 100%)', t: '#1d1d1f', o: '#8a4b00', s: '#5e5648' },
-};
-const tela = (T, figli) => h({ width: 1200, height: 675, backgroundImage: T.bg, color: T.t, fontFamily: 'Inter', flexDirection: 'column', padding: 60, justifyContent: 'space-between', position: 'relative' }, [{ type: 'img', props: { src: palla, width: 430, height: 430, style: { position: 'absolute', left: 735, top: 118 } } }, ...figli]);
-const alto = (T, t) => h({ fontSize: 32, color: T.o, fontWeight: 700 }, t);
-const piede = (T, t) => h({ justifyContent: 'space-between', fontSize: 28, color: T.s }, [h({}, t), h({ color: T.t, fontWeight: 700 }, 'Massima Roma')]);
-const nomi = (T, p, f) => { const larga = f ? 660 : 690, z = Math.min(104, ...[p.casa, p.ospite].map((x) => Math.floor((f ? 830 : 1190) / x.breve.length))); const r = (x, k) => h({ justifyContent: 'space-between', fontSize: z, fontWeight: 700, letterSpacing: '-0.05em', lineHeight: 1.14, width: larga }, [h({}, x.breve), h({ color: T.o }, f ? String(p.punti[k]) : ' ')]); return h({ flexDirection: 'column' }, [r(p.casa, 0), r(p.ospite, 1)]); };
-const gara = (p, f) => { const T = f ? (vinta(p) ? TEMI.oro : TEMI.notte) : p.comp === 'eurocup' ? TEMI.notte : TEMI.arancio; return tela(T, [alto(T, f ? `Finale, ${COMP[p.comp]}` : `${COMP[p.comp]}, ${p.giornata}ª giornata`), nomi(T, p, f), piede(T, p.confermata ? `${giornoLungo(p.data)}, ore ${ora(p.data)}` : giornoLungo(p.data))]); };
-const testo = (T, t, k) => tela(T, [alto(T, k), h({ fontSize: t.length > 60 ? 58 : 70, fontWeight: 700, letterSpacing: '-0.045em', lineHeight: 1.12, width: 670 }, t), piede(T, SITO.sottotitolo)]);
+const svg = (w, hh, dentro, style) => ({ type: 'img', props: { width: w, height: hh, src: `data:image/svg+xml;base64,${Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${hh}" viewBox="0 0 ${w} ${hh}">${dentro}</svg>`).toString('base64')}`, style: { position: 'absolute', ...style } } });
+const C = { porpora: { bg: '#8a1c2c', t: '#fff', a: '#f0b429', g: '#c98790' }, oro: { bg: '#f0b429', t: '#121212', a: '#8a1c2c', g: '#c48f16' }, nero: { bg: '#1d1d1d', t: '#fff', a: '#f0b429', g: '#707070' }, legno: { bg: '#d8702a', t: '#121212', a: '#fff', g: '#ae551a' } };
+const tela = (T, x) => h({ width: 1200, height: 675, background: T.bg, color: T.t, fontFamily: 'Franklin', position: 'relative' }, x);
+const testo = (t, s) => h({ position: 'absolute', ...s }, t);
+const piccolo = { fontSize: 29, left: 60 };
+/** Barre sopra e sotto lo zero. */
+const barre = (T, v, w, hh, gap) => { const m = Math.max(...v.map(Math.abs), 1), b = (w - gap * (v.length - 1)) / v.length, z = hh / 2; return v.map((n, i) => { const a = Math.max(4, (Math.abs(n) / m) * (z - 4)); return `<rect x="${(i * (b + gap)).toFixed(1)}" y="${(n >= 0 ? z - a : z).toFixed(1)}" width="${b.toFixed(1)}" height="${a.toFixed(1)}" fill="${n >= 0 ? T.a : T.g}"/>`; }).join('') + `<rect y="${z - 1.5}" width="${w}" height="3" fill="${T.t}"/>`; };
+// Mezzo campo visto dall'alto, in tratto.
+const campo = (T) => svg(620, 675, `<g fill="none" stroke="${T.g}" stroke-width="6"><path d="M620 40H190v595h430M620 235H430v205h190M430 235a102 102 0 0 1 0 205M620 80H500a270 270 0 0 0 0 515h120"/><circle cx="572" cy="337" r="20"/><path d="M190 240a98 98 0 0 1 0 195"/></g>`, { right: -150, top: 0 });
+const presentazione = (p) => { const T = p.comp === 'eurocup' ? C.oro : C.legno, z = Math.min(158, ...[p.casa, p.ospite].map((x) => Math.floor(1950 / x.breve.length))); return tela(T, [campo(T), testo(`${COMP[p.comp]}, ${p.giornata}ª giornata`, { ...piccolo, top: 52 }), h({ position: 'absolute', left: 60, top: 170, flexDirection: 'column', fontFamily: 'Caslon', fontSize: z, lineHeight: 1.03 }, [h({}, p.casa.breve), h({}, p.ospite.breve)]), testo(p.confermata ? `${giornoLungo(p.data)}, ore ${ora(p.data)}` : `${giornoLungo(p.data)}, orario da definire`, { ...piccolo, fontSize: 36, bottom: 52 })]); };
+const risultato = (p) => { const T = vinta(p) ? C.porpora : C.nero, i = p.inCasa ? 0 : 1, v = p.quarti.map((q) => q[i] - q[1 - i]), z = Math.min(76, ...[p.casa, p.ospite].map((x) => Math.floor(900 / x.breve.length))); const r = (x, k) => h({ width: 590, justifyContent: 'space-between', alignItems: 'baseline', fontFamily: 'Caslon' }, [h({ fontSize: z, whiteSpace: 'nowrap' }, x.breve), h({ fontSize: 142, lineHeight: 1.1, color: p.punti[k] > p.punti[1 - k] ? T.a : T.t }, String(p.punti[k]))]);
+  return tela(T, [testo(`Risultato finale, ${COMP[p.comp]}`, { ...piccolo, top: 52 }), h({ position: 'absolute', left: 60, top: 165, flexDirection: 'column' }, [r(p.casa, 0), r(p.ospite, 1)]), testo(giornoLungo(p.data), { ...piccolo, bottom: 52 }), svg(380, 430, barre(T, v, 380, 430, 14), { right: 60, top: 110 }), h({ position: 'absolute', right: 60, bottom: 52, width: 380, justifyContent: 'space-around', fontSize: 25 }, v.map((n) => h({}, `${n > 0 ? '+' : ''}${n}`)))]); };
+const stagione = () => { const T = C.nero, v = giocate.map((p) => (p.inCasa ? 1 : -1) * (p.punti[0] - p.punti[1])), w = giocate.filter(vinta).length; return tela(T, [svg(1080, 430, barre(T, v, 1080, 430, 10), { left: 60, top: 190 }), testo(`${w} vinte, ${v.length - w} perse`, { left: 60, top: 36, fontFamily: 'Caslon', fontSize: 104 })]); };
+const grafico = (g) => { const T = C.porpora, v = g.map((x) => x.valore), n = v.length, m = Math.max(...v.map(Math.abs)), col = 1080 / n; return tela(T, [svg(1080, 470, barre(T, v, 1080, 470, 60), { left: 60, top: 100 }), ...g.map((x, i) => testo(`${x.valore > 0 ? '+' : ''}${String(x.valore).replace('.', ',')}`, { left: 60 + i * ((1080 + 60) / n), width: (1080 - 60 * (n - 1)) / n, justifyContent: 'center', fontFamily: 'Caslon', fontSize: 74, ...(x.valore >= 0 ? { bottom: 675 - 335 + (x.valore / m) * 231 + 4 } : { top: 335 + (-x.valore / m) * 231 - 4 }) })), ...g.map((x, i) => testo(x.voce, { left: 60 + i * ((1080 + 60) / n), width: (1080 - 60 * (n - 1)) / n, justifyContent: 'center', fontSize: 27, ...(x.valore >= 0 ? { top: 350 } : { top: 286 }) }))]); };
+const titolo = (t) => { const T = C.porpora; return tela(T, [testo(t, { left: 60, top: 60, width: 1040, fontFamily: 'Caslon', fontSize: t.length > 70 ? 92 : 112, lineHeight: 1.03 }), testo(SITO.nome, { ...piccolo, bottom: 52, color: T.a })]); };
 export async function getStaticPaths() {
   const a = (await articoli()).filter((x) => !x.data.immagine).map((x) => ({ params: { id: x.id }, props: { a: x.data } }));
   return [{ params: { id: 'sito' }, props: {} }, ...a, ...partite.map((p) => ({ params: { id: `partita-${p.slug}` }, props: { p } }))];
 }
 export async function GET({ props: { a, p } }) {
   const m = p || (a?.partita && partite.find((x) => x.slug === a.partita));
-  const albero = m ? gara(m, m.finita && m.verificata && (p || a.tipo === 'risultato')) : a ? testo(a.categoria === 'approfondimenti' ? TEMI.oro : TEMI.carta, a.titolo, CAT[a.categoria].nome) : testo(TEMI.notte, 'Notizie, risultati e classifica della Maxima Roma', 'Basket, Serie A ed EuroCup');
-  const svg = await satori(albero, { width: 1200, height: 675, fonts });
-  return new Response(new Resvg(svg).render().asPng(), { headers: { 'content-type': 'image/png' } });
+  const x = m ? (m.finita && m.verificata && (p || a.tipo === 'risultato') ? risultato(m) : presentazione(m)) : a?.grafico?.length ? grafico(a.grafico) : a?.tipo === 'punto' ? stagione() : titolo(a ? a.titolo : `${SITO.nome}, ${SITO.sottotitolo.charAt(0).toLowerCase()}${SITO.sottotitolo.slice(1)}`);
+  return new Response(new Resvg(await satori(x, { width: 1200, height: 675, fonts })).render().asPng(), { headers: { 'content-type': 'image/png' } });
 }
