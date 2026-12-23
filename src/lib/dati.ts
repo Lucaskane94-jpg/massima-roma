@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import stagione from '../data/stagione.json';
+import foto from '../data/foto.json';
 import tv from '../data/tv.json';
 import sito from '../site.json';
 import { giornoLungo, giornoCorto, giornoAnno, ora, giornoISO, medie, vinta, avv, nome, voto } from '../../scripts/testi.mjs';
@@ -30,7 +31,7 @@ export const squadra = (() => {
   const st = medie(D), sa = medie(D, 'serie-a'), ec = medie(D, 'eurocup'), r = new Map(D.rosa.map((x: any) => [x.nome, x]));
   const tutti = new Set([...D.rosa.map((x: any) => x.nome), ...st.map((x: any) => x.nome)]);
   return [...tutti].map((n: any) => ({ nome: n, ...(r.get(n) as any || {}), stat: st.find((x: any) => x.nome === n), sa: sa.find((x: any) => x.nome === n), ec: ec.find((x: any) => x.nome === n) }))
-    .filter((x: any) => x.stat || x.ruolo).map((x: any) => ({ ...x, numero: x.numero ?? x.stat?.numero ?? '', slug: slugGiocatore(x.nome) }))
+    .filter((x: any) => x.stat || x.ruolo).map((x: any) => ({ ...x, numero: x.numero ?? x.stat?.numero ?? '', slug: slugGiocatore(x.nome), foto: (foto as any).giocatori.find((f: any) => f.nome === x.nome && f.foto) || null }))
     .sort((a: any, b: any) => (b.stat?.mpt ?? -1) - (a.stat?.mpt ?? -1));
 })();
 /** Solo chi ha giocato almeno un terzo delle partite, come negli articoli. */

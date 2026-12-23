@@ -1,5 +1,5 @@
 ---
-import '../styles/sito.css';
+import '../styles/sito.css'; import { logo } from '../lib/logo.mjs';
 import { SITO, org } from '../lib/dati';
 interface Props { titolo: string; descrizione: string; immagine?: string; tipo?: string; schema?: any[]; briciole?: [string, string][]; noindex?: boolean; scuro?: boolean; pubblicato?: Date; modificato?: Date }
 const { titolo, descrizione, immagine = '/og/sito.png', tipo = 'website', schema = [], briciole, noindex, scuro, pubblicato, modificato } = Astro.props;
@@ -42,7 +42,7 @@ const voci = [['Notizie', '/notizie/'], ['Partite', '/partite/'], ['Classifica',
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 <header class:list={['barra', { scuro }]}>
   <div class="largo">
-    <a class="marchio" href="/" aria-label={`${SITO.nome}, home`}><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M4 26V6l12 13L28 6v20" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Massima Roma</span></a>
+    <a class="marchio" href="/" aria-label={`${SITO.nome}, home`}><span class="lg" set:html={logo({ id: 'h' })} /><span class="nm">{SITO.nome}<small>{SITO.sottotitolo}</small></span></a>
     <nav aria-label="Principale">{voci.map(([n, u]) => <a href={u} aria-current={Astro.url.pathname.startsWith(u) ? 'page' : undefined}>{n}</a>)}</nav>
   </div>
 </header>
@@ -51,6 +51,7 @@ const voci = [['Notizie', '/notizie/'], ['Partite', '/partite/'], ['Classifica',
 <slot />
 </main>
 <footer>
+  <div class="largo firma"><span set:html={logo({ id: 'p' })} /><p><b>{SITO.nome}</b>{SITO.sottotitolo}</p></div>
   <div class="largo piede">
     <div><p class="fm">Notizie</p>{[['Serie A', '/notizie/serie-a/'], ['EuroCup', '/notizie/eurocup/'], ['Analisi', '/notizie/analisi/'], ['Feed RSS', '/rss.xml']].map(([n, u]) => <a href={u}>{n}</a>)}</div>
     <div><p class="fm">Stagione</p>{[['Calendario e risultati', '/partite/'], ['Classifica', '/classifica/'], ['Giocatori e statistiche', '/squadra/'], ['Derby di Roma', '/derby-roma/']].map(([n, u]) => <a href={u}>{n}</a>)}</div>

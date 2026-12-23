@@ -82,3 +82,42 @@ footer{border-top:1px solid var(--linea);padding:40px 0 48px;font-size:14px;colo
 @media(max-width:620px){.largo{width:calc(100% - 32px)}.card,.c6,.c8,.c12{grid-column:span 12;padding:24px 22px}.notizia,.notizia.c8{padding:0}.griglia{gap:14px}.barra nav{gap:16px;font-size:14px}.marchio span{display:none}.eroe .largo{padding:52px 0 64px}.gara{grid-template-columns:1fr auto;gap:4px 14px}.gara .q{grid-column:1/-1}.testa{flex-wrap:wrap}.corpo{font-size:18px}section.s{padding-top:44px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:620px){.corpo th{white-space:normal}.corpo th,.corpo td{padding:10px 6px}.corpo table{font-size:15px;padding:6px 10px}}
+/* ---- marchio ---- */
+.marchio .lg,.firma>span{display:block;width:38px;height:38px;flex:none}.marchio svg,.firma svg{display:block;width:100%;height:100%}
+.marchio .nm{line-height:1.12;font-size:16px}.marchio small{display:block;font-weight:400;font-size:12px;letter-spacing:0;opacity:.78;margin-top:1px}
+.barra .largo{height:60px}
+.firma{display:flex;align-items:center;gap:14px;padding-bottom:26px}.firma>span{width:56px;height:56px}.firma b{display:block;color:var(--ink);font-size:19px;letter-spacing:-.02em}
+/* ---- apertura ---- */
+.eroe{background:radial-gradient(900px 620px at 82% 46%,#7a2f06 0,#331302 46%,transparent 74%),#000}
+.eroe .due{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:center;text-align:left;padding:56px 0 64px}
+.eroe .motto{font-size:17px;font-weight:600;color:#fff;margin-bottom:26px}
+.eroe .conto,.eroe .bottoni{justify-content:flex-start}.eroe h1{font-size:clamp(44px,7.4vw,92px)}
+.palla svg{width:100%;height:auto;display:block;filter:drop-shadow(0 34px 44px rgba(0,0,0,.55));transform-origin:50% 45%;animation:rimbalzo 5s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes rimbalzo{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-16px) rotate(3deg)}}
+/* ---- ultimi risultati ---- */
+.nastro{background:#111;color:#f5f5f7;border-top:1px solid #2b2b2e}.nastro .largo{display:flex;align-items:center;gap:22px;padding:14px 0}.nastro .nt{font-weight:600;font-size:15px;white-space:nowrap}
+.nastro ol{display:flex;gap:10px;list-style:none;margin:0;padding:0}.nastro .scorri{scrollbar-width:none}.nastro a{display:flex;align-items:center;gap:9px;background:#232326;border-radius:99px;padding:7px 15px 7px 7px;font-size:14px;white-space:nowrap}.nastro a:hover{background:#34343a}
+.nastro b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:13px}.nastro .v b{background:var(--oro-vivo);color:#1d1300}.nastro .p b{background:#55555c;color:#fff}
+/* ---- stagione a barre ---- */
+.stagione{margin-top:64px;padding:64px 0;color:#1d1300;background:linear-gradient(130deg,#ffd978,#f2ab2a 60%,#ec8a26)}
+.stagione .testa{margin-bottom:10px}.stagione .avanti{color:#1d1300;font-weight:600}.stagione .sp{max-width:54ch}
+.barre{display:flex;gap:clamp(3px,.7vw,9px);height:280px;margin:34px 0 40px;position:relative}.barre::after{content:"";position:absolute;inset:50% 0 auto;height:2px;background:#1d1300}
+.barre a{flex:1;position:relative;border-radius:8px}.barre a:hover{background:rgba(255,255,255,.3)}.barre a i{position:absolute;inset-inline:0;max-height:50%}.barre a.v,.barre a.p{display:flex;flex-direction:column;height:50%}.barre a.p{align-self:flex-end}
+.barre a i{max-height:100%}.barre a.v i{bottom:0;background:#1d1300;border-radius:7px 7px 0 0}.barre a.p i{top:0;background:#fff;border-radius:0 0 7px 7px}
+.cifre{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.cifre b{display:block;font-size:clamp(34px,5vw,58px);letter-spacing:-.045em;line-height:1.05}.cifre span{font-size:15px}
+/* ---- riquadri a colori ---- */
+.mvp{flex-direction:row;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(130deg,#fff 40%,#ffe7b4)}.mvp h2{font-size:clamp(28px,3.4vw,40px)}.mvp .maglia,.mvp .ritratto{width:44%;max-width:210px;flex:none}
+.arancio{background:linear-gradient(150deg,#ea6b15,#a53a07);color:#fff}.arancio .occhiello,.arancio p.t{color:#ffe9d6}.oro{background:linear-gradient(150deg,#ffd978,#eda41f);color:#1d1300}.oro .occhiello,.oro p.t{color:#4d3200}
+.gr{margin-top:auto;padding-top:26px;font-size:clamp(25px,2.7vw,32px);font-weight:700;letter-spacing:-.035em;line-height:1.05}
+.arancio p.t::first-letter,.oro p.t::first-letter{text-transform:uppercase}
+/* ---- giocatori ---- */
+.maglia{display:block;width:100%;height:auto;font-family:var(--f)}.ritratto{display:block;width:100%;aspect-ratio:10/11;object-fit:cover;object-position:top;border-radius:20px}
+.fila{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px max(20px,calc((100vw - 1120px)/2)) 20px}.fila .figurina{flex:0 0 218px;scroll-snap-align:center}
+.figurine{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;margin-bottom:20px}
+.figurina{background:#fff;border-radius:var(--r);padding:16px 16px 20px;font-size:14px;color:var(--sec);transition:transform .35s cubic-bezier(.2,.8,.2,1)}.figurina:hover{transform:translateY(-4px)}.figurina b{display:block;color:var(--ink);font-size:18px;letter-spacing:-.02em;margin-top:14px}.figurina span{display:block}.fi{background:radial-gradient(circle at 50% 35%,#ffe3a6,#f0b03a);border-radius:18px;padding:16px 26px}.fi:has(.ritratto){padding:0}
+.profilo{display:grid;grid-template-columns:1fr 260px;align-items:center;gap:30px}.pf small{color:var(--sec);font-size:13px}
+@media(max-width:860px){.eroe .due{grid-template-columns:1fr;padding:30px 0 48px}.palla{order:-1;width:min(230px,58vw);margin:auto}.eroe .testo{text-align:center}.eroe .conto,.eroe .bottoni{justify-content:center}.griglia>.arancio,.griglia>.oro{grid-column:span 6!important}.mvp{grid-column:span 12}}
+@media(max-width:620px){.marchio .nm{display:none}.eroe .motto{margin-bottom:16px;font-size:16px}.stagione{margin-top:44px;padding:44px 0}.barre{height:220px}.cifre{grid-template-columns:1fr 1fr}.griglia>.arancio,.griglia>.oro{grid-column:span 12!important}.figurine{grid-template-columns:1fr 1fr;gap:12px}.figurina{padding:10px 10px 16px}.figurina b{font-size:16px}.fi{padding:12px 18px}.profilo{grid-template-columns:1fr 120px;gap:12px}.nastro .largo{gap:14px}}
+@media(prefers-reduced-motion:reduce){.palla svg{animation:none}}
+a.nero .flusso{margin-top:auto;padding-top:22px;gap:16px}a.nero .flusso i{height:18px}
+@media(min-width:621px){.eroe .motto{display:none}}

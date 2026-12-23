@@ -1,0 +1,11 @@
+---
+// Maglia di fantasia, usata finché non c'è una foto con permesso.
+const { g, id = g.slug } = Astro.props; const cognome = g.nome.split(' ').slice(1).join(' ').toUpperCase();
+---
+{g.foto ? <img class="ritratto" src={g.foto.foto} alt={`${g.nome}, Maxima Roma`} loading="lazy" decoding="async" /> :
+<svg class="maglia" viewBox="0 0 300 330" role="img" aria-label={`Maglia numero ${g.numero}, ${g.nome}`}>
+<defs><linearGradient id={`m${id}`} x1="0" x2="1" y1="0" y2="1"><stop stop-color="#3a3a41" /><stop offset=".5" stop-color="#17171a" /><stop offset="1" stop-color="#08080a" /></linearGradient></defs>
+<path d="M84 12c4 74 128 74 132 0l34 12c-4 46 6 82 30 104v178c-86 20-174 20-260 0V128c24-22 34-58 30-104z" fill={`url(#m${id})`} stroke="#f0b840" stroke-width="7" stroke-linejoin="round" />
+<path d="M20 268c86 20 174 20 260 0M20 284c86 20 174 20 260 0" fill="none" stroke="#f0b840" stroke-width="5" />
+<text x="150" y="122" text-anchor="middle" font-size={cognome.length > 9 ? 22 : 26} font-weight="700" fill="#f0b840" letter-spacing="1">{cognome}</text>
+<text x="150" y="232" text-anchor="middle" font-size="112" font-weight="800" fill="#fff" letter-spacing="-4">{g.numero}</text></svg>}

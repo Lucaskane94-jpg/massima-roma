@@ -52,3 +52,20 @@ content:
           - { name: fonte, label: Fonte, type: string }
           - { name: data, label: Uscito il, type: string }
           - { name: link, label: Link, type: string }
+  - name: foto
+    label: Foto dei giocatori
+    type: file
+    path: src/data/foto.json
+    fields:
+      - name: giocatori
+        label: Giocatori
+        type: object
+        list: true
+        fields:
+          - name: nome
+            label: Giocatore
+            type: select
+            required: true
+            options: { values: ["Fatts Russell", "Hunter Tyson", "Francesco Carnevale", "Andrija Dozic", "Matt Ryan", "Gora Camara", "Federico Bonacini", "Xavier Moon", "Giovanni Veronesi", "Brynton Lemar", "Carl Wheatle", "Mirza Alibegovic", "Aaron Holiday", "Miro Bilan", "John Brown"] }
+          - { name: foto, label: Foto verticale, type: image, required: true }
+          - { name: credito, label: Autore o fonte della foto, type: string, required: true, description: "Solo foto tue o con il permesso di chi le ha scattate" }
