@@ -5,11 +5,11 @@ sommario: "Milano-Maxima Roma di Serie A si gioca domenica 27 dicembre alle 16:0
 categoria: "serie-a"
 tipo: "presentazione"
 data: "2026-12-23T14:59:49.227Z"
-aggiornato: "2026-12-23T14:59:49.227Z"
+aggiornato: "2026-12-23T21:01:27.116Z"
 partita: "milano-maxima-roma-serie-a-13-giornata"
 bozza: false
 automatico: true
-impronta: "efd87a5952ae"
+impronta: "47ef8d5e74a1"
 ---
 
 **Armani Olimpia Milano e Maxima Roma si affrontano domenica 27 dicembre alle 16:00** all'Unipol Forum, per la 13ª giornata di Serie A. In classifica è davanti Milano, a parità di vittorie: per Roma è l'occasione per il sorpasso.
@@ -28,13 +28,13 @@ La partita va in diretta su **LBATV e Sky Sport Basket**. La palla a due è alle
 
 ## Come arriva la Maxima Roma
 
-La squadra di Matteo Cotelli ha vinto tre delle ultime cinque partite tra campionato e coppa. L'ultima è la vittoria [per 107-103](/partite/maxima-roma-trieste-serie-a-12-giornata/) in casa contro Trieste del 20 dicembre. In trasferta, in Serie A, il bilancio è di tre vittorie e tre sconfitte.
+La squadra di Matteo Cotelli ha vinto due delle ultime cinque partite tra campionato e coppa. L'ultima è la sconfitta [per 86-79](/partite/venezia-maxima-roma-eurocup-11-giornata/) in trasferta contro Venezia del 23 dicembre. In trasferta, in Serie A, il bilancio è di tre vittorie e tre sconfitte.
 
+- **P** [Venezia-Maxima Roma 86-79](/partite/venezia-maxima-roma-eurocup-11-giornata/) (EuroCup, 23 dicembre)
 - **V** [Maxima Roma-Trieste 107-103](/partite/maxima-roma-trieste-serie-a-12-giornata/) (Serie A, 20 dicembre)
 - **P** [Maxima Roma-Tenerife 80-85](/partite/maxima-roma-tenerife-eurocup-10-giornata/) (EuroCup, 16 dicembre)
 - **P** [Varese-Maxima Roma 114-82](/partite/varese-maxima-roma-serie-a-11-giornata/) (Serie A, 13 dicembre)
 - **V** [Maxima Roma-Türk Telekom 97-75](/partite/maxima-roma-turk-telekom-eurocup-9-giornata/) (EuroCup, 9 dicembre)
-- **V** [Reggio Emilia-Maxima Roma 89-90](/partite/reggio-emilia-maxima-roma-serie-a-10-giornata/) (Serie A, 6 dicembre)
 
 ## I giocatori da seguire
 

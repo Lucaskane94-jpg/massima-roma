@@ -5,14 +5,14 @@ sommario: "Venezia-Maxima Roma finisce 86-79 in EuroCup. Aaron Holiday è il mig
 categoria: "eurocup"
 tipo: "risultato"
 data: "2026-12-23T20:58:52.182Z"
-aggiornato: "2026-12-23T20:58:52.182Z"
+aggiornato: "2026-12-23T21:01:27.116Z"
 partita: "venezia-maxima-roma-eurocup-11-giornata"
 bozza: false
 automatico: true
-impronta: "47895f023b93"
+impronta: "270b190184c4"
 ---
 
-**La Maxima Roma perde in trasferta contro Umana Reyer Venezia: finisce 86-79.** Nell'11ª giornata di EuroCup, al Palasport Taliercio, a Roma non bastano i 19 punti di [Aaron Holiday](/squadra/aaron-holiday/) e i 13 di [Xavier Moon](/squadra/xavier-moon/).
+**La Maxima Roma perde in trasferta contro Venezia: finisce 86-79.** Nell'11ª giornata di EuroCup, al Palasport Taliercio, a Roma non bastano i 19 punti di [Aaron Holiday](/squadra/aaron-holiday/) e i 13 di [Xavier Moon](/squadra/xavier-moon/).
 
 ## La partita, quarto per quarto
 
@@ -23,9 +23,9 @@ Il primo quarto si chiude 20-19 per Roma, e all'intervallo la Maxima è sotto di
 | Venezia | 19 | 27 | 19 | 21 | **86** |
 | Maxima Roma | 20 | 20 | 20 | 19 | **79** |
 
-## La chiave: una gara equilibrata nei numeri
+## La chiave: il tiro da due
 
-Nelle statistiche di squadra nessuna voce spiega da sola il risultato.
+Pesa soprattutto il tiro da due, 27/48 per Venezia contro 20/50 di Roma.
 
 | Squadra | Maxima Roma | Venezia |
 |---|---|---|

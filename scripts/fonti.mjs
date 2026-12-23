@@ -121,6 +121,17 @@ async function dettaglioEUR(p) {
   const lato = (x) => ({ righe: x.players.map(rigaEUR), tot: totEUR(x.total) });
   return { punti: [g.local.score, g.road.score], quarti: q, box: { casa: lato(s.local), ospite: lato(s.road) }, ...(g.audience ? { spettatori: g.audience } : {}) };
 }
+// Alla sirena i dati "definitivi" di EuroCup arrivano dopo circa dieci minuti: nel frattempo leggo il tabellino in diretta.
+const VIVO = 'https://live.euroleague.net/api';
+const secondi = (m) => { const [a, b] = String(m).split(':').map(Number); return a * 60 + (b || 0); };
+export async function dettaglioVivo(p) {
+  const q = `gamecode=${p.id.slice(4)}&seasoncode=${EUR_STAGIONE}`, t = await json(`${VIVO}/Header?${q}`, 1);
+  if (secondi(t.GameTime) < 2400 || t.RemainingPartialTime !== '00:00' || +t.ScoreA === +t.ScoreB) return null;
+  const b = await json(`${VIVO}/Boxscore?${q}`, 1), [c, o] = b.ByQuarter, chiavi = Object.keys(c).filter((k) => k !== 'Team' && (c[k] || o[k]));
+  const st = (x) => ({ points: x.Points, fieldGoalsMade2: x.FieldGoalsMade2, fieldGoalsAttempted2: x.FieldGoalsAttempted2, fieldGoalsMade3: x.FieldGoalsMade3, fieldGoalsAttempted3: x.FieldGoalsAttempted3, freeThrowsMade: x.FreeThrowsMade, freeThrowsAttempted: x.FreeThrowsAttempted, totalRebounds: x.TotalRebounds, offensiveRebounds: x.OffensiveRebounds, assistances: x.Assistances, steals: x.Steals, turnovers: x.Turnovers, valuation: x.Valuation, timePlayed: /:/.test(x.Minutes) ? secondi(x.Minutes) : 0 });
+  const lato = (s) => ({ righe: s.PlayersStats.map((x) => rigaEUR({ player: { person: { name: x.Player }, dorsal: x.Dorsal }, stats: st(x) })), tot: { ...totEUR(st(s.totr)), sec: secondi(s.totr.Minutes) * 1 } });
+  return { finita: true, punti: [+t.ScoreA, +t.ScoreB], quarti: chiavi.map((k) => [c[k], o[k]]), box: { casa: lato(b.Stats[0]), ospite: lato(b.Stats[1]) } };
+}
 async function classificaEUR(turno) {
   const d = await json(`${EUR}/v3/competitions/U/seasons/${EUR_STAGIONE}/rounds/${turno}/basicstandings`);
   const mio = d.teams.find((t) => t.club.code === EUR_TEAM)?.groupName;
@@ -147,6 +158,12 @@ export async function leggi(prima = { partite: [] }) {
     const { _q, ...p } = grezza; const v = vecchie.get(p.id);
     // Partita appena finita: rileggo il tabellino per tre giorni, perché le statistiche ufficiali vengono corrette.
     const recente = Date.now() - new Date(p.data) < 3 * 864e5;
+    const min = (Date.now() - new Date(p.data)) / 6e4;
+    if (!p.finita && p.comp === 'eurocup' && min > 80 && min < 300) {
+      const vivo = await prova(`Diretta ${p.slug}`, () => dettaglioVivo(p), null);
+      if (vivo && !verifica(vivo).length) { partite.push({ ...p, ...vivo, verificata: true }); continue; }
+      if (v?.verificata) { partite.push(v); continue; }
+    }
     if (p.finita) {
       if (v?.verificata && !recente) Object.assign(p, { punti: v.punti, quarti: v.quarti, box: v.box, verificata: true, spettatori: v.spettatori });
       else {

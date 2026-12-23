@@ -20,7 +20,7 @@ export function salva(file, a, adesso = new Date()) {
     const campo = (k) => { const v = testa.match(new RegExp(`^${k}: *(.*)$`, 'm'))?.[1].trim(); if (v === undefined) return v; try { return JSON.parse(v); } catch { return v.replace(/^'|'$/g, ''); } };
     const vecchia = campo('impronta');
     if (vecchia === segno) return false;
-    if (vecchia !== impronta(campo('titolo') + campo('sommario') + corpo)) return false; // modificato a mano
+    if (vecchia !== impronta(campo('titolo') + campo('sommario') + corpo.trim())) return false; // modificato a mano
     data = campo('data'); bozza = campo('bozza') === true;
   }
   fs.mkdirSync(ART, { recursive: true });
