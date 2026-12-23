@@ -14193,10 +14193,10 @@
     "breve": "Maxima Roma"
    },
    "palazzo": "Palasport Taliercio",
-   "finita": false,
+   "finita": true,
    "punti": [
-    0,
-    0
+    86,
+    79
    ],
    "tv": [
     "Sky Sport",
@@ -14204,7 +14204,633 @@
    ],
    "fonte": "https://www.euroleaguebasketball.net/eurocup/game-center/",
    "inCasa": false,
-   "slug": "venezia-maxima-roma-eurocup-11-giornata"
+   "slug": "venezia-maxima-roma-eurocup-11-giornata",
+   "quarti": [
+    [
+     19,
+     20
+    ],
+    [
+     27,
+     20
+    ],
+    [
+     19,
+     20
+    ],
+    [
+     21,
+     19
+    ]
+   ],
+   "box": {
+    "casa": {
+     "righe": [
+      {
+       "nome": "Enoch Boakye",
+       "numero": "13",
+       "min": 20,
+       "pt": 12,
+       "t2": [
+        5,
+        7
+       ],
+       "t3": [
+        0,
+        0
+       ],
+       "tl": [
+        2,
+        5
+       ],
+       "rimb": 3,
+       "ass": 0,
+       "rec": 0,
+       "perse": 1,
+       "val": 10
+      },
+      {
+       "nome": "Ky Bowman",
+       "numero": "8",
+       "min": 28,
+       "pt": 6,
+       "t2": [
+        3,
+        6
+       ],
+       "t3": [
+        0,
+        2
+       ],
+       "tl": [
+        0,
+        0
+       ],
+       "rimb": 8,
+       "ass": 0,
+       "rec": 1,
+       "perse": 2,
+       "val": 3
+      },
+      {
+       "nome": "Giovanni De Nicolao",
+       "numero": "5",
+       "min": 28,
+       "pt": 13,
+       "t2": [
+        5,
+        9
+       ],
+       "t3": [
+        1,
+        6
+       ],
+       "tl": [
+        0,
+        0
+       ],
+       "rimb": 3,
+       "ass": 2,
+       "rec": 1,
+       "perse": 2,
+       "val": 4
+      },
+      {
+       "nome": "Sasha Grant",
+       "numero": "44",
+       "min": 8,
+       "pt": 2,
+       "t2": [
+        1,
+        1
+       ],
+       "t3": [
+        0,
+        2
+       ],
+       "tl": [
+        0,
+        0
+       ],
+       "rimb": 2,
+       "ass": 0,
+       "rec": 0,
+       "perse": 0,
+       "val": 2
+      },
+      {
+       "nome": "Giga Janelidze",
+       "numero": "14",
+       "min": 0,
+       "pt": 0,
+       "t2": [
+        0,
+        0
+       ],
+       "t3": [
+        0,
+        0
+       ],
+       "tl": [
+        0,
+        0
+       ],
+       "rimb": 0,
+       "ass": 0,
+       "rec": 0,
+       "perse": 0,
+       "val": 0
+      },
+      {
+       "nome": "Octavio Maretto",
+       "numero": "1",
+       "min": 8,
+       "pt": 0,
+       "t2": [
+        0,
+        1
+       ],
+       "t3": [
+        0,
+        0
+       ],
+       "tl": [
+        0,
+        0
+       ],
+       "rimb": 1,
+       "ass": 2,
+       "rec": 2,
+       "perse": 0,
+       "val": 4
+      },
+      {
+       "nome": "Louis Olinde",
+       "numero": "19",
+       "min": 20,
+       "pt": 6,
+       "t2": [
+        0,
+        0
+       ],
+       "t3": [
+        0,
+        1
+       ],
+       "tl": [
+        6,
+        6
+       ],
+       "rimb": 4,
+       "ass": 2,
+       "rec": 0,
+       "perse": 1,
+       "val": 13
+      },
+      {
+       "nome": "Jordan Parks",
+       "numero": "22",
+       "min": 20,
+       "pt": 8,
+       "t2": [
+        3,
+        6
+       ],
+       "t3": [
+        0,
+        3
+       ],
+       "tl": [
+        2,
+        4
+       ],
+       "rimb": 1,
+       "ass": 0,
+       "rec": 0,
+       "perse": 0,
+       "val": 2
+      },
+      {
+       "nome": "Sir'Jabari Rice",
+       "numero": "10",
+       "min": 4,
+       "pt": 0,
+       "t2": [
+        0,
+        0
+       ],
+       "t3": [
+        0,
+        1
+       ],
+       "tl": [
+        0,
+        0
+       ],
+       "rimb": 1,
+       "ass": 0,
+       "rec": 0,
+       "perse": 0,
+       "val": 0
+      },
+      {
+       "nome": "Amedeo Tessitori",
+       "numero": "00",
+       "min": 20,
+       "pt": 8,
+       "t2": [
+        2,
+        5
+       ],
+       "t3": [
+        0,
+        1
+       ],
+       "tl": [
+        4,
+        4
+       ],
+       "rimb": 5,
+       "ass": 2,
+       "rec": 0,
+       "perse": 2,
+       "val": 11
+      },
+      {
+       "nome": "Glynn Watson",
+       "numero": "30",
+       "min": 19,
+       "pt": 18,
+       "t2": [
+        3,
+        4
+       ],
+       "t3": [
+        4,
+        5
+       ],
+       "tl": [
+        0,
+        0
+       ],
+       "rimb": 4,
+       "ass": 3,
+       "rec": 0,
+       "perse": 1,
+       "val": 22
+      },
+      {
+       "nome": "Kyle Wiltjer",
+       "numero": "33",
+       "min": 25,
+       "pt": 13,
+       "t2": [
+        5,
+        9
+       ],
+       "t3": [
+        0,
+        3
+       ],
+       "tl": [
+        3,
+        5
+       ],
+       "rimb": 6,
+       "ass": 2,
+       "rec": 1,
+       "perse": 1,
+       "val": 11
+      }
+     ],
+     "tot": {
+      "pt": 86,
+      "t2": [
+       27,
+       48
+      ],
+      "t3": [
+       5,
+       24
+      ],
+      "tl": [
+       17,
+       24
+      ],
+      "rimb": 44,
+      "rimbO": 15,
+      "ass": 13,
+      "rec": 5,
+      "perse": 10,
+      "val": 88,
+      "sec": 12000
+     }
+    },
+    "ospite": {
+     "righe": [
+      {
+       "nome": "Mirza Alibegovic",
+       "numero": "5",
+       "min": 13,
+       "pt": 3,
+       "t2": [
+        0,
+        0
+       ],
+       "t3": [
+        1,
+        2
+       ],
+       "tl": [
+        0,
+        0
+       ],
+       "rimb": 1,
+       "ass": 0,
+       "rec": 0,
+       "perse": 0,
+       "val": 5
+      },
+      {
+       "nome": "Miro Bilan",
+       "numero": "2",
+       "min": 23,
+       "pt": 10,
+       "t2": [
+        3,
+        8
+       ],
+       "t3": [
+        0,
+        0
+       ],
+       "tl": [
+        4,
+        6
+       ],
+       "rimb": 7,
+       "ass": 0,
+       "rec": 0,
+       "perse": 1,
+       "val": 10
+      },
+      {
+       "nome": "Federico Bonacini",
+       "numero": "23",
+       "min": 0,
+       "pt": 0,
+       "t2": [
+        0,
+        0
+       ],
+       "t3": [
+        0,
+        0
+       ],
+       "tl": [
+        0,
+        0
+       ],
+       "rimb": 0,
+       "ass": 0,
+       "rec": 0,
+       "perse": 0,
+       "val": 0
+      },
+      {
+       "nome": "John Brown",
+       "numero": "00",
+       "min": 19,
+       "pt": 8,
+       "t2": [
+        3,
+        6
+       ],
+       "t3": [
+        0,
+        0
+       ],
+       "tl": [
+        2,
+        4
+       ],
+       "rimb": 3,
+       "ass": 1,
+       "rec": 0,
+       "perse": 0,
+       "val": 9
+      },
+      {
+       "nome": "Gora Camara",
+       "numero": "29",
+       "min": 10,
+       "pt": 0,
+       "t2": [
+        0,
+        2
+       ],
+       "t3": [
+        0,
+        0
+       ],
+       "tl": [
+        0,
+        0
+       ],
+       "rimb": 3,
+       "ass": 0,
+       "rec": 0,
+       "perse": 1,
+       "val": -1
+      },
+      {
+       "nome": "Aaron Holiday",
+       "numero": "3",
+       "min": 28,
+       "pt": 19,
+       "t2": [
+        4,
+        9
+       ],
+       "t3": [
+        3,
+        5
+       ],
+       "tl": [
+        2,
+        2
+       ],
+       "rimb": 3,
+       "ass": 2,
+       "rec": 1,
+       "perse": 4,
+       "val": 14
+      },
+      {
+       "nome": "Xavier Moon",
+       "numero": "17",
+       "min": 24,
+       "pt": 13,
+       "t2": [
+        5,
+        7
+       ],
+       "t3": [
+        0,
+        0
+       ],
+       "tl": [
+        3,
+        3
+       ],
+       "rimb": 1,
+       "ass": 4,
+       "rec": 0,
+       "perse": 1,
+       "val": 17
+      },
+      {
+       "nome": "Fatts Russell",
+       "numero": "1",
+       "min": 16,
+       "pt": 11,
+       "t2": [
+        1,
+        4
+       ],
+       "t3": [
+        2,
+        7
+       ],
+       "tl": [
+        3,
+        4
+       ],
+       "rimb": 3,
+       "ass": 1,
+       "rec": 1,
+       "perse": 2,
+       "val": 4
+      },
+      {
+       "nome": "Matt Ryan",
+       "numero": "32",
+       "min": 3,
+       "pt": 0,
+       "t2": [
+        0,
+        1
+       ],
+       "t3": [
+        0,
+        1
+       ],
+       "tl": [
+        0,
+        0
+       ],
+       "rimb": 0,
+       "ass": 1,
+       "rec": 0,
+       "perse": 0,
+       "val": -4
+      },
+      {
+       "nome": "Hunter Tyson",
+       "numero": "4",
+       "min": 25,
+       "pt": 4,
+       "t2": [
+        2,
+        6
+       ],
+       "t3": [
+        0,
+        4
+       ],
+       "tl": [
+        0,
+        0
+       ],
+       "rimb": 6,
+       "ass": 0,
+       "rec": 1,
+       "perse": 2,
+       "val": 2
+      },
+      {
+       "nome": "Giovanni Veronesi",
+       "numero": "16",
+       "min": 19,
+       "pt": 3,
+       "t2": [
+        0,
+        2
+       ],
+       "t3": [
+        1,
+        3
+       ],
+       "tl": [
+        0,
+        0
+       ],
+       "rimb": 3,
+       "ass": 0,
+       "rec": 1,
+       "perse": 0,
+       "val": 2
+      },
+      {
+       "nome": "Carl Wheatle",
+       "numero": "24",
+       "min": 22,
+       "pt": 8,
+       "t2": [
+        2,
+        5
+       ],
+       "t3": [
+        1,
+        2
+       ],
+       "tl": [
+        1,
+        1
+       ],
+       "rimb": 9,
+       "ass": 2,
+       "rec": 1,
+       "perse": 1,
+       "val": 16
+      }
+     ],
+     "tot": {
+      "pt": 79,
+      "t2": [
+       20,
+       50
+      ],
+      "t3": [
+       8,
+       24
+      ],
+      "tl": [
+       15,
+       20
+      ],
+      "rimb": 43,
+      "rimbO": 20,
+      "ass": 11,
+      "rec": 5,
+      "perse": 12,
+      "val": 78,
+      "sec": 12000
+     }
+    }
+   },
+   "spettatori": 2913,
+   "verificata": true
   },
   {
    "id": "lba-25459",
@@ -14989,13 +15615,13 @@
      "pos": 2,
      "nome": "Umana Reyer Venezia",
      "breve": "Venezia",
-     "g": 10,
-     "v": 6,
+     "g": 11,
+     "v": 7,
      "p": 4,
      "casa": "4-0",
      "fuori": "2-4",
-     "pf": 911,
-     "ps": 832,
+     "pf": 997,
+     "ps": 911,
      "qualificata": false
     },
     {
@@ -15015,13 +15641,13 @@
      "pos": 4,
      "nome": "Maxima Roma",
      "breve": "Maxima Roma",
-     "g": 10,
+     "g": 11,
      "v": 5,
-     "p": 5,
+     "p": 6,
      "casa": "4-1",
      "fuori": "1-4",
-     "pf": 865,
-     "ps": 832,
+     "pf": 944,
+     "ps": 918,
      "qualificata": false
     },
     {
@@ -15052,28 +15678,28 @@
     },
     {
      "pos": 7,
-     "nome": "Turk Telekom Ankara",
-     "breve": "Türk Telekom",
-     "g": 10,
-     "v": 3,
+     "nome": "Šiauliai Basketball",
+     "breve": "Šiauliai",
+     "g": 11,
+     "v": 4,
      "p": 7,
-     "casa": "2-3",
+     "casa": "3-3",
      "fuori": "1-4",
-     "pf": 824,
-     "ps": 854,
+     "pf": 885,
+     "ps": 959,
      "qualificata": false
     },
     {
      "pos": 8,
-     "nome": "Šiauliai Basketball",
-     "breve": "Šiauliai",
-     "g": 10,
+     "nome": "Turk Telekom Ankara",
+     "breve": "Türk Telekom",
+     "g": 11,
      "v": 3,
-     "p": 7,
+     "p": 8,
      "casa": "2-3",
-     "fuori": "1-4",
-     "pf": 798,
-     "ps": 875,
+     "fuori": "1-5",
+     "pf": 908,
+     "ps": 941,
      "qualificata": false
     }
    ]
