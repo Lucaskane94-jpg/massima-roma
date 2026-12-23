@@ -44,12 +44,13 @@ const voci = [['Notizie', '/notizie/'], ['Approfondimenti', '/approfondimenti/']
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
-<header class="largo testata">
+<header class="cima"><div class="largo testata">
   <p class="oggi"><b class="maiu">{giornoLungo(new Date())}</b>Stagione 2026/27</p>
   <a class="nome" href="/" aria-label={`${SITO.nome}, prima pagina`}><span class="riga"><Fragment set:html={logo({ id: 'h' })} /><strong>{SITO.nome}</strong></span><small>{SITO.sottotitolo}</small></a>
-  <button class="tema" type="button" data-tema-btn aria-label="Cambia tema chiaro o scuro"><span class="a-scuro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z" /></svg><em style="font-style:normal">Tema scuro</em></span><span class="a-chiaro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="currentColor" stroke="none" /><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400" /></svg><em style="font-style:normal">Tema chiaro</em></span></button>
-</header>
-<div class="menu"><nav class="largo" aria-label="Principale">{voci.map(([n, u]) => <a href={u} aria-current={Astro.url.pathname.startsWith(u) ? 'page' : undefined}>{n}</a>)}</nav></div>
+  <div class="azioni"><button class="tema" type="button" data-tema-btn aria-label="Cambia tema chiaro o scuro"><span class="a-scuro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z" /></svg><em style="font-style:normal">Tema scuro</em></span><span class="a-chiaro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="currentColor" stroke="none" /><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400" /></svg><em style="font-style:normal">Tema chiaro</em></span></button>
+  <button class="trattini" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><i></i><i></i><i></i></button></div>
+</div></header>
+<div class="menu" id="menu"><nav class="largo" aria-label="Principale">{voci.map(([n, u]) => <a href={u} aria-current={Astro.url.pathname.startsWith(u) ? 'page' : undefined}>{n}</a>)}{[['Derby di Roma', '/derby-roma/'], ['Guida alla squadra', '/maxima-roma/'], ['Dove gioca', '/dove-gioca-maxima-roma/']].map(([n, u]) => <a class="mob" href={u} aria-current={Astro.url.pathname === u ? 'page' : undefined}>{n}</a>)}</nav></div>
 <main id="contenuto">
 {briciole && <nav class="briciole largo" aria-label="Percorso"><a href="/">Home</a>{briciole.slice(0, -1).map(([n, u]) => <><span aria-hidden="true">›</span><a href={u}>{n}</a></>)}</nav>}
 <slot />
@@ -64,6 +65,11 @@ const voci = [['Notizie', '/notizie/'], ['Approfondimenti', '/approfondimenti/']
   <p class="nota">Massima Roma è un sito di tifosi, non ufficiale e non collegato alla società Maxima Roma, alla Lega Basket o a EuroCup. Dati: Lega Basket Serie A ed Euroleague Basketball.</p></div>
 </footer>
 <script>
+  const tr = document.querySelector<HTMLButtonElement>('.trattini')!, mn = document.getElementById('menu')!;
+  const apri = (si: boolean) => { mn.classList.toggle('aperto', si); tr.setAttribute('aria-expanded', String(si)); tr.setAttribute('aria-label', si ? 'Chiudi il menu' : 'Apri il menu'); };
+  tr.addEventListener('click', () => apri(!mn.classList.contains('aperto')));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mn.classList.contains('aperto')) { apri(false); tr.focus(); } });
+  document.addEventListener('click', (e) => { if (!(e.target as Element).closest('.menu,.trattini')) apri(false); });
   document.querySelector('[data-tema-btn]')?.addEventListener('click', () => { const d = document.documentElement, t = d.dataset.tema === 'scuro' ? 'chiaro' : 'scuro'; d.dataset.tema = t; document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content = t === 'scuro' ? '#121212' : '#ffffff'; try { localStorage.setItem('tema', t); } catch {} });
 </script>
 </body>

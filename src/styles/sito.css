@@ -116,3 +116,19 @@ footer{border-top:3px solid var(--filo-forte);margin-top:20px;padding:26px 0 44p
 }
 @media print{.menu,.tabellone,.tema,.condividi,footer{display:none}}
 @media(max-width:680px){.prima>.centro{margin:0;padding:0!important;border:0!important}.prima>.lato{margin-top:24px;padding-top:24px!important;border-top:1px solid var(--filo)!important}.nome small{max-width:none;font-size:12.5px}.menu nav{gap:13px;justify-content:space-between}.menu a{font-size:13px}.capo h2{font-size:28px}}
+/* menu a tre trattini sul telefono */
+.azioni{justify-self:end;display:flex;gap:8px}.trattini,.mob{display:none!important}
+@media(max-width:680px){
+  .cima{position:sticky;top:0;z-index:30;background:var(--carta);border-bottom:1px solid var(--filo-forte)}
+  .testata{padding:9px 0 8px}.nome .riga svg{width:32px;height:32px}.nome strong{font-size:29px}.nome small{font-size:12px;margin-top:2px}
+  .tema{width:44px;padding:0;justify-content:center;border-color:transparent}
+  .trattini{display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;padding:0;background:none;border:1px solid transparent;cursor:pointer;color:var(--ink)}
+  .trattini i{width:23px;height:2px;background:currentColor;transition:transform .2s,opacity .2s}
+  .trattini[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}.trattini[aria-expanded=true] i:nth-child(2){opacity:0}.trattini[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .menu{display:none;position:sticky;top:66px;z-index:29;border-top:0}.menu.aperto{display:block;height:0;border:0;overflow:visible}
+  .menu.aperto nav{display:flex;flex-direction:column;gap:0;width:100%;padding:4px 18px 16px;background:var(--carta);border-bottom:3px solid var(--filo-forte);max-height:calc(100dvh - 66px);overflow-y:auto}
+  .menu a,.mob{display:block!important}.menu a{padding:12px 0;font:600 27px/1.15 var(--titoli);border-bottom:1px solid var(--filo)}.menu a:last-child{border:0}.menu a[aria-current]{color:var(--porpora);border-color:var(--filo);font-weight:600}
+  .menu a.mob{font:500 16px/1.3 var(--gui);padding:12px 0}
+  html{scroll-padding-top:84px}
+}
+@media(prefers-reduced-motion:reduce){.trattini i{transition:none}}
