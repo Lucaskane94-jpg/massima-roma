@@ -5,11 +5,11 @@ sommario: "Milano-Maxima Roma di Serie A si gioca domenica 27 dicembre alle 16:0
 categoria: "serie-a"
 tipo: "presentazione"
 data: "2026-12-23T14:59:49.227Z"
-aggiornato: "2026-12-23T21:01:27.116Z"
+aggiornato: "2026-12-26T23:42:16.897Z"
 partita: "milano-maxima-roma-serie-a-13-giornata"
 bozza: false
 automatico: true
-impronta: "47ef8d5e74a1"
+impronta: "e80cbfc0e6f1"
 ---
 
 **Armani Olimpia Milano e Maxima Roma si affrontano domenica 27 dicembre alle 16:00** all'Unipol Forum, per la 13ª giornata di Serie A. In classifica è davanti Milano, a parità di vittorie: per Roma è l'occasione per il sorpasso.
@@ -54,4 +54,4 @@ Roma segna 2,3 punti in più a partita: una gara a punteggio alto le conviene.
 
 ## Cosa c'è in palio
 
-La Maxima è al quinto posto con 16 punti, gli stessi di Milano e Treviso. La capolista è Virtus Bologna a 22. Il vantaggio sulla nona, Udine, è di 4 punti. Tutti i dettagli nella [classifica di Serie A](/classifica/#serie-a).
+La Maxima è al quinto posto con 16 punti, gli stessi di Milano e Treviso. La capolista è Virtus Bologna a 24. Il vantaggio sulla nona, Udine, è di 4 punti. Tutti i dettagli nella [classifica di Serie A](/classifica/#serie-a).
