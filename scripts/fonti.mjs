@@ -91,11 +91,11 @@ async function partiteLBA() {
     tv: (d.broadcasters?.[m.id] || []).map((x) => canale(x.name)), fonte: `https://www.legabasket.it/game/${m.id}`,
   }));
 }
-export async function dettaglioLBA(p) {
-  const d = await json(`${LBA}/get-championships-matches-by-id?id=${p.id.slice(4)}`); const m = d.match, s = d.scores;
+export async function dettaglioLBA(p, tentativi = 5) {
+  const d = await json(`${LBA}/get-championships-matches-by-id?id=${p.id.slice(4)}`, tentativi); const m = d.match, s = d.scores;
   const q = [1, 2, 3, 4].map((i) => [m[`q${i}_hs`], m[`q${i}_vs`]]);
   if (m.ot_hs || m.ot_vs) q.push([m.ot_hs, m.ot_vs]);
-  return { punti: [m.home_final_score, m.visitor_final_score], quarti: q,
+  return { finita: String(m.game_status) === '2', punti: [m.home_final_score, m.visitor_final_score], quarti: q,
     box: { casa: { righe: s.ht.rows.map(rigaLBA), tot: totLBA(s.ht.totals) }, ospite: { righe: s.vt.rows.map(rigaLBA), tot: totLBA(s.vt.totals) } } };
 }
 async function classificaLBA() {
@@ -132,6 +132,13 @@ export async function dettaglioVivo(p) {
   const lato = (s) => ({ righe: s.PlayersStats.map((x) => rigaEUR({ player: { person: { name: x.Player }, dorsal: x.Dorsal }, stats: st(x) })), tot: { ...totEUR(st(s.totr)), sec: secondi(s.totr.Minutes) * 1 } });
   return { finita: true, punti: [+t.ScoreA, +t.ScoreB], quarti: chiavi.map((k) => [c[k], o[k]]), box: { casa: lato(b.Stats[0]), ospite: lato(b.Stats[1]) } };
 }
+/** Lettura leggera di una sola partita, per accorgersi della sirena. Risponde solo a gara chiusa e con i quarti che danno il finale. */
+export async function sirena(p) {
+  const x = p.comp === 'serie-a' ? await dettaglioLBA(p, 1) : await dettaglioVivo(p);
+  if (!x?.finita || x.punti[0] === x.punti[1] || !Math.max(...x.punti)) return null;
+  if ([0, 1].some((i) => x.quarti.reduce((a, q) => a + q[i], 0) !== x.punti[i])) return null;
+  return { ...p, ...x, verificata: verifica(x).length === 0 };
+}
 async function classificaEUR(turno) {
   const d = await json(`${EUR}/v3/competitions/U/seasons/${EUR_STAGIONE}/rounds/${turno}/basicstandings`);
   const mio = d.teams.find((t) => t.club.code === EUR_TEAM)?.groupName;
@@ -164,6 +171,8 @@ export async function leggi(prima = { partite: [] }) {
       if (vivo && !verifica(vivo).length) { partite.push({ ...p, ...vivo, verificata: true }); continue; }
       if (v?.verificata) { partite.push(v); continue; }
     }
+    // Il calendario può restare indietro rispetto al tabellino: un finale già letto non si perde.
+    if (!p.finita && v?.finita) { partite.push(v); continue; }
     if (p.finita) {
       if (v?.verificata && !recente) Object.assign(p, { punti: v.punti, quarti: v.quarti, box: v.box, verificata: true, spettatori: v.spettatori });
       else {

@@ -133,6 +133,18 @@ function posta(d, p, io) {
   return t + ' Tutti i dettagli nella [classifica di Serie A](/classifica/#serie-a).';
 }
 
+// ================= PRIMO LANCIO =================
+/** Esce alla sirena se il finale è ufficiale ma il tabellino non è ancora completo. Poi lo stesso indirizzo diventa l'articolo intero. */
+export function lancio(p) {
+  const A = avv(p), N = nome(p), P = p.punti.join('-'), W = vinta(p), comp = COMP[p.comp], ts = p.quarti.length > 4;
+  return {
+    titolo: `${N} ${P}: risultato finale e parziali`, titoloSeo: `${N} ${P}: risultato finale`,
+    sommario: `${N} finisce ${P} in ${comp}. ${W ? 'Vittoria' : 'Sconfitta'} della Maxima: i parziali, poi tabellino e pagelle.`,
+    categoria: p.comp, tipo: 'risultato', partita: p.slug,
+    corpo: `**La Maxima Roma ${W ? 'vince' : 'perde'} ${p.inCasa ? 'in casa' : 'in trasferta'} contro ${A.breve}: ${ts ? 'dopo i supplementari ' : ''}finisce ${P}.** ${nella(p)}, ${dove(p)}.\n\n## I parziali\n\n| | ${p.quarti.map((_, k) => (k < 4 ? `${k + 1}°` : 'TS')).join(' | ')} | Finale |\n|---|${p.quarti.map(() => '---').join('|')}|---|\n| ${p.casa.breve} | ${p.quarti.map((q) => q[0]).join(' | ')} | **${p.punti[0]}** |\n| ${p.ospite.breve} | ${p.quarti.map((q) => q[1]).join(' | ')} | **${p.punti[1]}** |\n\nTabellino, pagelle e cronaca arrivano in questa pagina appena le statistiche ufficiali sono complete.`,
+  };
+}
+
 // ================= RISULTATO =================
 /** Voto statistico: parte da 5 e si muove con la valutazione ufficiale, corretta per i minuti giocati. */
 export const voto = (r) => { const v = 5 + r.val / 7 + (r.min >= 25 && r.val < 5 ? -0.5 : 0); return Math.min(9, Math.max(4, Math.round(v * 2) / 2)); };

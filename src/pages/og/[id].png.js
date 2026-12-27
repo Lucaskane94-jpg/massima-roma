@@ -25,6 +25,6 @@ export async function getStaticPaths() {
 }
 export async function GET({ props: { a, p } }) {
   const m = p || (a?.partita && partite.find((x) => x.slug === a.partita));
-  const x = m ? (m.finita && m.verificata && (p || a.tipo === 'risultato') ? risultato(m) : presentazione(m)) : a?.grafico?.length ? grafico(a.grafico) : a?.tipo === 'punto' ? stagione() : titolo(a ? a.titolo : `${SITO.nome}, ${SITO.sottotitolo.charAt(0).toLowerCase()}${SITO.sottotitolo.slice(1)}`);
+  const x = m ? (m.finita && m.quarti && (m.verificata || !p) && (p || a.tipo === 'risultato') ? risultato(m) : presentazione(m)) : a?.grafico?.length ? grafico(a.grafico) : a?.tipo === 'punto' ? stagione() : titolo(a ? a.titolo : `${SITO.nome}, ${SITO.sottotitolo.charAt(0).toLowerCase()}${SITO.sottotitolo.slice(1)}`);
   return new Response(new Resvg(await satori(x, { width: 1200, height: 675, fonts })).render().asPng(), { headers: { 'content-type': 'image/png' } });
 }

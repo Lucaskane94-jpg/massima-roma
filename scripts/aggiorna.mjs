@@ -2,7 +2,8 @@
 // Uso: node scripts/aggiorna.mjs            un giro solo
 //      node scripts/aggiorna.mjs --attendi  se una partita sta per finire, resta in ascolto fino al risultato
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
-import { leggi } from './fonti.mjs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { leggi, sirena } from './fonti.mjs';
 import * as T from './testi.mjs';
 
 const RAD = path.resolve(import.meta.dirname, '..'), DATI = `${RAD}/src/data/stagione.json`, ART = `${RAD}/src/content/articoli`, SPUNTI = `${RAD}/src/data/spunti.json`;
@@ -59,6 +60,25 @@ async function radar() {
   } catch (e) { console.log('Radar non disponibile:', e.message); }
 }
 
+// ---------- pubblicazione immediata, senza aspettare la fine del processo ----------
+const git = (...a) => execFileSync('git', a, { cwd: RAD, encoding: 'utf8' });
+function pubblica(nuovi, messaggio) {
+  if (!process.env.GITHUB_ACTIONS) return;
+  git('config', 'user.name', 'Lucaskane94-jpg'); git('config', 'user.email', '270940623+Lucaskane94-jpg@users.noreply.github.com');
+  git('add', 'src/data', 'src/content');
+  if (git('diff', '--cached', '--name-only').trim()) git('commit', '-m', messaggio);
+  for (let i = 1; ; i++) { try { git('pull', '--rebase', '-X', 'theirs'); git('push'); break; } catch (e) { spawnSync('git', ['rebase', '--abort'], { cwd: RAD }); if (i >= 4) throw e; spawnSync('sleep', ['2']); } }
+  console.log(new Date().toISOString(), 'Inviato:', messaggio);
+  if (nuovi.length) spawnSync('node', ['scripts/indexnow.mjs', ...nuovi], { cwd: RAD, stdio: 'inherit', timeout: 180000 });
+}
+/** Alla sirena scrive subito l'articolo della partita, senza rileggere calendari e classifiche. */
+export async function lampo(dati, p, leggiSirena = sirena) {
+  const x = await leggiSirena(p); if (!x) return null;
+  const nuovi = { ...dati, partite: dati.partite.map((q) => (q.id === p.id ? x : q)) }, n = `${p.slug}-risultato-tabellino`;
+  const cambiato = salva(n, x.verificata ? T.risultato(nuovi, x) : T.lancio(x)); scrivi(DATI, nuovi);
+  return { dati: nuovi, partita: x, nuovi: cambiato ? [n] : [] };
+}
+
 async function giro() {
   const prima = leggiJson(DATI, { partite: [] }), { dati, avvisi } = await leggi(prima);
   if (!dati.partite.length) throw new Error('Nessuna partita letta: non tocco nulla.');
@@ -72,15 +92,23 @@ if (process.argv[1] === import.meta.filename) {
   let { dati, nuovi } = await giro(); const tutti = new Set(nuovi);
   if (process.argv.includes('--attendi')) {
     // Gli orari di GitHub saltano anche per ore: se si gioca entro 5 ore resto acceso e aspetto.
-    // Prima della fine dormo, da 75 minuti dopo la palla a due controllo ogni 45 secondi.
+    // Prima della fine dormo. Da 75 minuti dopo la palla a due guardo solo quella partita: ogni 30 secondi, poi ogni 10.
     const min = (p) => (Date.now() - new Date(p.data)) / 6e4, limite = Date.now() + 300 * 6e4;
     const attesa = () => dati.partite.find((p) => p.confermata && !p.verificata && min(p) > -300 && min(p) < 200);
-    let p;
+    if (nuovi.length) try { pubblica(nuovi, 'Aggiornamento automatico'); tutti.clear(); } catch (e) { console.log(e.message); }
+    let p, uscita = false, completo = Date.now();
     while ((p = attesa()) && Date.now() < limite) {
       if (min(p) < 75) { const m = Math.min(75 - min(p), 30, (limite - Date.now()) / 6e4 + 0.1); console.log(`${p.slug}: ricontrollo tra ${Math.ceil(m)} minuti`); await pausa(m * 6e4); continue; }
-      console.log('In ascolto:', p.slug); await pausa(45000);
-      try { ({ dati, nuovi } = await giro()); nuovi.forEach((n) => tutti.add(n)); } catch (e) { console.log(e.message); }
+      await pausa(min(p) < 92 ? 30000 : 10000);
+      try {
+        const x = await lampo(dati, p);
+        if (x) { dati = x.dati; if (x.nuovi.length) { uscita = true; console.log(new Date().toISOString(), 'Sirena:', p.slug); pubblica(x.nuovi, `${T.nome(x.partita)} ${x.partita.punti.join('-')}`); } }
+        // Rete di sicurezza: ogni cinque minuti un giro completo, se la lettura veloce non basta.
+        else if (Date.now() - completo > 3e5) { completo = Date.now(); ({ dati, nuovi } = await giro()); if (nuovi.length) { uscita = true; pubblica(nuovi, 'Aggiornamento automatico'); } }
+      } catch (e) { console.log(e.message); }
     }
+    // Dopo la partita: classifica e correzioni ufficiali, dopo 3, 10 e 25 minuti.
+    if (uscita && !p) for (const m of [3, 7, 15]) { await pausa(m * 6e4); try { ({ dati, nuovi } = await giro()); pubblica(nuovi, 'Classifica e correzioni'); } catch (e) { console.log(e.message); } }
     if (p && process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'ancora=si\n');
   }
   await radar();
