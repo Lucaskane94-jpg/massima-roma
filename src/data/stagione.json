@@ -14849,8 +14849,8 @@
    "palazzo": "Unipol Forum",
    "finita": false,
    "punti": [
-    0,
-    0
+    17,
+    4
    ],
    "tv": [
     "LBATV",
@@ -15401,6 +15401,19 @@
    },
    {
     "pos": 2,
+    "nome": "Napoli Basketball",
+    "breve": "Napoli",
+    "pt": 20,
+    "g": 13,
+    "v": 10,
+    "p": 3,
+    "casa": "4-2",
+    "fuori": "6-1",
+    "pf": 1185,
+    "ps": 1128
+   },
+   {
+    "pos": 3,
     "nome": "Openjobmetis Varese",
     "breve": "Varese",
     "pt": 18,
@@ -15411,19 +15424,6 @@
     "fuori": "5-1",
     "pf": 1103,
     "ps": 1020
-   },
-   {
-    "pos": 3,
-    "nome": "Napoli Basketball",
-    "breve": "Napoli",
-    "pt": 18,
-    "g": 12,
-    "v": 9,
-    "p": 3,
-    "casa": "4-2",
-    "fuori": "5-1",
-    "pf": 1088,
-    "ps": 1043
    },
    {
     "pos": 4,
@@ -15495,13 +15495,13 @@
     "nome": "APU Old Wild West Udine",
     "breve": "Udine",
     "pt": 12,
-    "g": 12,
+    "g": 13,
     "v": 6,
-    "p": 6,
-    "casa": "4-2",
+    "p": 7,
+    "casa": "4-3",
     "fuori": "2-4",
-    "pf": 971,
-    "ps": 972
+    "pf": 1056,
+    "ps": 1069
    },
    {
     "pos": 10,
@@ -15546,14 +15546,14 @@
     "pos": 13,
     "nome": "BC Roma",
     "breve": "BC Roma",
-    "pt": 6,
-    "g": 12,
-    "v": 3,
+    "pt": 8,
+    "g": 13,
+    "v": 4,
     "p": 9,
-    "casa": "3-3",
+    "casa": "4-3",
     "fuori": "0-6",
-    "pf": 1144,
-    "ps": 1166
+    "pf": 1238,
+    "ps": 1255
    },
    {
     "pos": 14,
@@ -15586,13 +15586,13 @@
     "nome": "Acqua S.Bernardo Cantù",
     "breve": "Cantù",
     "pt": 2,
-    "g": 12,
+    "g": 13,
     "v": 1,
-    "p": 11,
+    "p": 12,
     "casa": "1-5",
-    "fuori": "0-6",
-    "pf": 950,
-    "ps": 1087
+    "fuori": "0-7",
+    "pf": 1039,
+    "ps": 1181
    }
   ],
   "eurocup": {
