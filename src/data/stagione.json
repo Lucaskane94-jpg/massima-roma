@@ -16039,19 +16039,6 @@
    },
    {
     "pos": 3,
-    "nome": "Openjobmetis Varese",
-    "breve": "Varese",
-    "pt": 18,
-    "g": 12,
-    "v": 9,
-    "p": 3,
-    "casa": "4-2",
-    "fuori": "5-1",
-    "pf": 1103,
-    "ps": 1020
-   },
-   {
-    "pos": 4,
     "nome": "Armani Olimpia Milano",
     "breve": "Milano",
     "pt": 18,
@@ -16064,17 +16051,30 @@
     "ps": 1059
    },
    {
-    "pos": 5,
+    "pos": 4,
     "nome": "Nutribullet Treviso Basket",
     "breve": "Treviso",
-    "pt": 16,
-    "g": 12,
-    "v": 8,
+    "pt": 18,
+    "g": 13,
+    "v": 9,
     "p": 4,
     "casa": "5-1",
-    "fuori": "3-3",
-    "pf": 1111,
-    "ps": 1107
+    "fuori": "4-3",
+    "pf": 1203,
+    "ps": 1195
+   },
+   {
+    "pos": 5,
+    "nome": "Openjobmetis Varese",
+    "breve": "Varese",
+    "pt": 18,
+    "g": 13,
+    "v": 9,
+    "p": 4,
+    "casa": "4-3",
+    "fuori": "5-1",
+    "pf": 1191,
+    "ps": 1112
    },
    {
     "pos": 6,
@@ -16130,19 +16130,32 @@
    },
    {
     "pos": 10,
-    "nome": "Dolomiti Energia Trentino",
-    "breve": "Trento",
+    "nome": "Pallacanestro Trieste",
+    "breve": "Trieste",
     "pt": 10,
-    "g": 12,
+    "g": 13,
     "v": 5,
-    "p": 7,
-    "casa": "3-3",
-    "fuori": "2-4",
-    "pf": 1019,
-    "ps": 1042
+    "p": 8,
+    "casa": "4-3",
+    "fuori": "1-5",
+    "pf": 1201,
+    "ps": 1182
    },
    {
     "pos": 11,
+    "nome": "Dolomiti Energia Trentino",
+    "breve": "Trento",
+    "pt": 10,
+    "g": 13,
+    "v": 5,
+    "p": 8,
+    "casa": "3-3",
+    "fuori": "2-5",
+    "pf": 1097,
+    "ps": 1127
+   },
+   {
+    "pos": 12,
     "nome": "Bertram Derthona Tortona",
     "breve": "Tortona",
     "pt": 10,
@@ -16153,19 +16166,6 @@
     "fuori": "1-6",
     "pf": 1131,
     "ps": 1190
-   },
-   {
-    "pos": 12,
-    "nome": "Pallacanestro Trieste",
-    "breve": "Trieste",
-    "pt": 8,
-    "g": 12,
-    "v": 4,
-    "p": 8,
-    "casa": "3-3",
-    "fuori": "1-5",
-    "pf": 1116,
-    "ps": 1104
    },
    {
     "pos": 13,
