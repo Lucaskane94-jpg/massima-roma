@@ -5,11 +5,11 @@ sommario: "Milano-Maxima Roma finisce 97-96 in Serie A. Aaron Holiday è il migl
 categoria: "serie-a"
 tipo: "risultato"
 data: "2026-12-27T15:11:48.107Z"
-aggiornato: "2026-12-27T17:06:12.062Z"
+aggiornato: "2026-12-27T17:07:53.007Z"
 partita: "milano-maxima-roma-serie-a-13-giornata"
 bozza: false
 automatico: true
-impronta: "af70ad6c12d0"
+impronta: "0d4e7debfdd8"
 ---
 
 **La Maxima Roma perde in volata in trasferta contro Milano: finisce 97-96.** Nella 13ª giornata di Serie A, all'Unipol Forum, a Roma non bastano i 24 punti di [Aaron Holiday](/squadra/aaron-holiday/) e i 14 di [Fatts Russell](/squadra/fatts-russell/).
@@ -57,7 +57,7 @@ Per Milano i migliori marcatori sono Devon Hall (24) e Giampaolo Ricci (13).
 
 **Armani Olimpia Milano - Maxima Roma 97-96**
 
-**Milano:** Jason Burnell 9, R.j. Cole 12, Moses Wright 11, Ousmane Diop 4, Stefano Tonut 0, Darius Thompson 6, Giampaolo Ricci 13, Diego Flaccadori 0, Devon Hall 24, Garrison Mathews 8, Alec Peters 10, Nicola Akele 0.
+**Milano:** Jason Burnell 9, R.J. Cole 12, Moses Wright 11, Ousmane Diop 4, Stefano Tonut 0, Darius Thompson 6, Giampaolo Ricci 13, Diego Flaccadori 0, Devon Hall 24, Garrison Mathews 8, Alec Peters 10, Nicola Akele 0.
 
 **Maxima Roma:** Fatts Russell 14, Miro Bilan 10, Aaron Holiday 24, Hunter Tyson 11, Mirza Alibegovic 2, Giovanni Veronesi 7, Xavier Moon 12, Carl Wheatle 2, Gora Camara 9, John Brown 5.
 
