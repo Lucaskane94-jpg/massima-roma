@@ -1,36 +1,37 @@
 ---
 titolo: "Milano-Maxima Roma, probabili formazioni e chiavi tattiche: dove si decide"
 titoloSeo: "Milano-Maxima Roma: probabili formazioni, assenti e tattica"
-sommario: "Milano senza Booker, Guduric e Bolmaro, Roma senza Lemar. I probabili quintetti e i tre numeri che spiegano dove si decide la partita delle 16."
-categoria: "serie-a"
-tipo: "approfondimento"
-data: "2026-12-27T09:48:16Z"
-aggiornato: "2026-12-27T09:48:16Z"
+sommario: >-
+  Milano senza Booker, Guduric e Bolmaro, Roma senza Lemar. I probabili
+  quintetti e i tre numeri che spiegano dove si decide la partita delle 16.
+categoria: serie-a
+data: 2026-12-27T09:48:16Z
+aggiornato: 2026-12-27T09:48:16Z
 bozza: false
-automatico: false
 grafico:
-  - voce: "Primo quarto"
+  - voce: Primo quarto
     valore: -0.2
-  - voce: "Secondo"
+  - voce: Secondo
     valore: 4.5
-  - voce: "Terzo"
+  - voce: Terzo
     valore: 0.3
-  - voce: "Ultimo"
+  - voce: Ultimo
     valore: 3.7
-graficoDidascalia: "Il saldo medio di Milano in ogni quarto, nelle prime 12 giornate di Serie A."
+graficoDidascalia: Il saldo medio di Milano in ogni quarto, nelle prime 12 giornate di Serie A.
 fonti:
-  - nome: "Lega Basket Serie A, tabellini ufficiali"
-    link: "https://www.legabasket.it/"
-  - nome: "Olimpia Milano"
-    link: "https://www.olimpiamilano.com/unavversaria-inedita-la-maxima-per-chiudere-il-2026-allunipol-forum"
-  - nome: "RealOlimpiaMilano"
-    link: "https://realolimpiamilano.com/2026/12/27/olimpia-milano-maxima-roma-palla-a-due-alle-16-scelta-difficile-per-luca-banchi-serve-la-vittoria/"
-  - nome: "Pianeta Basket"
-    link: "https://www.pianetabasket.com/legabasket-serie-a/olimpia-milano-tre-assenti-con-la-maxima-e-lultima-dellanno-in-lba"
-  - nome: "Sportal"
-    link: "https://www.sportal.it/basket/basket-serie-a/maxima-roma-all-esame-olimpia-milano-matteo-cotelli-non-nasconde-i-timori-non-bastera-solo-il-nostro-talento.html"
+  - nome: Lega Basket Serie A, tabellini ufficiali
+    link: https://www.legabasket.it/
+  - nome: Olimpia Milano
+    link: https://www.olimpiamilano.com/unavversaria-inedita-la-maxima-per-chiudere-il-2026-allunipol-forum
+  - nome: RealOlimpiaMilano
+    link: https://realolimpiamilano.com/2026/12/27/olimpia-milano-maxima-roma-palla-a-due-alle-16-scelta-difficile-per-luca-banchi-serve-la-vittoria/
+  - nome: Pianeta Basket
+    link: https://www.pianetabasket.com/legabasket-serie-a/olimpia-milano-tre-assenti-con-la-maxima-e-lultima-dellanno-in-lba
+  - nome: Sportal
+    link: https://www.sportal.it/basket/basket-serie-a/maxima-roma-all-esame-olimpia-milano-matteo-cotelli-non-nasconde-i-timori-non-bastera-solo-il-nostro-talento.html
+tipo: approfondimento
+automatico: false
 ---
-
 **Milano arriva alla sfida con la Maxima senza tre giocatori, Roma ne perde uno.** Alle 16 all'Unipol Forum si affrontano due squadre con lo stesso record, 8 vittorie e 4 sconfitte. Chi vince è matematicamente alle Final Eight di Coppa Italia. Orario, TV e classifica sono nella [guida alla partita](/articoli/milano-maxima-roma-serie-a-13-giornata-dove-vederla/).
 
 ## Gli assenti
@@ -41,7 +42,7 @@ fonti:
 ## I probabili quintetti
 
 | Ruolo | Milano | Maxima Roma |
-|---|---|---|
+| ----------- | ------------- | ---------------------------------- |
 | Playmaker | Cole | [Moon](/squadra/xavier-moon/) |
 | Guardia | Hall | [Holiday](/squadra/aaron-holiday/) |
 | Ala piccola | Mathews | [Wheatle](/squadra/carl-wheatle/) |
@@ -56,7 +57,7 @@ Su Roma ci sono pochi dubbi: Cotelli è partito con questi cinque nelle **ultime
 È il numero che separa le vittorie dalle sconfitte della Maxima.
 
 | Avversari di Roma da tre | Segnate | Percentuale |
-|---|---|---|
+| ------------------------ | --------- | ----------- |
 | Nelle 8 vittorie | 65 su 241 | 27,0% |
 | Nelle 4 sconfitte | 55 su 123 | 44,7% |
 
@@ -79,5 +80,3 @@ Nel secondo quarto (+4,5) e nell'ultimo (+3,7). Sono i momenti in cui di solito 
 ## Che partita aspettarsi
 
 Milano è favorita: in campionato ha perso una sola volta in casa e in Eurolega ha vinto le ultime otto. Cotelli alla vigilia ha detto che il talento non basterà e che servirà una prova di squadra. Le assenze e la fatica europea però aprono uno spiraglio, e passa da tre cose: triple contestate, rimbalzi e meno di 12 palle perse.
-
-*Articolo scritto con l'aiuto dell'intelligenza artificiale sui tabellini ufficiali delle prime 12 giornate. I quintetti sono una previsione, non un annuncio delle squadre.*
