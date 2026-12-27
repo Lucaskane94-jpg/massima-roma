@@ -1,15 +1,15 @@
 ---
 titolo: "Milano-Maxima Roma 97-96: sconfitta in volata. Tabellino e pagelle"
 titoloSeo: "Milano-Maxima Roma 97-96: tabellino, pagelle e cronaca"
-sommario: "Milano-Maxima Roma finisce 97-96 in Serie A. Aaron Holiday è il migliore di Roma con 24 punti. Cronaca per quarti, tabellino completo, pagelle e classifica."
+sommario: "Milano-Maxima Roma finisce 97-96 in Serie A. Aaron Holiday è il miglior marcatore di Roma con 24 punti. Cronaca per quarti, tabellino completo, pagelle e classifica."
 categoria: "serie-a"
 tipo: "risultato"
 data: "2026-12-27T15:11:48.107Z"
-aggiornato: "2026-12-27T17:07:53.007Z"
+aggiornato: "2026-12-27T17:09:38.610Z"
 partita: "milano-maxima-roma-serie-a-13-giornata"
 bozza: false
 automatico: true
-impronta: "0d4e7debfdd8"
+impronta: "4ba7a558ee4b"
 ---
 
 **La Maxima Roma perde in volata in trasferta contro Milano: finisce 97-96.** Nella 13ª giornata di Serie A, all'Unipol Forum, a Roma non bastano i 24 punti di [Aaron Holiday](/squadra/aaron-holiday/) e i 14 di [Fatts Russell](/squadra/fatts-russell/).

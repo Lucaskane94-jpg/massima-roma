@@ -227,7 +227,7 @@ export function risultato(d, p) {
   return {
     titolo: `${N} ${P}: ${verbo}. Tabellino e pagelle`,
     titoloSeo: `${N} ${P}: tabellino, pagelle e cronaca`,
-    sommario: `${N} finisce ${P} in ${comp}. ${top[0].nome} ${W ? 'guida' : 'è il migliore di'} Roma con ${punti(top[0].pt)}. Cronaca per quarti, tabellino completo, pagelle e classifica.`,
+    sommario: `${N} finisce ${P} in ${comp}. ${top[0].nome} ${W ? 'guida' : 'è il miglior marcatore di'} Roma con ${punti(top[0].pt)}. Cronaca per quarti, tabellino completo, pagelle e classifica.`,
     categoria: p.comp, tipo: 'risultato', partita: p.slug, corpo: out.join('\n\n'),
   };
 }
