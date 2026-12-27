@@ -71,10 +71,17 @@ async function giro() {
 if (process.argv[1] === import.meta.filename) {
   let { dati, nuovi } = await giro(); const tutti = new Set(nuovi);
   if (process.argv.includes('--attendi')) {
-    // Una partita dura circa due ore. Da 75 minuti dopo la palla a due controllo ogni 45 secondi.
-    const inCorso = () => dati.partite.find((p) => { const m = (Date.now() - new Date(p.data)) / 6e4; return m > 75 && m < 200 && p.confermata && !p.verificata; });
+    // Gli orari di GitHub saltano anche per ore: se si gioca entro 5 ore resto acceso e aspetto.
+    // Prima della fine dormo, da 75 minuti dopo la palla a due controllo ogni 45 secondi.
+    const min = (p) => (Date.now() - new Date(p.data)) / 6e4, limite = Date.now() + 300 * 6e4;
+    const attesa = () => dati.partite.find((p) => p.confermata && !p.verificata && min(p) > -300 && min(p) < 200);
     let p;
-    while ((p = inCorso())) { console.log('In ascolto:', p.slug); await pausa(45000); try { ({ dati, nuovi } = await giro()); nuovi.forEach((n) => tutti.add(n)); } catch (e) { console.log(e.message); } }
+    while ((p = attesa()) && Date.now() < limite) {
+      if (min(p) < 75) { const m = Math.min(75 - min(p), 30, (limite - Date.now()) / 6e4 + 0.1); console.log(`${p.slug}: ricontrollo tra ${Math.ceil(m)} minuti`); await pausa(m * 6e4); continue; }
+      console.log('In ascolto:', p.slug); await pausa(45000);
+      try { ({ dati, nuovi } = await giro()); nuovi.forEach((n) => tutti.add(n)); } catch (e) { console.log(e.message); }
+    }
+    if (p && process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, 'ancora=si\n');
   }
   await radar();
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `articoli=${[...tutti].join(' ')}\n`);

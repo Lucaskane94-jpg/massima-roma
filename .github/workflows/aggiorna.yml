@@ -7,13 +7,14 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: notizie
   cancel-in-progress: false
 jobs:
   aggiorna:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 345
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -33,3 +34,7 @@ jobs:
         if: steps.motore.outputs.articoli != ''
         continue-on-error: true
         run: node scripts/indexnow.mjs ${{ steps.motore.outputs.articoli }}
+      - name: Passa il testimone se la partita non è ancora finita
+        if: steps.motore.outputs.ancora == 'si'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh workflow run aggiorna.yml --repo ${{ github.repository }} --ref main
