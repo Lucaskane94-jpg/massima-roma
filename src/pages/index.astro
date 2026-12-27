@@ -9,8 +9,8 @@ const sa = D.classifiche.serieA, io = sa.findIndex((r: any) => r.breve === 'Maxi
 const marg = (p: any) => (p.inCasa ? 1 : -1) * (p.punti[0] - p.punti[1]), maxM = Math.max(...giocate.map((p) => Math.abs(marg(p)))), v = giocate.filter(vinta).length;
 const strip = [...giocate.slice(-4), ...(pros ? [pros] : []), ...dopo.slice(0, 2)];
 ---
-<Base titolo="Massima Roma: notizie e risultati della Maxima Roma basket" descrizione={SITO.descrizione} schema={[TEAM, ...(pros ? [evento(pros, Astro.site!)] : [])]}>
-<h1 class="salta">Massima Roma, notizie sulla Maxima Roma basket</h1>
+<Base titolo="Parquet Capitale: il sito di chi tifa Maxima Roma" descrizione={SITO.descrizione} schema={[TEAM, ...(pros ? [evento(pros, Astro.site!)] : [])]}>
+<h1 class="salta">Parquet Capitale, notizie sulla Maxima Roma basket</h1>
 <div class="tabellone"><div class="largo scorri"><ol>{strip.map((p) => <li class={p === pros ? 'pross' : ''}><a href={`/partite/${p.slug}/`}><span class="q">{p === pros ? 'Prossima' : giornoCorto(p.data)}, {COMP[p.comp]}</span>{[p.casa, p.ospite].map((s: any, k: number) => <span class:list={['s', { w: p.finita && p.punti[k] > p.punti[1 - k] }]}><span>{s.breve}</span><span class="num">{p.finita ? p.punti[k] : k === 0 ? ora(p.data) : ''}</span></span>)}</a></li>)}</ol></div></div>
 <div class="largo">
 <div class="prima">

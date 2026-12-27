@@ -1,4 +1,4 @@
-// Logo di Massima Roma: un pallone da basket con la sciarpa del tifoso. Disegno originale.
+// Logo di Parquet Capitale: un pallone da basket con la sciarpa del tifoso. Disegno originale.
 export function logo({ id = 'l', titolo = '' } = {}) {
   const lembo = (tr, h) => `<g transform="${tr}"><path d="M-37 0h74v${h}h-74z" fill="url(#${id}n)" stroke="#fff3d6" stroke-width="7" stroke-linejoin="round"/><path d="M-34 ${h - 50}h68v13h-68zM-34 ${h - 27}h68v13h-68z" fill="url(#${id}o)"/><path d="${[-29, -15, 0, 15, 29].map((x) => `M${x} ${h + 5}v20`).join('')}" stroke="#e9b23c" stroke-width="8" stroke-linecap="round"/></g>`;
   const fascia = 'M50 214C128 296 384 296 462 214L478 312C392 408 120 408 34 312z';
@@ -13,6 +13,6 @@ ${lembo('translate(420 318) rotate(-13)', 128)}${lembo('translate(376 340) rotat
 <path d="${fascia}" fill="url(#${id}n)" stroke="#fff3d6" stroke-width="7" stroke-linejoin="round"/>
 <g clip-path="url(#${id}f)" fill="none" stroke="url(#${id}o)" stroke-width="13"><path d="M44 236C126 318 386 318 468 236M34 290C120 386 392 386 478 290"/></g>
 <rect x="352" y="238" width="86" height="122" rx="24" transform="rotate(-14 395 299)" fill="url(#${id}n)" stroke="#fff3d6" stroke-width="7"/>
-<path d="M176 352V292l42 38 42-38v62" transform="translate(6 -3)" fill="none" stroke="#fff" stroke-width="19" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M154 352V289h27a21 21 0 0 1 0 42h-27M293 299a32 32 0 1 0 0 43" fill="none" stroke="#fff" stroke-width="19" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>`;
 }

@@ -1,5 +1,5 @@
 // Legge i dati ufficiali di Lega Basket Serie A ed EuroCup e li riduce a un formato unico.
-const UA = 'Mozilla/5.0 (compatible; MassimaRomaBot/1.0)';
+const UA = 'Mozilla/5.0 (compatible; ParquetCapitaleBot/1.0)';
 const LBA = 'https://www.legabasket.it/api/championships';
 const EUR = 'https://api-live.euroleague.net';
 const LBA_COMP = 602, LBA_TEAM = 1762, EUR_STAGIONE = 'U2026', EUR_TEAM = 'MRO';

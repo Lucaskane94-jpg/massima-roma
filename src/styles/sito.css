@@ -132,3 +132,6 @@ footer{border-top:3px solid var(--filo-forte);margin-top:20px;padding:26px 0 44p
   html{scroll-padding-top:84px}
 }
 @media(prefers-reduced-motion:reduce){.trattini i{transition:none}}
+/* Le code di p e q non devono toccare il sottotitolo. */
+.nome small{margin-top:9px}
+@media(max-width:760px){.nome small{margin-top:5px}}

@@ -9,5 +9,5 @@
 <path d="M50 214C128 296 384 296 462 214L478 312C392 408 120 408 34 312z" fill="url(#in)" stroke="#fff3d6" stroke-width="7" stroke-linejoin="round"/>
 <g clip-path="url(#if)" fill="none" stroke="url(#io)" stroke-width="13"><path d="M44 236C126 318 386 318 468 236M34 290C120 386 392 386 478 290"/></g>
 <rect x="352" y="238" width="86" height="122" rx="24" transform="rotate(-14 395 299)" fill="url(#in)" stroke="#fff3d6" stroke-width="7"/>
-<path d="M176 352V292l42 38 42-38v62" transform="translate(6 -3)" fill="none" stroke="#fff" stroke-width="19" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M154 352V289h27a21 21 0 0 1 0 42h-27M293 299a32 32 0 1 0 0 43" fill="none" stroke="#fff" stroke-width="19" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>
