@@ -16054,30 +16054,17 @@
     "pos": 4,
     "nome": "Armani Olimpia Milano",
     "breve": "Milano",
-    "pt": 16,
-    "g": 12,
-    "v": 8,
+    "pt": 18,
+    "g": 13,
+    "v": 9,
     "p": 4,
-    "casa": "5-1",
+    "casa": "6-1",
     "fuori": "3-3",
-    "pf": 1058,
-    "ps": 963
+    "pf": 1155,
+    "ps": 1059
    },
    {
     "pos": 5,
-    "nome": "Maxima Roma",
-    "breve": "Maxima Roma",
-    "pt": 16,
-    "g": 12,
-    "v": 8,
-    "p": 4,
-    "casa": "5-1",
-    "fuori": "3-3",
-    "pf": 1085,
-    "ps": 1071
-   },
-   {
-    "pos": 6,
     "nome": "Nutribullet Treviso Basket",
     "breve": "Treviso",
     "pt": 16,
@@ -16088,6 +16075,19 @@
     "fuori": "3-3",
     "pf": 1111,
     "ps": 1107
+   },
+   {
+    "pos": 6,
+    "nome": "Maxima Roma",
+    "breve": "Maxima Roma",
+    "pt": 16,
+    "g": 13,
+    "v": 8,
+    "p": 5,
+    "casa": "5-1",
+    "fuori": "3-4",
+    "pf": 1181,
+    "ps": 1168
    },
    {
     "pos": 7,

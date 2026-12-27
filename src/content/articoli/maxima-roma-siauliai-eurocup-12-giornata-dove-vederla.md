@@ -5,11 +5,11 @@ sommario: "Maxima Roma-Šiauliai di EuroCup si gioca martedì 29 dicembre alle 2
 categoria: "eurocup"
 tipo: "presentazione"
 data: "2026-12-24T22:00:11.232Z"
-aggiornato: "2026-12-27T09:58:57.485Z"
+aggiornato: "2026-12-27T17:06:12.062Z"
 partita: "maxima-roma-siauliai-eurocup-12-giornata"
 bozza: false
 automatico: true
-impronta: "a65522c5a99b"
+impronta: "d60cf4568a08"
 ---
 
 **Maxima Roma e Šiauliai Basketball si affrontano martedì 29 dicembre alle 20:30** al Palazzetto dello Sport (il PalaTiziano, in viale Tiziano), per la 12ª giornata di EuroCup. La Maxima parte davanti in classifica: quarto posto contro sesto, con cinque vittorie a quattro.
@@ -28,13 +28,13 @@ La partita va in diretta su **Sky Sport e NOW**. La palla a due è alle **20:30 
 
 ## Come arriva la Maxima Roma
 
-La squadra di Matteo Cotelli ha vinto due delle ultime cinque partite tra campionato e coppa. L'ultima è la sconfitta [per 86-79](/partite/venezia-maxima-roma-eurocup-11-giornata/) in trasferta contro Venezia del 23 dicembre. In casa, in EuroCup, il bilancio è di quattro vittorie e una sconfitta.
+La squadra di Matteo Cotelli ha vinto una delle ultime cinque partite tra campionato e coppa. L'ultima è la sconfitta [per 97-96](/partite/milano-maxima-roma-serie-a-13-giornata/) in trasferta contro Milano del 27 dicembre. La striscia aperta è di due sconfitte consecutive. In casa, in EuroCup, il bilancio è di quattro vittorie e una sconfitta.
 
+- **P** [Milano-Maxima Roma 97-96](/partite/milano-maxima-roma-serie-a-13-giornata/) (Serie A, 27 dicembre)
 - **P** [Venezia-Maxima Roma 86-79](/partite/venezia-maxima-roma-eurocup-11-giornata/) (EuroCup, 23 dicembre)
 - **V** [Maxima Roma-Trieste 107-103](/partite/maxima-roma-trieste-serie-a-12-giornata/) (Serie A, 20 dicembre)
 - **P** [Maxima Roma-Tenerife 80-85](/partite/maxima-roma-tenerife-eurocup-10-giornata/) (EuroCup, 16 dicembre)
 - **P** [Varese-Maxima Roma 114-82](/partite/varese-maxima-roma-serie-a-11-giornata/) (Serie A, 13 dicembre)
-- **V** [Maxima Roma-Türk Telekom 97-75](/partite/maxima-roma-turk-telekom-eurocup-9-giornata/) (EuroCup, 9 dicembre)
 
 ## I giocatori da seguire
 

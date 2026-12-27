@@ -5,11 +5,11 @@ sommario: "Milano-Maxima Roma finisce 97-96 in Serie A. Aaron Holiday è il migl
 categoria: "serie-a"
 tipo: "risultato"
 data: "2026-12-27T15:11:48.107Z"
-aggiornato: "2026-12-27T17:02:58.477Z"
+aggiornato: "2026-12-27T17:06:12.062Z"
 partita: "milano-maxima-roma-serie-a-13-giornata"
 bozza: false
 automatico: true
-impronta: "91f4238c1d97"
+impronta: "af70ad6c12d0"
 ---
 
 **La Maxima Roma perde in volata in trasferta contro Milano: finisce 97-96.** Nella 13ª giornata di Serie A, all'Unipol Forum, a Roma non bastano i 24 punti di [Aaron Holiday](/squadra/aaron-holiday/) e i 14 di [Fatts Russell](/squadra/fatts-russell/).
@@ -65,4 +65,4 @@ Minuti, tiri, rimbalzi e assist di ogni giocatore sono nella [scheda completa de
 
 ## Classifica e prossima partita
 
-Si torna in campo martedì 29 dicembre alle 20:30: [Maxima Roma-Šiauliai](/partite/maxima-roma-siauliai-eurocup-12-giornata/), 12ª giornata di EuroCup.
+Con questo risultato la Maxima è al sesto posto in Serie A con 16 punti, frutto di otto vittorie e cinque sconfitte ([classifica](/classifica/#serie-a)). Si torna in campo martedì 29 dicembre alle 20:30: [Maxima Roma-Šiauliai](/partite/maxima-roma-siauliai-eurocup-12-giornata/), 12ª giornata di EuroCup.
