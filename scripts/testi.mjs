@@ -57,6 +57,29 @@ export function medie(d, comp) {
 }
 const striscia = (ps) => { let n = 0; for (const p of [...ps].reverse()) { if (vinta(p) !== vinta(ps.at(-1))) break; n++; } return ps.length ? { n, v: vinta(ps.at(-1)) } : { n: 0 }; };
 
+// ================= COSA DECIDE LE PARTITE =================
+/** Che cosa cambia tra vittorie e sconfitte, nella stessa competizione. Serve almeno a due vittorie e due sconfitte. */
+export function decide(d, p) {
+  const G = giocate(d, p.comp).filter((q) => q.data < p.data), V = G.filter(vinta), L = G.filter((q) => !vinta(q));
+  if (V.length < 2 || L.length < 2) return null;
+  const med = (a, k) => a.reduce((t, q) => t + k(q), 0) / a.length, tre = (a) => { const s = a.reduce((t, q) => [t[0] + boxAvv(q).tot.t3[0], t[1] + boxAvv(q).tot.t3[1]], [0, 0]); return (100 * s[0]) / s[1]; };
+  const rimb = (q) => box(q).tot.rimb - boxAvv(q).tot.rimb, piu = G.filter((q) => rimb(q) > 0), meno = G.filter((q) => rimb(q) < 0);
+  const tq = (q) => q.quarti.slice(0, 3).reduce((t, x) => t + x[noi(q)] - x[1 - noi(q)], 0), av = G.filter((q) => tq(q) > 0);
+  const x = { v: V.length, p: L.length, comp: COMP[p.comp], tre: [tre(V), tre(L)], perse: [med(V, (q) => box(q).tot.perse), med(L, (q) => box(q).tot.perse)], pt: [med(V, nostri), med(L, nostri)], sub: [med(V, loro), med(L, loro)],
+    piu: [piu.filter(vinta).length, piu.length], meno: [meno.filter(vinta).length, meno.length], av: [av.filter(vinta).length, av.length] };
+  x.dato = x.piu[1] >= 3 && x.piu[0] / x.piu[1] >= 0.75 ? { grande: `${x.piu[0]} su ${x.piu[1]}`, piccolo: `le vittorie della Maxima in ${x.comp} quando prende più rimbalzi dell'avversario` }
+    : x.tre[1] - x.tre[0] >= 5 ? { grande: `${Math.round(x.tre[0])}% o ${Math.round(x.tre[1])}%`, piccolo: `il tiro da tre concesso dalla Maxima in ${x.comp}: nelle vittorie e nelle sconfitte` }
+    : { grande: `${dec(x.pt[0])}`, piccolo: `i punti di media della Maxima nelle vittorie in ${x.comp}. Nelle sconfitte sono ${dec(x.pt[1])}` };
+  return x;
+}
+function sezioneDecide(d, p) {
+  const x = decide(d, p); if (!x) return '';
+  const r = [];
+  if (x.piu[1] >= 3) r.push(`Quando prende più rimbalzi dell'avversario Roma ha vinto ${x.piu[0]} partite su ${x.piu[1]}${x.meno[1] >= 2 ? `; quando ne prende meno, ${x.meno[0]} su ${x.meno[1]}` : ''}.`);
+  if (x.av[1] >= 3) r.push(`Le volte in cui era avanti dopo tre quarti ne ha vinte ${x.av[0]} su ${x.av[1]}.`);
+  return `## Cosa decide le partite della Maxima\n\nNelle ${x.v + x.p} partite di ${x.comp} giocate finora, ecco cosa cambia tra le ${x.v} vittorie e le ${x.p} sconfitte.\n\n| Maxima Roma in ${x.comp} | Vittorie | Sconfitte |\n|---|---|---|\n| Punti segnati | ${dec(x.pt[0])} | ${dec(x.pt[1])} |\n| Punti subiti | ${dec(x.sub[0])} | ${dec(x.sub[1])} |\n| Tiro da tre concesso | ${Math.round(x.tre[0])}% | ${Math.round(x.tre[1])}% |\n| Palle perse | ${dec(x.perse[0])} | ${dec(x.perse[1])} |${r.length ? `\n\n${r.join(' ')}` : ''}`;
+}
+
 // ================= PRESENTAZIONE =================
 export function presentazione(d, p, tvPrecisa) {
   const A = avv(p), comp = COMP[p.comp], N = nome(p), oggi = giocate(d), stessa = giocate(d, p.comp);
@@ -84,6 +107,8 @@ export function presentazione(d, p, tvPrecisa) {
     const a = lui.pf / lui.g, b = lui.ps / lui.g, c = io.pf / io.g, e = io.ps / io.g;
     out.push(`## ${A.breve}: numeri e classifica\n\n${A.nome} ha vinto ${num(lui.v)} partite su ${lui.g} in ${comp}${p.comp === 'eurocup' ? ` ed è al ${posto(lui.pos)} posto del girone ${d.classifiche.eurocup.gruppo}` : ` ed è al ${posto(lui.pos)} posto con ${lui.pt} punti`}. ${p.inCasa ? 'Lontano da casa' : 'Sul proprio campo'} ha un bilancio di ${vinteperse(p.inCasa ? lui.fuori : lui.casa)}.\n\n| Media a partita (${comp}) | Maxima Roma | ${A.breve} |\n|---|---|---|\n| Punti segnati | ${dec(c)} | ${dec(a)} |\n| Punti subiti | ${dec(e)} | ${dec(b)} |\n| Differenza | ${c - e >= 0 ? '+' : ''}${dec(c - e)} | ${a - b >= 0 ? '+' : ''}${dec(a - b)} |\n\n${Math.abs(a - c) < 1.5 ? 'I due attacchi segnano quasi lo stesso: a fare la differenza sarà la difesa.' : a > c ? `L'attacco di ${A.breve} segna ${dec(a - c)} punti in più a partita: il ritmo sarà la prima cosa da controllare.` : `Roma segna ${dec(c - a)} punti in più a partita: una gara a punteggio alto le conviene.`}`);
   }
+  try { const x = sezioneDecide(d, p); if (x) out.push(x); } catch (e) { console.log('Sezione numeri saltata:', e.message); }
+  if (p.inCasa) out.push(`## Biglietti per ${N}\n\nDove comprarli, riduzioni e come arrivare al palazzetto sono nella [guida ai biglietti della Maxima Roma](/biglietti-maxima-roma/).`);
   if (prec.length) out.push(`## ${prec.length > 1 ? 'I precedenti' : 'Il precedente'} di questa stagione\n\n${prec.map((q) => { const m = migliori(box(q), 1)[0]; return `- ${linkP(q, `${nome(q)} ${q.punti.join('-')}`)}, ${giornoCorto(q.data)}, ${COMP[q.comp]}. ${vinta(q) ? 'Vittoria' : 'Sconfitta'} della Maxima, miglior marcatore ${m.nome} con ${punti(m.pt)}.`; }).join('\n')}`);
   if (io && lui) out.push(`## Cosa c'è in palio\n\n${posta(d, p, io)}`);
   const quando = giornoCorto(p.data);

@@ -3,8 +3,8 @@ import stagione from '../data/stagione.json';
 import foto from '../data/foto.json';
 import tv from '../data/tv.json';
 import sito from '../site.json';
-import { giornoLungo, giornoCorto, giornoAnno, ora, giornoISO, medie, vinta, avv, nome, voto } from '../../scripts/testi.mjs';
-export { giornoLungo, giornoCorto, giornoAnno, ora, giornoISO, medie, vinta, avv, nome, voto };
+import { giornoLungo, giornoCorto, giornoAnno, ora, giornoISO, medie, vinta, avv, nome, voto, decide } from '../../scripts/testi.mjs';
+export { giornoLungo, giornoCorto, giornoAnno, ora, giornoISO, medie, vinta, avv, nome, voto, decide };
 
 export const SITO = sito;
 export const D: any = stagione;
@@ -51,6 +51,7 @@ export const evento = (p: any, site: URL) => ({
   '@type': 'SportsEvent', name: `${p.casa.nome} - ${p.ospite.nome}`, description: `${p.giornata}ª giornata di ${COMP[p.comp]} 2026/27`, sport: 'Basketball',
   startDate: p.confermata ? p.data : giornoISO(p.data), url: new URL(`/partite/${p.slug}/`, site).href, eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   image: [new URL(`/og/partita-${p.slug}.png`, site).href],
+  ...(p.inCasa && !p.finita ? { offers: { '@type': 'Offer', url: 'https://maximaroma.it/biglietti' } } : {}),
   homeTeam: { '@type': 'SportsTeam', name: p.casa.nome }, awayTeam: { '@type': 'SportsTeam', name: p.ospite.nome },
   ...(p.palazzo ? { location: { '@type': 'Place', name: p.palazzo, address: LUOGHI[p.palazzo] ? { '@type': 'PostalAddress', ...LUOGHI[p.palazzo] } : p.palazzo } } : {}),
 });

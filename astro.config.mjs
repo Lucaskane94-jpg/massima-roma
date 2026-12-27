@@ -7,7 +7,7 @@ const site = JSON.parse(fs.readFileSync('./src/site.json', 'utf8')).url;
 
 // La mappa contiene solo pagine da indicizzare, con la data vera dell'ultima modifica.
 const st = JSON.parse(fs.readFileSync('./src/data/stagione.json', 'utf8'));
-const fuori = ['/privacy/', ...st.partite.filter((p) => !p.confermata).map((p) => `/partite/${p.slug}/`)];
+const fuori = ['/privacy/', '/social/', ...st.partite.filter((p) => !p.confermata).map((p) => `/partite/${p.slug}/`)];
 const ultima = st.partite.filter((p) => p.finita).at(-1)?.data;
 const date = fs.readdirSync('./src/content/articoli').filter((f) => f.endsWith('.md')).map((f) => { const t = fs.readFileSync(`./src/content/articoli/${f}`, 'utf8'); const g = (k) => t.match(new RegExp(`^${k}: *["']?([^"'\\n]+)`, 'm'))?.[1]; return [f.slice(0, -3).toLowerCase(), new Date(g('aggiornato') || g('data')).toISOString()]; });
 

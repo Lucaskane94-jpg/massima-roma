@@ -5,11 +5,11 @@ sommario: "Maxima Roma-Šiauliai di EuroCup si gioca martedì 29 dicembre alle 2
 categoria: "eurocup"
 tipo: "presentazione"
 data: "2026-12-24T22:00:11.232Z"
-aggiornato: "2026-12-24T22:00:11.232Z"
+aggiornato: "2026-12-27T09:58:57.485Z"
 partita: "maxima-roma-siauliai-eurocup-12-giornata"
 bozza: false
 automatico: true
-impronta: "167257dd60bb"
+impronta: "a65522c5a99b"
 ---
 
 **Maxima Roma e Šiauliai Basketball si affrontano martedì 29 dicembre alle 20:30** al Palazzetto dello Sport (il PalaTiziano, in viale Tiziano), per la 12ª giornata di EuroCup. La Maxima parte davanti in classifica: quarto posto contro sesto, con cinque vittorie a quattro.
@@ -51,6 +51,23 @@ In EuroCup il miglior marcatore è [Miro Bilan](/squadra/miro-bilan/) con 13,1 p
 | Differenza | +2,4 | -6,7 |
 
 Roma segna 5,4 punti in più a partita: una gara a punteggio alto le conviene.
+
+## Cosa decide le partite della Maxima
+
+Nelle 11 partite di EuroCup giocate finora, ecco cosa cambia tra le 5 vittorie e le 6 sconfitte.
+
+| Maxima Roma in EuroCup | Vittorie | Sconfitte |
+|---|---|---|
+| Punti segnati | 95,0 | 79,8 |
+| Punti subiti | 76,4 | 90,7 |
+| Tiro da tre concesso | 28% | 39% |
+| Palle perse | 12,0 | 13,2 |
+
+Quando prende più rimbalzi dell'avversario Roma ha vinto 4 partite su 6; quando ne prende meno, 0 su 4. Le volte in cui era avanti dopo tre quarti ne ha vinte 5 su 8.
+
+## Biglietti per Maxima Roma-Šiauliai
+
+Dove comprarli, riduzioni e come arrivare al palazzetto sono nella [guida ai biglietti della Maxima Roma](/biglietti-maxima-roma/).
 
 ## Il precedente di questa stagione
 

@@ -5,11 +5,11 @@ sommario: "Milano-Maxima Roma di Serie A si gioca domenica 27 dicembre alle 16:0
 categoria: "serie-a"
 tipo: "presentazione"
 data: "2026-12-23T14:59:49.227Z"
-aggiornato: "2026-12-26T23:42:16.897Z"
+aggiornato: "2026-12-27T09:58:57.485Z"
 partita: "milano-maxima-roma-serie-a-13-giornata"
 bozza: false
 automatico: true
-impronta: "e80cbfc0e6f1"
+impronta: "5bd0a8ae141f"
 ---
 
 **Armani Olimpia Milano e Maxima Roma si affrontano domenica 27 dicembre alle 16:00** all'Unipol Forum, per la 13ª giornata di Serie A. In classifica è davanti Milano, a parità di vittorie: per Roma è l'occasione per il sorpasso.
@@ -51,6 +51,19 @@ Armani Olimpia Milano ha vinto otto partite su 12 in Serie A ed è al quarto pos
 | Differenza | +1,2 | +7,9 |
 
 Roma segna 2,3 punti in più a partita: una gara a punteggio alto le conviene.
+
+## Cosa decide le partite della Maxima
+
+Nelle 12 partite di Serie A giocate finora, ecco cosa cambia tra le 8 vittorie e le 4 sconfitte.
+
+| Maxima Roma in Serie A | Vittorie | Sconfitte |
+|---|---|---|
+| Punti segnati | 94,8 | 81,8 |
+| Punti subiti | 84,6 | 98,5 |
+| Tiro da tre concesso | 27% | 45% |
+| Palle perse | 9,9 | 15,8 |
+
+Quando prende più rimbalzi dell'avversario Roma ha vinto 6 partite su 6; quando ne prende meno, 2 su 6. Le volte in cui era avanti dopo tre quarti ne ha vinte 8 su 9.
 
 ## Cosa c'è in palio
 
