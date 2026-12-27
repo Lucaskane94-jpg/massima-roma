@@ -132,9 +132,24 @@ export async function dettaglioVivo(p) {
   const lato = (s) => ({ righe: s.PlayersStats.map((x) => rigaEUR({ player: { person: { name: x.Player }, dorsal: x.Dorsal }, stats: st(x) })), tot: { ...totEUR(st(s.totr)), sec: secondi(s.totr.Minutes) * 1 } });
   return { finita: true, punti: [+t.ScoreA, +t.ScoreB], quarti: chiavi.map((k) => [c[k], o[k]]), box: { casa: lato(b.Stats[0]), ospite: lato(b.Stats[1]) } };
 }
+/** Seconda lettura per la Serie A: la cronaca azione per azione segna "Fine Tempo" con il punteggio, anche se lo stato della partita tarda. */
+export async function cronacaLBA(p) {
+  const d = await json(`${LBA}/get-championships-matches-play-by-play?id=${p.id.slice(4)}`, 1);
+  const fini = (d.pbp?.actions || []).filter((a) => a.description === 'Fine Tempo' && a.print_time === '00:00').sort((a, b) => a.period - b.period);
+  const n = fini.length; if (n < 4 || fini.some((a, i) => a.period !== i + 1) || (d.pbp.actions || []).some((a) => a.period > n)) return null;
+  const pt = fini.map((a) => a.score.split('-').map(Number)); if (pt.flat().some(Number.isNaN)) return null;
+  const q = pt.map((x, i) => (i ? [x[0] - pt[i - 1][0], x[1] - pt[i - 1][1]] : x)), t = q.slice(4);
+  // I supplementari stanno in un'unica colonna, come nel tabellino ufficiale.
+  return { finita: true, punti: pt.at(-1), quarti: t.length ? [...q.slice(0, 4), t.reduce((a, x) => [a[0] + x[0], a[1] + x[1]])] : q };
+}
 /** Lettura leggera di una sola partita, per accorgersi della sirena. Risponde solo a gara chiusa e con i quarti che danno il finale. */
 export async function sirena(p) {
-  const x = p.comp === 'serie-a' ? await dettaglioLBA(p, 1) : await dettaglioVivo(p);
+  let x;
+  if (p.comp === 'serie-a') {
+    const [a, b] = await Promise.allSettled([dettaglioLBA(p, 1), cronacaLBA(p)]);
+    if (a.status === 'rejected' && b.status === 'rejected') throw a.reason;
+    x = a.value?.finita ? a.value : b.value;
+  } else x = await dettaglioVivo(p);
   if (!x?.finita || x.punti[0] === x.punti[1] || !Math.max(...x.punti)) return null;
   if ([0, 1].some((i) => x.quarti.reduce((a, q) => a + q[i], 0) !== x.punti[i])) return null;
   return { ...p, ...x, verificata: verifica(x).length === 0 };
