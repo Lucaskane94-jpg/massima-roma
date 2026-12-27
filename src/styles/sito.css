@@ -97,6 +97,8 @@ tr.noi td{font-weight:700;background:var(--noi)}tr.soglia td{border-top:2px soli
 .fig{width:min(1000px,100% - 48px);margin:0 auto 34px}.fig img{width:100%}.fig figcaption{font-size:13.5px;color:var(--sec);padding-top:9px}
 .corpo{font:400 20px/1.58 var(--testo)}.corpo>*+*{margin-top:20px}.corpo h2{font-size:34px;margin-top:44px}.corpo h3{font-size:27px;margin-top:32px}.corpo a{text-decoration:underline;text-decoration-color:var(--porpora);text-decoration-thickness:1px;text-underline-offset:4px}.corpo a:hover{color:var(--porpora)}
 .corpo ul,.corpo ol{padding-left:22px}.corpo li+li{margin-top:9px}.corpo table{font-family:var(--gui)}.corpo td{white-space:normal}.corpo thead:not(:has(th:not(:empty))){display:none}
+img.telefono{display:none}@media (max-width:700px){img.telefono{display:block;width:100%;margin-bottom:12px}}
+.fig.dentro{width:100%;margin:22px 0 28px}.fig figcaption a{text-decoration:underline;text-underline-offset:2px}
 .avviso{font-size:14.5px;color:var(--sec);border-top:1px solid var(--filo);padding-top:16px;margin-top:28px}.avviso a{text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
 .condividi{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;margin:26px 0 54px;border-block:1px solid var(--filo);font-size:15px}.condividi a,.condividi button{font:600 15px var(--gui);color:var(--ink);background:none;border:0;padding:14px 0;cursor:pointer}.condividi a:hover,.condividi button:hover{text-decoration:underline;text-underline-offset:4px}
 .tre{display:grid;grid-template-columns:repeat(3,1fr)}.tre>.pezzo{padding:0 24px;border-left:1px solid var(--filo);border-top:0;margin:0}.tre>.pezzo:first-child{padding-left:0;border:0}.tre>.pezzo:last-child{padding-right:0}

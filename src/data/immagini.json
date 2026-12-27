@@ -1,0 +1,58 @@
+{
+ "palazzetto-alto": {
+  "alt": "Il Palazzetto dello Sport di Roma visto dall'alto",
+  "dida": "Il PalaTiziano, al Flaminio, visto dall'alto.",
+  "autore": "HerRobin",
+  "licenza": "CC BY-SA 4.0",
+  "linkLicenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Le_Palazzetto_dello_Sport_en_vue_a%C3%A9rienne.png"
+ },
+ "palazzetto-interno": {
+  "alt": "Il campo e le tribune del Palazzetto dello Sport di Roma",
+  "dida": "L'interno del PalaTiziano, sotto la cupola di Nervi, nel giugno 2025.",
+  "autore": "Dario Crespi (WMIT)",
+  "licenza": "CC BY-SA 4.0",
+  "linkLicenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Wiki-concrete_editathon_at_MAXXI,_Rome,_June_2025_56.jpg"
+ },
+ "palazzetto-sera": {
+  "alt": "Il Palazzetto dello Sport di Roma all'imbrunire",
+  "dida": "Il PalaTiziano all'imbrunire, in una foto d'archivio.",
+  "autore": "Gabriel Fernandes",
+  "licenza": "CC BY-SA 2.0",
+  "linkLicenza": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Palazzetto_dello_Sport_(13180739974).jpg"
+ },
+ "palaeur-fuori": {
+  "alt": "Il Palazzo dello Sport dell'Eur visto da fuori",
+  "dida": "Il PalaEur, all'Eur, nel maggio 2024.",
+  "autore": "Gunnar Klack",
+  "licenza": "CC BY-SA 4.0",
+  "linkLicenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "pagina": "https://commons.wikimedia.org/wiki/File:2024-05-06-Palazzo-dello-Sport-1.jpg"
+ },
+ "palaeur-pieno": {
+  "alt": "Il Palazzo dello Sport dell'Eur pieno durante una partita di basket",
+  "dida": "Il PalaEur pieno per una partita di basket, in una foto d'archivio del 2006.",
+  "autore": "shaka",
+  "licenza": "CC BY-SA 2.0 it",
+  "linkLicenza": "https://creativecommons.org/licenses/by-sa/2.0/it/",
+  "pagina": "https://commons.wikimedia.org/wiki/File:PalaLottomatica.jpg"
+ },
+ "canestro": {
+  "alt": "Un pallone da basket entra nel canestro",
+  "dida": "Immagine illustrativa.",
+  "autore": "Ildar Sagdejev",
+  "licenza": "CC BY-SA 4.0",
+  "linkLicenza": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "pagina": "https://commons.wikimedia.org/wiki/File:2011-06-07_Basketball_in_hoop_still_shot.jpg"
+ },
+ "pallone": {
+  "alt": "Un pallone da basket sul parquet",
+  "dida": "Immagine illustrativa.",
+  "autore": "franchise opportunities",
+  "licenza": "CC BY-SA 2.0",
+  "linkLicenza": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Basketball_on_a_court_in_a_gym_(34294599150).jpg"
+ }
+}

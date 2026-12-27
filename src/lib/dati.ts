@@ -1,6 +1,7 @@
 import { getCollection } from 'astro:content';
 import stagione from '../data/stagione.json';
 import foto from '../data/foto.json';
+import immagini from '../data/immagini.json';
 import tv from '../data/tv.json';
 import sito from '../site.json';
 import { giornoLungo, giornoCorto, giornoAnno, ora, giornoISO, medie, vinta, avv, nome, voto, decide } from '../../scripts/testi.mjs';
@@ -28,6 +29,20 @@ export async function articoli() {
   const a = await getCollection('articoli', ({ data }) => !data.bozza && data.data.getTime() <= Date.now() + 6e4);
   return a.sort((x, z) => z.data.data.getTime() - x.data.data.getTime() || x.id.localeCompare(z.id));
 }
+export const FOTO: Record<string, any> = immagini;
+const alterna = (v: string[], n: number) => v[n % v.length];
+const luogo = (p: any, n: number) => (!p.inCasa ? alterna(['canestro', 'pallone'], n + 1) : /Palazzetto/.test(p.palazzo) ? alterna(['palazzetto-alto', 'palazzetto-interno', 'palazzetto-sera'], n) : p.palazzo === 'PalaEur' ? alterna(['palaeur-pieno', 'palaeur-fuori'], n) : 'pallone');
+/** Copertina: la foto caricata a mano, poi una foto libera adatta alla partita, altrimenti la grafica con i dati. */
+export function copertina(a: any): { src: string; foto?: string } {
+  const d = a.data, grafica = `/og/${a.id}.png`, con = (k: string) => ({ src: `/immagini/libere/${k}.jpg`, foto: k });
+  if (d.immagine) { const k = d.immagine.match(/libere\/(.+)\.jpg$/)?.[1]; return k && FOTO[k] ? con(k) : { src: d.immagine }; }
+  const p = partite.find((x) => x.slug === d.partita) || (/-probabili-formazioni/.test(a.id) && partite.find((x) => !x.finita && x.slug.startsWith(`${a.id.split('-probabili-formazioni')[0]}-`)));
+  if (p && d.tipo === 'presentazione') return con(luogo(p, p.giornata));
+  if (p && /-probabili-formazioni/.test(a.id)) return con(luogo(p, p.giornata + 1));
+  return { src: grafica };
+}
+/** Nei risultati la copertina resta il punteggio: la foto del palazzetto sta nel testo. */
+export const fotoTesto = (a: any) => { const p = partite.find((x) => x.slug === a.data.partita); return a.data.tipo === 'risultato' && p?.inCasa ? luogo(p, p.giornata) : a.data.tipo === 'punto' ? 'palazzetto-interno' : ''; };
 export const squadra = (() => {
   const st = medie(D), sa = medie(D, 'serie-a'), ec = medie(D, 'eurocup'), r = new Map(D.rosa.map((x: any) => [x.nome, x]));
   const tutti = new Set([...D.rosa.map((x: any) => x.nome), ...st.map((x: any) => x.nome)]);

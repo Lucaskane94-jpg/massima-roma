@@ -8,6 +8,7 @@ data: "2026-12-23T15:47:35Z"
 aggiornato: "2026-12-23T15:47:35Z"
 bozza: false
 automatico: false
+immagine: "/immagini/libere/palaeur-pieno.jpg"
 grafico:
   - voce: "Primo quarto"
     valore: 0.6

@@ -1,0 +1,5 @@
+---
+// Foto con licenza libera: autore, licenza e link alla fonte sono sempre visibili, come chiedono le licenze.
+import { FOTO } from '../lib/dati'; const { id, prima = false, larga = false } = Astro.props, f = FOTO[id];
+---
+{f && <figure class={larga ? 'fig' : 'fig dentro'}><img src={`/immagini/libere/${id}.jpg`} alt={f.alt} width="1200" height="675" loading={prima ? undefined : 'lazy'} fetchpriority={prima ? 'high' : undefined} decoding="async" /><figcaption>{f.dida} Foto: <a href={f.pagina} rel="noopener">{f.autore}</a>, licenza <a href={f.linkLicenza} rel="noopener license">{f.licenza}</a>, ritagliata.</figcaption></figure>}

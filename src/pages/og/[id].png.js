@@ -20,7 +20,7 @@ const stagione = () => { const T = C.nero, v = giocate.map((p) => (p.inCasa ? 1 
 const grafico = (g) => { const T = C.porpora, v = g.map((x) => x.valore), n = v.length, m = Math.max(...v.map(Math.abs)), col = 1080 / n; return tela(T, [svg(1080, 470, barre(T, v, 1080, 470, 60), { left: 60, top: 100 }), ...g.map((x, i) => testo(`${x.valore > 0 ? '+' : ''}${String(x.valore).replace('.', ',')}`, { left: 60 + i * ((1080 + 60) / n), width: (1080 - 60 * (n - 1)) / n, justifyContent: 'center', fontFamily: 'Caslon, CaslonEst', fontSize: 74, ...(x.valore >= 0 ? { bottom: 675 - 335 + (x.valore / m) * 231 + 4 } : { top: 335 + (-x.valore / m) * 231 - 4 }) })), ...g.map((x, i) => testo(x.voce, { left: 60 + i * ((1080 + 60) / n), width: (1080 - 60 * (n - 1)) / n, justifyContent: 'center', fontSize: 27, ...(x.valore >= 0 ? { top: 350 } : { top: 286 }) }))]); };
 const titolo = (t) => { const T = C.porpora; return tela(T, [testo(t, { left: 60, top: 60, width: 1040, fontFamily: 'Caslon, CaslonEst', fontSize: t.length > 70 ? 92 : 112, lineHeight: 1.03 }), testo(SITO.nome, { ...piccolo, bottom: 52, color: T.a })]); };
 export async function getStaticPaths() {
-  const a = (await articoli()).filter((x) => !x.data.immagine).map((x) => ({ params: { id: x.id }, props: { a: x.data } }));
+  const a = (await articoli()).map((x) => ({ params: { id: x.id }, props: { a: x.data } }));
   return [{ params: { id: 'sito' }, props: {} }, ...a, ...partite.map((p) => ({ params: { id: `partita-${p.slug}` }, props: { p } }))];
 }
 export async function GET({ props: { a, p } }) {
