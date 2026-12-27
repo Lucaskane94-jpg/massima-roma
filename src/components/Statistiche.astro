@@ -20,8 +20,8 @@ import { SITO } from '../lib/dati'; const id = (SITO as any).ga4;
     };
     const eventi = () => {
       const pagina = location.pathname.split('/').filter(Boolean).pop() || 'home', diretta = document.querySelector('.diretta'), corpo = document.querySelector('.corpo'); let sec = 0, fondo = false, letto = false, seguita = false;
-      if (corpo) new IntersectionObserver((v, o) => { if (v[0].isIntersecting || v[0].boundingClientRect.top < 0) { fondo = true; o.disconnect(); } }).observe(corpo.lastElementChild || corpo);
-      setInterval(() => { if (document.hidden) return; sec++; if (diretta && !seguita && sec >= 60) { seguita = true; ev('diretta_seguita', { articolo: pagina }); } if (!diretta && fondo && !letto && sec >= 20) { letto = true; ev('articolo_letto', { articolo: pagina }); } }, 1000);
+      const inFondo = () => { if (!fondo && corpo && corpo.getBoundingClientRect().bottom < innerHeight + 80) fondo = true; };
+      setInterval(() => { if (document.hidden) return; sec++; inFondo(); if (diretta && !seguita && sec >= 60) { seguita = true; ev('diretta_seguita', { articolo: pagina }); } if (!diretta && fondo && !letto && sec >= 20) { letto = true; ev('articolo_letto', { articolo: pagina }); } }, 1000);
       document.addEventListener('click', (e) => { const a = (e.target as Element).closest<HTMLElement>('a,button'); if (!a) return; const h = (a as HTMLAnchorElement).href || '';
         if (a.closest('.condividi')) ev('share', { method: a.dataset.copia ? 'copia_link' : a.textContent!.trim().toLowerCase(), content_type: 'articolo', item_id: pagina });
         else if (/vivaticket|imvisible|maximaroma\.it\/(biglietti|abbonamenti)/.test(h)) ev('clic_biglietti', { link_url: h, articolo: pagina }); });
