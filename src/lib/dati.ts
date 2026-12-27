@@ -3,11 +3,13 @@ import stagione from '../data/stagione.json';
 import foto from '../data/foto.json';
 import immagini from '../data/immagini.json';
 import tv from '../data/tv.json';
+import dirette from '../data/dirette.json';
 import sito from '../site.json';
 import { giornoLungo, giornoCorto, giornoAnno, ora, giornoISO, medie, vinta, avv, nome, voto, decide } from '../../scripts/testi.mjs';
 export { giornoLungo, giornoCorto, giornoAnno, ora, giornoISO, medie, vinta, avv, nome, voto, decide };
 
 export const SITO = sito;
+export const DIRETTE: Record<string, any> = dirette;
 export const D: any = stagione;
 // Il canale preciso, quando è scritto in tv.json, vince su quello generico.
 export const partite: any[] = D.partite.map((p: any) => ({ ...p, tv: (tv as any)[p.slug] || p.tv }));
@@ -37,7 +39,7 @@ export function copertina(a: any): { src: string; foto?: string } {
   const d = a.data, grafica = `/og/${a.id}.png`, con = (k: string) => ({ src: `/immagini/libere/${k}.jpg`, foto: k });
   if (d.immagine) { const k = d.immagine.match(/libere\/(.+)\.jpg$/)?.[1]; return k && FOTO[k] ? con(k) : { src: d.immagine }; }
   const p = partite.find((x) => x.slug === d.partita) || (/-probabili-formazioni/.test(a.id) && partite.find((x) => !x.finita && x.slug.startsWith(`${a.id.split('-probabili-formazioni')[0]}-`)));
-  if (p && d.tipo === 'presentazione') return con(luogo(p, p.giornata));
+  if (p && ['presentazione', 'diretta'].includes(d.tipo)) return con(luogo(p, p.giornata));
   if (p && /-probabili-formazioni/.test(a.id)) return con(luogo(p, p.giornata + 1));
   return { src: grafica };
 }

@@ -133,6 +133,28 @@ function posta(d, p, io) {
   return t + ' Tutti i dettagli nella [classifica di Serie A](/classifica/#serie-a).';
 }
 
+// ================= DIRETTA =================
+const periodo = (n) => (n <= 4 ? `${n}° quarto` : n === 5 ? 'supplementare' : `${n - 4}° supplementare`);
+const mani = (v) => elenco(v.map((x) => `${x.n} con ${punti(x.pt)}`));
+/** Una riga di cronaca per ogni quarto chiuso. */
+export function capitoli(p, s) {
+  return (s?.periodi || []).filter((x) => x.finito).map((x) => {
+    const [a, b] = x.punti, d = Math.abs(a - b), k = a > b ? p.casa.breve : p.ospite.breve;
+    const mig = [[p.casa.breve, x.casa], [p.ospite.breve, x.ospite]].filter(([, v]) => v.length).map(([n, v]) => `per ${n === 'Maxima Roma' ? 'la Maxima' : n} ${mani(v)}`);
+    return { titolo: x.n === 2 ? `Intervallo: ${a}-${b}` : `Fine ${periodo(x.n)}: ${a}-${b}`, testo: `${d ? `${k} avanti di ${punti(d)}` : 'Squadre in parità'}. Il parziale del ${periodo(x.n)} è ${x.parziale.join('-')}.${mig.length ? ` I più prolifici del periodo: ${mig.join('; ')}.` : ''}` };
+  });
+}
+/** Pagina della diretta: nasce prima della palla a due e, alla sirena, lo stesso indirizzo diventa l'articolo del risultato. */
+export function inDiretta(p, s) {
+  const N = nome(p), comp = COMP[p.comp], c = capitoli(p, s), u = c.at(-1), quando = `${giornoLungo(p.data)} alle ${ora(p.data)}`;
+  return {
+    titolo: `${N} in diretta: punteggio e cronaca live`, titoloSeo: `${N} in diretta: risultato live, ${comp}`,
+    sommario: u ? `${u.titolo}. Segui ${N} di ${comp}: punteggio in tempo reale, parziali, marcatori e ultime azioni.` : `Segui ${N} di ${comp}, ${quando}: punteggio in tempo reale, parziali, marcatori e ultime azioni.`,
+    categoria: p.comp, tipo: 'diretta', partita: p.slug,
+    corpo: `**${N} si gioca ${quando}${p.palazzo ? ` ${dove(p)}` : ''}${citta(p)}.** È ${el(p.giornata) ? "l'" : 'la '}${turno(p)}. Alla sirena questa pagina diventa l'articolo con risultato, tabellino e pagelle.\n\n${c.length ? `## La partita, quarto per quarto\n\n${[...c].reverse().map((x) => `### ${x.titolo}\n\n${x.testo}`).join('\n\n')}\n\n` : ''}## Prima della partita\n\nTV, orario, forma e numeri sono nella [presentazione di ${N}](/articoli/${p.slug}-dove-vederla/).`,
+  };
+}
+
 // ================= PRIMO LANCIO =================
 /** Esce alla sirena se il finale è ufficiale ma il tabellino non è ancora completo. Poi lo stesso indirizzo diventa l'articolo intero. */
 export function lancio(p) {

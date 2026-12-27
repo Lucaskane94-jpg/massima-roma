@@ -17,7 +17,7 @@ const strip = [...giocate.slice(-4), ...(pros ? [pros] : []), ...dopo.slice(0, 2
   <div class="lato">{art.slice(1, 4).map((a) => <Notizia a={a} stile="testo" />)}</div>
   <div class="centro">{art[0] && <Notizia a={art[0]} stile="apre" subito />}</div>
   <div class="colonna">
-    {pros && <div class="sfida"><h2 class="cap">La prossima partita</h2><b>{nome(pros)}</b><p class="maiu">{giornoLungo(pros.data)} alle {ora(pros.data)}, {pros.palazzo}. {COMP[pros.comp]}, {pros.giornata}ª giornata.</p>{pros.tv.length > 0 && <p>In TV su {pros.tv.join(' e ')}.</p>}<p class="conto num" data-inizio={pros.data}></p><p class="az">{pezzo && <a href={`/articoli/${pezzo.id}/`}>Dove vederla</a>}<a href={`/partite/${pros.slug}/`}>Scheda partita</a></p></div>}
+    {pros && <div class="sfida"><h2 class="cap">La prossima partita</h2><b>{nome(pros)}</b><p class="maiu">{giornoLungo(pros.data)} alle {ora(pros.data)}, {pros.palazzo}. {COMP[pros.comp]}, {pros.giornata}ª giornata.</p>{pros.tv.length > 0 && <p>In TV su {pros.tv.join(' e ')}.</p>}<p class="conto num" data-inizio={pros.data}></p><p class="az">{pezzo && <a href={`/articoli/${pezzo.id}/`}>{pezzo.data.tipo === 'diretta' ? 'Segui la diretta' : 'Dove vederla'}</a>}<a href={`/partite/${pros.slug}/`}>Scheda partita</a></p></div>}
     <div><h2 class="cap">Serie A</h2><table><tbody>{sa.slice(da, da + 6).map((r: any) => <tr class={r.breve === 'Maxima Roma' ? 'noi' : ''}><td>{r.pos}</td><td class="sx">{r.breve}</td><td>{r.pt}</td></tr>)}</tbody></table><p style="margin-top:10px"><a class="vai" style="font-size:14.5px;font-weight:600" href="/classifica/">Classifiche complete</a></p></div>
   </div>
 </div>

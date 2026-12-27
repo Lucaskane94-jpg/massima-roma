@@ -4,6 +4,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { leggi, sirena } from './fonti.mjs';
+import { diretta } from './diretta.mjs';
 import * as T from './testi.mjs';
 
 const RAD = path.resolve(import.meta.dirname, '..'), DATI = `${RAD}/src/data/stagione.json`, ART = `${RAD}/src/content/articoli`, SPUNTI = `${RAD}/src/data/spunti.json`;
@@ -79,6 +80,19 @@ export async function lampo(dati, p, leggiSirena = sirena) {
   return { dati: nuovi, partita: x, nuovi: cambiato ? [n] : [] };
 }
 
+/** Pagina della diretta: la riscrivo solo all'inizio e a ogni quarto chiuso. Il punteggio vivo lo legge il browser da /api/diretta. */
+let quartiScritti = -1;
+export async function live(p) {
+  const n = `${p.slug}-risultato-tabellino`, f = `${ART}/${n}.md`; if (fs.existsSync(f) && !/^tipo: "?diretta/m.test(fs.readFileSync(f, 'utf8'))) return [];
+  let s = null; try { s = await diretta(p.id); } catch (e) { console.log('Diretta:', e.message); }
+  if (s?.finita) return []; // alla sirena ci pensa lampo
+  const fatti = T.capitoli(p, s).length; if (fatti <= quartiScritti) return [];
+  quartiScritti = fatti; const c = s && { aggiornamenti: T.capitoli(p, s) }, FD = `${RAD}/src/data/dirette.json`, vecchi = leggiJson(FD, {})[p.slug]?.aggiornamenti || [];
+  if (c) c.aggiornamenti.forEach((x, i) => { x.ora = vecchi[i]?.ora || new Date().toISOString(); });
+  scrivi(FD, { [p.slug]: c || { aggiornamenti: [] } });
+  return salva(n, T.inDiretta(p, s)) ? [n] : [];
+}
+
 async function giro() {
   const prima = leggiJson(DATI, { partite: [] }), { dati, avvisi } = await leggi(prima);
   if (!dati.partite.length) throw new Error('Nessuna partita letta: non tocco nulla.');
@@ -98,7 +112,10 @@ if (process.argv[1] === import.meta.filename) {
     if (nuovi.length) try { pubblica(nuovi, 'Aggiornamento automatico'); tutti.clear(); } catch (e) { console.log(e.message); }
     let p, uscita = false, completo = Date.now();
     while ((p = attesa()) && Date.now() < limite) {
-      if (min(p) < 75) { const m = Math.min(75 - min(p), 30, (limite - Date.now()) / 6e4 + 0.1); console.log(`${p.slug}: ricontrollo tra ${Math.ceil(m)} minuti`); await pausa(m * 6e4); continue; }
+      // Dalla mezz'ora prima fino al finale tengo viva la pagina della diretta.
+      if (min(p) >= -30) try { const v = await live(p); if (v.length) pubblica(v, `Diretta ${T.nome(p)}`); } catch (e) { console.log(e.message); }
+      if (min(p) >= -30 && min(p) < 75) { await pausa(20000); continue; }
+      if (min(p) < 75) { const m = Math.min(-30 - min(p), 30, (limite - Date.now()) / 6e4 + 0.1); console.log(`${p.slug}: ricontrollo tra ${Math.ceil(m)} minuti`); await pausa(m * 6e4); continue; }
       await pausa(min(p) < 92 ? 30000 : 10000);
       try {
         const x = await lampo(dati, p);

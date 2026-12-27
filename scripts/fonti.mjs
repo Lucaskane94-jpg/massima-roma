@@ -36,7 +36,7 @@ const PALAZZI = {
 const maiuscole = (s) => s.toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu, (_, a, b) => a + b.toUpperCase())
   .replace(/\b(Tj|Jd|Cj|Aj|Dj|Rj|Pj|Kj|Jp)\b/g, (x) => x.toUpperCase()).replace(/\bMc(\p{L})/gu, (_, a) => 'Mc' + a.toUpperCase());
 const SOPRANNOMI = { 'Daron Russell': 'Fatts Russell', 'John Brown Iii': 'John Brown', 'John Brown III': 'John Brown' };
-const persona = (nome, cognome) => {
+export const persona = (nome, cognome) => {
   const n = `${maiuscole(nome)} ${maiuscole(cognome)}`.trim().replace(/\bJr\.?$/i, 'Jr.');
   return SOPRANNOMI[n] || n;
 };

@@ -1,0 +1,35 @@
+---
+// Tabellone della diretta: il browser legge /api/diretta ogni 15 secondi. Senza JavaScript resta la cronaca scritta per quarti.
+const { p } = Astro.props;
+---
+<section class="diretta" data-id={p.id} data-casa={p.casa.breve} data-ospite={p.ospite.breve} aria-label="Punteggio in diretta">
+  <p class="d-stato" aria-live="polite"><span data-stato>In attesa della palla a due</span></p>
+  <table class="d-punti"><thead><tr data-testa><th scope="col">Squadra</th><th scope="col">Punti</th></tr></thead>
+    <tbody><tr data-riga="0"><th scope="row">{p.casa.breve}</th><td class="d-tot">0</td></tr><tr data-riga="1"><th scope="row">{p.ospite.breve}</th><td class="d-tot">0</td></tr></tbody></table>
+  <div class="d-due" hidden data-extra><div><h2>Marcatori</h2><div data-marcatori></div></div><div><h2>Ultime azioni</h2><ol data-azioni></ol></div></div>
+</section>
+<script>
+  const el = document.querySelector<HTMLElement>('.diretta');
+  if (el) {
+    const $ = (s: string) => el.querySelector<HTMLElement>(s)!, nomi = [el.dataset.casa!, el.dataset.ospite!];
+    const crea = (t: string, testo: string, c = '') => { const n = document.createElement(t); n.textContent = testo; if (c) n.className = c; return n; };
+    const per = (n: number) => (n <= 4 ? `${n}° quarto` : 'supplementare'); let errori = 0, chiusa = false;
+    const disegna = (s: any) => {
+      $('[data-stato]').textContent = s.finita ? 'Partita finita. Tra poco qui tabellino e pagelle' : s.pausa ? (s.periodo === 2 ? 'Intervallo' : `Fine ${per(s.periodo)}`) : `In diretta, ${per(s.periodo)}${s.tempo ? `, ${s.tempo} da giocare` : ''}`;
+      el.classList.toggle('viva', !s.finita);
+      const t = $('[data-testa]'); t.replaceChildren(crea('th', 'Squadra'), ...s.periodi.map((x: any) => crea('th', x.n <= 4 ? `${x.n}°` : 'TS')), crea('th', 'Punti'));
+      [0, 1].forEach((i) => { const r = $(`[data-riga="${i}"]`); r.replaceChildren(crea('th', nomi[i]), ...s.periodi.map((x: any) => crea('td', String(x.parziale[i]))), crea('td', String(s.punti[i]), 'd-tot')); });
+      $('[data-extra]').hidden = false;
+      $('[data-marcatori]').replaceChildren(...(['casa', 'ospite'] as const).map((k, i) => { const d = document.createElement('p'); d.append(crea('b', `${nomi[i]}: `), s.marcatori[k].map((x: any) => `${x.n} ${x.pt}`).join(', ') || 'nessun punto'); return d; }));
+      $('[data-azioni]').replaceChildren(...s.azioni.map((a: any) => { const l = document.createElement('li'); l.append(crea('span', `${a.q <= 4 ? `${a.q}°` : 'TS'} ${a.t}`), crea('b', a.pt.join('-')), crea('span', `${a.testo[0].toUpperCase()}${a.testo.slice(1)}${a.g ? `, ${a.g}` : ''}${a.lato ? ` (${nomi[a.lato === 'casa' ? 0 : 1]})` : ''}`)); return l; }));
+    };
+    const leggi = async () => {
+      if (document.hidden) return;
+      try {
+        if (chiusa) { const h = await (await fetch(location.pathname, { cache: 'no-store' })).text(); if (!h.includes('class="diretta')) location.reload(); return; }
+        const r = await fetch(`/api/diretta/?id=${el.dataset.id}`); if (!r.ok) throw 0; const s = await r.json(); errori = 0; if (!s.attesa) { disegna(s); chiusa = s.finita; }
+      } catch { if (++errori === 4) $('[data-stato]').textContent = 'Punteggio in ritardo: riprovo da solo'; }
+    };
+    leggi(); setInterval(leggi, 15000); document.addEventListener('visibilitychange', leggi);
+  }
+</script>
