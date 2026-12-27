@@ -1,0 +1,34 @@
+---
+// Consenso e Google Analytics 4. Lo script di Google si carica solo dopo "Accetta" e solo sul dominio vero.
+import { SITO } from '../lib/dati'; const id = (SITO as any).ga4;
+---
+{id && <section class="consenso" data-ga={id} data-host={new URL(SITO.url).host} aria-label="Scelta sui cookie" hidden><p><b>Possiamo contare le visite?</b> Con il tuo consenso usiamo i cookie di Google Analytics, solo per le statistiche. <a href="/privacy/">Privacy e cookie</a></p><div><button type="button" data-scelta="no">Rifiuta</button><button type="button" data-scelta="si">Accetta</button></div></section>}
+<script>
+  const b = document.querySelector<HTMLElement>('.consenso');
+  if (b) {
+    const ID = b.dataset.ga!, K = 'statistiche', SEI_MESI = 182 * 864e5, w = window as any; let sessione: string | null = null;
+    const leggi = () => { try { const v = JSON.parse(localStorage.getItem(K) || 'null'); return v && Date.now() - v.quando < SEI_MESI ? (v.scelta as string) : sessione; } catch { return sessione; } };
+    const ev = (n: string, p = {}) => { if (w.gtag && !w[`ga-disable-${ID}`]) w.gtag('event', n, { ...p, transport_type: 'beacon' }); };
+    const avvia = () => {
+      if (w.gtag || location.host !== b.dataset.host) return;
+      w.dataLayer = w.dataLayer || []; w.gtag = function () { w.dataLayer.push(arguments); };
+      w.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      w.gtag('js', new Date());
+      const art = document.querySelector('article'), sez = location.pathname.split('/')[1] || 'home';
+      w.gtag('config', ID, { allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: SEI_MESI / 1000, cookie_update: false, content_group: art?.querySelector('.sez')?.textContent || sez });
+      const s = document.createElement('script'); s.async = true; s.src = `https://www.googletagmanager.com/gtag/js?id=${ID}`; document.head.append(s); eventi();
+    };
+    const eventi = () => {
+      const pagina = location.pathname.split('/').filter(Boolean).pop() || 'home', diretta = document.querySelector('.diretta'), corpo = document.querySelector('.corpo'); let sec = 0, fondo = false, letto = false, seguita = false;
+      if (corpo) new IntersectionObserver((v, o) => { if (v[0].isIntersecting || v[0].boundingClientRect.top < 0) { fondo = true; o.disconnect(); } }).observe(corpo.lastElementChild || corpo);
+      setInterval(() => { if (document.hidden) return; sec++; if (diretta && !seguita && sec >= 60) { seguita = true; ev('diretta_seguita', { articolo: pagina }); } if (!diretta && fondo && !letto && sec >= 20) { letto = true; ev('articolo_letto', { articolo: pagina }); } }, 1000);
+      document.addEventListener('click', (e) => { const a = (e.target as Element).closest<HTMLElement>('a,button'); if (!a) return; const h = (a as HTMLAnchorElement).href || '';
+        if (a.closest('.condividi')) ev('share', { method: a.dataset.copia ? 'copia_link' : a.textContent!.trim().toLowerCase(), content_type: 'articolo', item_id: pagina });
+        else if (/vivaticket|imvisible|maximaroma\.it\/(biglietti|abbonamenti)/.test(h)) ev('clic_biglietti', { link_url: h, articolo: pagina }); });
+    };
+    const spegni = () => { w[`ga-disable-${ID}`] = true; const d = location.hostname.replace(/^www/, ''); for (const c of document.cookie.split('; ')) { const n = c.split('=')[0]; if (/^_ga/.test(n)) for (const x of ['', `;domain=${d}`, `;domain=${location.hostname}`]) document.cookie = `${n}=;path=/;max-age=0${x}`; } };
+    b.addEventListener('click', (e) => { const s = (e.target as HTMLElement).dataset.scelta; if (!s) return; sessione = s; try { localStorage.setItem(K, JSON.stringify({ scelta: s, quando: Date.now() })); } catch {} b.hidden = true; if (s === 'si') { if (w[`ga-disable-${ID}`]) location.reload(); else avvia(); } else spegni(); });
+    document.querySelectorAll('[data-preferenze]').forEach((x) => x.addEventListener('click', () => { b.hidden = false; b.querySelector<HTMLElement>('button')!.focus(); }));
+    const s = leggi(); if (s === 'si') avvia(); else if (!s) b.hidden = false;
+  }
+</script>
