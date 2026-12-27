@@ -32,7 +32,7 @@ fonti:
 tipo: approfondimento
 automatico: false
 ---
-**Milano arriva alla sfida con la Maxima senza tre giocatori, Roma ne perde uno.** Alle 16 all'Unipol Forum si affrontano due squadre con lo stesso record, 8 vittorie e 4 sconfitte. Chi vince è matematicamente alle Final Eight di Coppa Italia. Orario, TV e classifica sono nella [guida alla partita](/articoli/milano-maxima-roma-serie-a-13-giornata-dove-vederla/).
+**Milano arriva alla sfida con la Maxima senza tre giocatori, Roma ne perde uno.** Alle 16 all'Unipol Forum si affrontano due squadre con lo stesso record, 8 vittorie e 4 sconfitte. È una gara di campionato, ma vale anche per la Coppa Italia: alla [Final Eight di Torino](https://www.legabasket.it/landing/final-eight), dal 18 al 21 febbraio, vanno le prime otto della Serie A dopo le 15 giornate di andata. Chi vince oggi sale a 18 punti ed è matematicamente tra quelle otto. Orario, TV e classifica sono nella [guida alla partita](/articoli/milano-maxima-roma-serie-a-13-giornata-dove-vederla/).
 
 ## Gli assenti
 
