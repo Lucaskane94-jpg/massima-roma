@@ -1,20 +1,24 @@
 ---
 titolo: "Milano-Maxima Roma in diretta: punteggio e cronaca live"
 titoloSeo: "Milano-Maxima Roma in diretta: risultato live, Serie A"
-sommario: "Intervallo: 47-50. Segui Milano-Maxima Roma di Serie A: punteggio in tempo reale, parziali, marcatori e ultime azioni."
+sommario: "Fine 3° quarto: 75-76. Segui Milano-Maxima Roma di Serie A: punteggio in tempo reale, parziali, marcatori e ultime azioni."
 categoria: "serie-a"
 tipo: "diretta"
 data: "2026-12-27T15:11:48.107Z"
-aggiornato: "2026-12-27T15:53:22.090Z"
+aggiornato: "2026-12-27T16:33:03.948Z"
 partita: "milano-maxima-roma-serie-a-13-giornata"
 bozza: false
 automatico: true
-impronta: "fb68d782d3bb"
+impronta: "4aa516c8b6b8"
 ---
 
 **Milano-Maxima Roma si gioca domenica 27 dicembre alle 16:00 all'Unipol Forum.** È la 13ª giornata di Serie A. Alla sirena questa pagina diventa l'articolo con risultato, tabellino e pagelle.
 
 ## La partita, quarto per quarto
+
+### Fine 3° quarto: 75-76
+
+Maxima Roma avanti di 1 punto. Il parziale del 3° quarto è 28-26. I più prolifici del periodo: per Milano Devon Hall con 13 punti e Moses Wright con 5 punti; per la Maxima Miro Bilan con 6 punti e Fatts Russell con 5 punti.
 
 ### Intervallo: 47-50
 
