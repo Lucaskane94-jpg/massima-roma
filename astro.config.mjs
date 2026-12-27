@@ -2,9 +2,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import fs from 'node:fs';
 
-// Su Vercel l'indirizzo segue da solo il dominio di produzione: quando colleghi il dominio non devi cambiare nulla.
-const sito = JSON.parse(fs.readFileSync('./src/site.json', 'utf8'));
-const site = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : sito.url;
+// L'indirizzo ufficiale del sito e' quello scritto in src/site.json.
+const site = JSON.parse(fs.readFileSync('./src/site.json', 'utf8')).url;
 
 // La mappa contiene solo pagine da indicizzare, con la data vera dell'ultima modifica.
 const st = JSON.parse(fs.readFileSync('./src/data/stagione.json', 'utf8'));
