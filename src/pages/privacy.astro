@@ -1,19 +1,40 @@
 ---
 import Testo from '../layouts/Testo.astro';
+// Se cambiano strumenti, tempi o contatto, aggiorna anche questa data.
+const AGGIORNATA = '27 dicembre 2026';
 ---
-<Testo titolo="Privacy e cookie" h1="Privacy e cookie" percorso="/privacy/" noindex descrizione="Quali dati raccoglie Parquet Capitale e come scegliere." sommario="In breve: statistiche solo se accetti, niente pubblicità, niente registrazione.">
-<h2>Statistiche, solo con il tuo consenso</h2>
-<p>Se premi "Accetta", usiamo Google Analytics 4 per capire quante persone leggono il sito, da dove arrivano e quali pagine seguono. Prima della tua scelta, e se rifiuti, Google Analytics non viene caricato. Il sito funziona allo stesso modo in ogni caso.</p>
-<p>Google Analytics raccoglie pagine viste, durata della visita, tipo di dispositivo e browser, zona approssimativa e sito di provenienza. Misuriamo anche se una diretta viene seguita per almeno un minuto, se un articolo viene letto fino in fondo, i clic di condivisione e quelli verso i biglietti. Funzioni pubblicitarie e personalizzazione degli annunci sono spente.</p>
-<p>I dati sono trattati da Google per nostro conto e possono essere trasferiti negli Stati Uniti. I dettagli sono nell'<a href="https://policies.google.com/privacy?hl=it" rel="noopener">informativa di Google</a>.</p>
+<Testo titolo="Privacy e cookie" h1="Informativa privacy e cookie" percorso="/privacy/" noindex descrizione="Chi gestisce Parquet Capitale, quali dati raccoglie e come scegliere." sommario={`Ultimo aggiornamento: ${AGGIORNATA}`}>
+<p><strong>Parquet Capitale conta le visite solo se accetti. Non mostra pubblicità, non crea profili e non chiede di registrarti.</strong></p>
+<h2>Chi è il titolare</h2>
+<p>Il titolare del trattamento è Gianmarco Monaco, che cura Parquet Capitale. Puoi contattarlo dal suo sito, <a href="https://www.gianmarcomonaco.org/">gianmarcomonaco.org</a>.</p>
+<h2>Quali dati raccogliamo e perché</h2>
+<ul>
+<li><strong>Statistiche, solo se premi "Accetta":</strong> pagine viste, durata della visita, tipo di dispositivo e browser, zona approssimativa e sito di provenienza. Misuriamo anche se una diretta viene seguita per almeno un minuto, se un articolo viene letto fino in fondo, i clic di condivisione e quelli verso i link esterni, come i biglietti. Servono a capire quali contenuti interessano. La base giuridica è il tuo consenso (art. 6.1.a del GDPR).</li>
+<li><strong>Dati tecnici:</strong> indirizzo IP, browser e richieste al sito, registrati da chi lo ospita. Servono a farlo funzionare e a proteggerlo. La base giuridica è il legittimo interesse (art. 6.1.f del GDPR).</li>
+</ul>
+<p>Prima della tua scelta, e se premi "Rifiuta", Google Analytics non viene caricato. Il sito funziona allo stesso modo in ogni caso.</p>
+<h2>Dove finiscono</h2>
+<ul>
+<li><strong>Google Analytics 4</strong> elabora le statistiche per nostro conto. Le funzioni pubblicitarie e la personalizzazione degli annunci sono spente. Dettagli nell'<a href="https://policies.google.com/privacy?hl=it" rel="noopener">informativa di Google</a>.</li>
+<li><strong>Vercel</strong> ospita il sito. Dettagli nell'<a href="https://vercel.com/legal/privacy-policy" rel="noopener">informativa di Vercel</a>.</li>
+</ul>
+<p>Entrambe sono società statunitensi, quindi i dati possono essere trasferiti negli Stati Uniti, con le garanzie descritte nelle loro informative. Non vendiamo dati a nessuno. I pulsanti di condivisione sono semplici link: non inviano nulla ai social finché non li premi.</p>
+<h2>Quanto restano</h2>
+<ul>
+<li><strong>Eventi di Google Analytics:</strong> 2 mesi.</li>
+<li><strong>Dati associati al tuo browser in Google Analytics:</strong> 14 mesi dall'ultima visita.</li>
+<li><strong>Dati tecnici:</strong> per il tempo stabilito da Vercel.</li>
+</ul>
+<p>I totali senza riferimenti alle singole visite possono restare più a lungo.</p>
 <h2>I cookie</h2>
-<table><thead><tr><th>Nome</th><th>A cosa serve</th><th>Durata</th></tr></thead><tbody><tr><td>_ga e _ga_*</td><td>Distinguere le visite in Google Analytics. Solo se accetti</td><td>6 mesi</td></tr></tbody></table>
-<p>Nella memoria del browser salviamo inoltre due preferenze che non lasciano il tuo dispositivo: il tema chiaro o scuro e la tua scelta sulle statistiche, che ti richiediamo dopo sei mesi.</p>
+<ul>
+<li><strong>_ga e _ga_*</strong> (Google Analytics): distinguono una visita dall'altra. Durano 6 mesi e ci sono solo se accetti.</li>
+<li><strong>Memoria del browser:</strong> salviamo sul tuo dispositivo il tema chiaro o scuro e la tua scelta sulle statistiche. Sono preferenze necessarie e non vengono inviate a nessuno. La scelta sulle statistiche te la richiediamo dopo 6 mesi.</li>
+</ul>
 <h2>Cambiare idea</h2>
-<p>Puoi modificare la scelta quando vuoi: <button type="button" class="pref" data-preferenze>apri le preferenze cookie</button>. Se passi a "Rifiuta", i cookie delle statistiche vengono cancellati.</p>
-<h2>Dati tecnici</h2>
-<p>Il sito è ospitato da Vercel, che per farlo funzionare e proteggerlo registra dati tecnici delle visite, come indirizzo IP e tipo di browser. I dettagli sono nell'<a href="https://vercel.com/legal/privacy-policy" rel="noopener">informativa di Vercel</a>.</p>
-<p>I pulsanti di condivisione sono semplici link: non inviano nulla ai social finché non li premi.</p>
+<p>Puoi modificare la scelta quando vuoi: <button type="button" class="pref" data-preferenze>apri le preferenze cookie</button>. Trovi lo stesso comando in fondo a ogni pagina. Se passi a "Rifiuta", i cookie delle statistiche vengono cancellati.</p>
 <h2>I tuoi diritti</h2>
-<p>Puoi chiedere accesso, cancellazione o limitazione dei tuoi dati e rivolgerti al <a href="https://www.garanteprivacy.it/" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
+<p>Puoi chiedere al titolare di vedere, correggere, cancellare o ricevere i tuoi dati, limitarne l'uso, opporti e revocare il consenso in qualsiasi momento. La risposta arriva entro un mese. Puoi anche presentare reclamo al <a href="https://www.garanteprivacy.it/" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
+<h2>Modifiche</h2>
+<p>Se l'informativa cambia, aggiorniamo la data in alto. Se cambia il modo in cui usiamo le statistiche, ti chiediamo di nuovo il consenso.</p>
 </Testo>
