@@ -5,7 +5,7 @@ const EUR = 'https://api-live.euroleague.net';
 const LBA_COMP = 602, LBA_TEAM = 1762, EUR_STAGIONE = 'U2026', EUR_TEAM = 'MRO';
 
 const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
-async function json(url, tentativi = 3) {
+export async function json(url, tentativi = 5) {
   for (let i = 1; ; i++) {
     try {
       const r = await fetch(url, { headers: { 'user-agent': UA, accept: 'application/json' }, signal: AbortSignal.timeout(20000) });
@@ -91,7 +91,7 @@ async function partiteLBA() {
     tv: (d.broadcasters?.[m.id] || []).map((x) => canale(x.name)), fonte: `https://www.legabasket.it/game/${m.id}`,
   }));
 }
-async function dettaglioLBA(p) {
+export async function dettaglioLBA(p) {
   const d = await json(`${LBA}/get-championships-matches-by-id?id=${p.id.slice(4)}`); const m = d.match, s = d.scores;
   const q = [1, 2, 3, 4].map((i) => [m[`q${i}_hs`], m[`q${i}_vs`]]);
   if (m.ot_hs || m.ot_vs) q.push([m.ot_hs, m.ot_vs]);
@@ -112,7 +112,7 @@ async function partiteEUR() {
     punti: [g.local.score, g.road.score], tv: ['Sky Sport', 'NOW'], fonte: 'https://www.euroleaguebasketball.net/eurocup/game-center/',
   }), _q: g }));
 }
-async function dettaglioEUR(p) {
+export async function dettaglioEUR(p) {
   const base = `${EUR}/v2/competitions/U/seasons/${EUR_STAGIONE}/games/${p.id.slice(4)}`;
   const [g, s] = await Promise.all([json(base), json(`${base}/stats`)]);
   const q = [1, 2, 3, 4].map((i) => [g.local.partials[`partials${i}`], g.road.partials[`partials${i}`]]);
