@@ -4,11 +4,44 @@
   "trailingSlash": true,
   "ignoreCommand": "git diff --quiet HEAD^ HEAD -- . ':(exclude)src/data/spunti.json'",
   "headers": [
-    { "source": "/(.*)", "headers": [
-      { "key": "X-Content-Type-Options", "value": "nosniff" },
-      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-      { "key": "X-Frame-Options", "value": "DENY" }
-    ] },
-    { "source": "/_astro/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path((?!google9243680a36d5fbe0\\.html).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "massima-roma.vercel.app"
+        }
+      ],
+      "destination": "https://www.parquetcapitale.it/:path",
+      "permanent": true
+    }
   ]
 }
