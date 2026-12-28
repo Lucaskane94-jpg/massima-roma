@@ -57,7 +57,7 @@ const voci = [['Notizie', '/notizie/'], ['Approfondimenti', '/approfondimenti/']
 </main>
 <footer><div class="largo">
   <div class="piede">
-    <div class="chi"><b>{SITO.nome}</b><p>{SITO.sottotitolo}</p></div>
+    <div class="chi"><b>{SITO.nome}</b><p>{SITO.sottotitolo}</p><a href={`https://www.instagram.com/${SITO.instagram}/`} rel="me noopener">Instagram</a></div>
     <div><p class="fm">Notizie</p>{[['Serie A', '/notizie/serie-a/'], ['EuroCup', '/notizie/eurocup/'], ['Analisi', '/notizie/analisi/'], ['Approfondimenti', '/approfondimenti/'], ['Feed RSS', '/rss.xml']].map(([n, u]) => <a href={u}>{n}</a>)}</div>
     <div><p class="fm">Stagione</p>{[['Calendario e risultati', '/partite/'], ['Classifica', '/classifica/'], ['Giocatori e statistiche', '/squadra/'], ['Derby di Roma', '/derby-roma/']].map(([n, u]) => <a href={u}>{n}</a>)}</div>
     <div><p class="fm">Maxima Roma</p>{[['Guida alla squadra', '/maxima-roma/'], ['Biglietti', '/biglietti-maxima-roma/'], ['Dove gioca', '/dove-gioca-maxima-roma/'], ['Come lavoriamo', '/come-lavoriamo/'], ['Privacy', '/privacy/']].map(([n, u]) => <a href={u}>{n}</a>)}<button type="button" class="pref" data-preferenze>Preferenze cookie</button></div>

@@ -1,5 +1,5 @@
 ---
-import Base from '../layouts/Base.astro'; import Notizia from '../components/Notizia.astro'; import Lungo from '../components/Lungo.astro'; import Gara from '../components/Gara.astro'; import Figurina from '../components/Figurina.astro';
+import Base from '../layouts/Base.astro'; import Segui from '../components/Segui.astro'; import Notizia from '../components/Notizia.astro'; import Lungo from '../components/Lungo.astro'; import Gara from '../components/Gara.astro'; import Figurina from '../components/Figurina.astro';
 import { D, SITO, articoli, giocate, future, COMP, nome, vinta, avv, giornoLungo, giornoCorto, ora, evento, TEAM, marcatori, dec } from '../lib/dati';
 const ogni = await articoli(), tutti = ogni.filter((a) => a.data.categoria !== 'approfondimenti'), fondo = ogni.filter((a) => a.data.categoria === 'approfondimenti').slice(0, 2);
 const pros = future.find((p) => new Date(p.data).getTime() > Date.now() - 3 * 36e5), pezzo = pros && tutti.find((a) => a.data.partita === pros.slug), dopo = future.filter((p) => p !== pros && p.confermata);
@@ -21,6 +21,7 @@ const strip = [...giocate.slice(-4), ...(pros ? [pros] : []), ...dopo.slice(0, 2
     <div><h2 class="cap">Serie A</h2><table><tbody>{sa.slice(da, da + 6).map((r: any) => <tr class={r.breve === 'Maxima Roma' ? 'noi' : ''}><td>{r.pos}</td><td class="sx">{r.breve}</td><td>{r.pt}</td></tr>)}</tbody></table><p style="margin-top:10px"><a class="vai" style="font-size:14.5px;font-weight:600" href="/classifica/">Classifiche complete</a></p></div>
   </div>
 </div>
+<Segui />
 {fondo.length > 0 && <section class="sezione"><div class="capo"><h2>Approfondimenti</h2><a class="vai" href="/approfondimenti/">Vedi tutti</a></div>{fondo.map((a) => <Lungo a={a} />)}</section>}
 {art.length > 4 && <section class="sezione"><div class="capo"><h2>Altre notizie</h2><a class="vai" href="/notizie/">Tutte le notizie</a></div><div class="tre">{art.slice(4, 7).map((a) => <Notizia a={a} />)}</div></section>}
 <section class="sezione"><div class="duecol">

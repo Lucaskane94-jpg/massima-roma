@@ -1,0 +1,5 @@
+---
+// Invito a seguire la pagina Instagram. Il nome del profilo sta solo in src/site.json. È un semplice link: nessun codice di Instagram nel sito.
+import { SITO } from '../lib/dati';
+---
+<a class="segui" href={`https://www.instagram.com/${SITO.instagram}/`} rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" /></svg><span><b>Seguici su Instagram</b><small>@{SITO.instagram}</small></span><em>Segui</em></a>

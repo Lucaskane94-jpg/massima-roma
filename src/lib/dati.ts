@@ -60,7 +60,7 @@ export const marcatori = squadra.filter((g: any) => g.stat && g.stat.g >= giocat
 export const lettura = (t = '') => Math.max(1, Math.round(t.replace(/[|*#-]/g, ' ').split(/\s+/).length / 200));
 export const linkCat = (c: string) => (c === 'approfondimenti' ? '/approfondimenti/' : `/notizie/${c}/`);
 const ID = (site: URL) => new URL('/#organizzazione', site).href;
-export const org = (site: URL) => ({ '@type': 'NewsMediaOrganization', '@id': ID(site), name: SITO.nome, url: site.href, logo: { '@type': 'ImageObject', url: new URL('/icona-512.png', site).href, width: 512, height: 512 }, description: SITO.descrizione, publishingPrinciples: new URL('/come-lavoriamo/', site).href });
+export const org = (site: URL) => ({ '@type': 'NewsMediaOrganization', '@id': ID(site), name: SITO.nome, url: site.href, logo: { '@type': 'ImageObject', url: new URL('/icona-512.png', site).href, width: 512, height: 512 }, description: SITO.descrizione, sameAs: [`https://www.instagram.com/${SITO.instagram}/`], publishingPrinciples: new URL('/come-lavoriamo/', site).href });
 export const TEAM = { '@type': 'SportsTeam', name: 'Maxima Roma', sport: 'Basketball', url: 'https://maximaroma.it/', coach: { '@type': 'Person', name: 'Matteo Cotelli' } };
 const LUOGHI: Record<string, any> = {
   PalaEur: { streetAddress: 'Piazzale Pier Luigi Nervi 1', postalCode: '00144', addressLocality: 'Roma', addressCountry: 'IT' },
