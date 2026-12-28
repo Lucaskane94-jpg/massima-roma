@@ -74,6 +74,8 @@ L'incognita è l'altra metà campo. Bilan, 37 anni, dovrà reggere l'atletismo d
 
 Nelle vittorie Roma ne perde 9,9 a partita, nelle sconfitte 15,8. Milano ne provoca quasi 15. Con Lemar fuori il peso è su Moon e Holiday, con [Fatts Russell](/squadra/fatts-russell/) primo cambio: due gare di campionato finora, 10,5 punti di media.
 
+<figure class="fig dentro"><img src="/immagini/partite/milano-maxima-holiday-palleggio.jpg" alt="Aaron Holiday della Maxima Roma in palleggio davanti a Devon Hall" width="580" height="529" loading="lazy" /><figcaption>Aaron Holiday in palleggio davanti a Devon Hall, durante la partita.</figcaption></figure>
+
 ## Quando Milano scappa
 
 Nel secondo quarto (+4,5) e nell'ultimo (+3,7). Sono i momenti in cui di solito pesa la panchina, e oggi quella di Milano è più corta. Per Roma l'ultimo quarto è un [problema già noto](/articoli/maxima-roma-ultimo-quarto-numeri/): restare a contatto al 30' è il primo obiettivo.

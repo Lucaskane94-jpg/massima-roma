@@ -55,6 +55,8 @@ Alla fine del terzo quarto è saltato anche il tappo dei nervi. Un contatto tra 
 
 Quello che è venuto dopo è stato un braccio di ferro. Avanti una, avanti l'altra, nessuna delle due capace di scappare. Intanto però Roma perdeva pezzi: Bilan, [Hunter Tyson](/squadra/hunter-tyson/) e Holiday sono usciti tutti per falli, gli ultimi due a pochi secondi l'uno dall'altro, proprio quando la palla cominciava a scottare.
 
+<figure class="fig dentro"><img src="/immagini/partite/milano-maxima-hall-tiro.jpg" alt="Devon Hall di Milano tira davanti ad Aaron Holiday" width="700" height="438" loading="lazy" /><figcaption>Devon Hall al tiro davanti ad Aaron Holiday.</figcaption></figure>
+
 Senza il suo miglior realizzatore, la Maxima si è affidata a Moon. E Moon ha risposto con una tripla e poi con un canestro cadendo all'indietro, di quelli che zittiscono un palazzetto. Mancava poco più di un minuto e Roma era avanti di tre.
 
 È lì che la partita è scivolata via, a piccoli pezzi. Un rimbalzo lasciato a Wright. Una tripla di Russell che non è entrata. Un suo tiro libero sbagliato, quando segnarli entrambi avrebbe dato un respiro in più. Poi Hall ha preso la palla, è andato fino in fondo, ha segnato subendo il fallo e ha messo anche il libero. Restava un ultimo tiro, ed è finita come abbiamo raccontato all'inizio.

@@ -1,3 +1,4 @@
+import copertine from '../data/copertine.json';
 import { getCollection } from 'astro:content';
 import stagione from '../data/stagione.json';
 import foto from '../data/foto.json';
@@ -35,7 +36,8 @@ export const FOTO: Record<string, any> = immagini;
 const alterna = (v: string[], n: number) => v[n % v.length];
 const luogo = (p: any, n: number) => (!p.inCasa ? alterna(['canestro', 'pallone'], n + 1) : /Palazzetto/.test(p.palazzo) ? alterna(['palazzetto-alto', 'palazzetto-interno', 'palazzetto-sera'], n) : p.palazzo === 'PalaEur' ? alterna(['palaeur-pieno', 'palaeur-fuori'], n) : 'pallone');
 /** Copertina: la foto caricata a mano, poi una foto libera adatta alla partita, altrimenti la grafica con i dati. */
-export function copertina(a: any): { src: string; foto?: string } {
+export function copertina(a: any): { src: string; foto?: string; scheda?: any } {
+  const scheda = (copertine as any)[a.id]; if (scheda) return { src: scheda.src, scheda };
   const d = a.data, grafica = `/og/${a.id}.png`, con = (k: string) => ({ src: `/immagini/libere/${k}.jpg`, foto: k });
   if (d.immagine) { const k = d.immagine.match(/libere\/(.+)\.jpg$/)?.[1]; return k && FOTO[k] ? con(k) : { src: d.immagine }; }
   const p = partite.find((x) => x.slug === d.partita) || (/-probabili-formazioni/.test(a.id) && partite.find((x) => !x.finita && x.slug.startsWith(`${a.id.split('-probabili-formazioni')[0]}-`)));
