@@ -1,0 +1,22 @@
+---
+// Pulsante sottile sotto data e autore: il riassunto si apre lì. Solo negli articoli da almeno 3 minuti.
+const { id, versione } = Astro.props;
+---
+<div class="ai-su" data-id={id} data-v={versione}>
+  <button type="button" aria-expanded="false" aria-controls="ai-breve">Riassumi in 3 punti</button>
+  <div class="ai-breve" id="ai-breve" aria-live="polite" hidden><div class="ai-a"></div><p class="ai-nota">Riassunto scritto da un'intelligenza artificiale, può contenere errori.</p></div>
+</div>
+<script>
+  import { mostra, ERRORE } from '../lib/risposta';
+  const su = document.querySelector<HTMLElement>('.ai-su');
+  if (su) {
+    const b = su.querySelector('button')!, p = su.querySelector<HTMLElement>('.ai-breve')!, a = p.querySelector<HTMLElement>('.ai-a')!; let pronto = false, attesa = false;
+    b.addEventListener('click', async () => {
+      const apri = p.hidden; p.hidden = !apri; b.setAttribute('aria-expanded', String(apri)); b.textContent = apri ? 'Chiudi il riassunto' : 'Riassumi in 3 punti';
+      if (!apri || pronto || attesa) return;
+      attesa = true; a.textContent = 'Leggo l\'articolo…';
+      try { const r = await fetch(`/api/chiedi/?id=${su.dataset.id}&t=punti&v=${su.dataset.v}`); if (!r.ok) throw r.status; mostra(a, (await r.json()).risposta); pronto = true; } catch (e) { a.textContent = ERRORE(e); }
+      attesa = false;
+    });
+  }
+</script>

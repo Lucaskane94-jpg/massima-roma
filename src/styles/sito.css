@@ -168,3 +168,7 @@ footer{border-top:3px solid var(--filo-forte);margin-top:20px;padding:26px 0 44p
 .ai-pronte{display:flex;flex-wrap:wrap;gap:8px}.ai form{display:flex;gap:8px;margin-top:10px}.ai input{flex:1;min-width:0;font-size:16px;padding:0 12px;border:1px solid var(--filo);background:var(--carta)}.ai input::placeholder{color:var(--sec);opacity:1}.ai form button{background:var(--ink);color:var(--carta);font-weight:600}.ai form button:hover{background:var(--ink);opacity:.86}
 .ai-risposte:not(:empty){margin-top:16px;padding:16px;background:var(--velo)}.ai-q{font-weight:600;margin-bottom:8px}.ai-a{font:400 18px/1.5 var(--testo)}.ai-a ul{margin:0;padding-left:20px}.ai-a li+li,.ai-a p+p{margin-top:8px}.ai-nota{font-size:13px;line-height:1.45;color:var(--sec);margin-top:14px}.ai-nota a{text-decoration:underline;text-underline-offset:2px}
 @media print{.ai{display:none}}
+.ai-su{margin-top:16px}.ai-su>button{font:600 14.5px var(--gui);min-height:44px;padding:0 18px;color:var(--ink);background:none;border:1px solid var(--ink);cursor:pointer}.ai-su>button:hover{background:var(--velo)}
+.ai-breve{max-width:680px;margin:14px auto 0;padding:16px 18px;background:var(--velo);text-align:left}
+@media print{.ai-su{display:none}}
+.corpo a.v-riquadro:hover{color:#fff}
