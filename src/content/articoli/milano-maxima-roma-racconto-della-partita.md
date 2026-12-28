@@ -83,4 +83,4 @@ Sono spiegazioni, non scuse. I finali restano il punto debole della Maxima, e [n
 
 Martedì 29 dicembre si torna già in campo, contro lo Šiauliai in EuroCup. Forse è meglio così: certe partite, l'unico modo per lasciarsele alle spalle è giocarne subito un'altra.
 
-*Chi invece vuole i numeri li trova nel [tabellino con le pagelle](/articoli/milano-maxima-roma-serie-a-13-giornata-risultato-tabellino/). Articolo scritto con l'aiuto dell'intelligenza artificiale sulla cronaca ufficiale della partita.*
+*Chi invece vuole i numeri li trova nel [tabellino con le pagelle](/articoli/milano-maxima-roma-serie-a-13-giornata-risultato-tabellino/).*

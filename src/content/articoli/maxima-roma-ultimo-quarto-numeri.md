@@ -80,4 +80,4 @@ Il caso estremo è [Varese](/partite/varese-maxima-roma-serie-a-11-giornata/): 2
 
 Ventidue partite sono un campione piccolo: questi numeri descrivono quello che è successo, non dicono come andrà. Li ricontrolleremo più avanti nella stagione. Intanto tutte le statistiche sono nelle [schede dei giocatori](/squadra/) e nel [calendario](/partite/).
 
-*Articolo scritto con l'aiuto dell'intelligenza artificiale sui tabellini ufficiali delle 22 partite giocate fino al 20 dicembre 2026.*
+*Dati: tabellini ufficiali delle 22 partite giocate fino al 20 dicembre 2026.*
