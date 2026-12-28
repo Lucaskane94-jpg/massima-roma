@@ -16184,27 +16184,27 @@
     "pos": 14,
     "nome": "UNA Hotels Reggio Emilia",
     "breve": "Reggio Emilia",
-    "pt": 6,
-    "g": 12,
-    "v": 3,
+    "pt": 8,
+    "g": 13,
+    "v": 4,
     "p": 9,
     "casa": "2-5",
-    "fuori": "1-4",
-    "pf": 981,
-    "ps": 1050
+    "fuori": "2-4",
+    "pf": 1087,
+    "ps": 1154
    },
    {
     "pos": 15,
     "nome": "Longobardi Scafati Basket",
     "breve": "Scafati",
     "pt": 6,
-    "g": 12,
+    "g": 13,
     "v": 3,
-    "p": 9,
-    "casa": "3-3",
+    "p": 10,
+    "casa": "3-4",
     "fuori": "0-6",
-    "pf": 1000,
-    "ps": 1084
+    "pf": 1104,
+    "ps": 1190
    },
    {
     "pos": 16,
