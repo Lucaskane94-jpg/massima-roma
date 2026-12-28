@@ -161,3 +161,10 @@ footer{border-top:3px solid var(--filo-forte);margin-top:20px;padding:26px 0 44p
 .segui em{font:600 15px var(--gui);background:var(--ink);color:var(--carta);padding:12px 18px;flex:none}.segui:hover b{text-decoration:underline;text-underline-offset:3px}
 @media print{.segui{display:none}}
 @media (max-width:700px){.segui{gap:10px;padding:12px}.segui svg{width:26px;height:26px}.segui small{font-size:12.5px;letter-spacing:-.01em}.segui em{padding:12px 14px}}
+
+/* ---- riassumi con l'AI ---- */
+.ai{margin:36px 0 0;padding:20px;border:1px solid var(--filo);border-top:3px solid var(--filo-forte);font-family:var(--gui)}.ai h2{font-size:28px;margin:0 0 14px}
+.ai button,.ai input{font:500 15px var(--gui);min-height:44px;border-radius:0;color:var(--ink)}.ai button{padding:0 14px;border:1px solid var(--ink);background:none;cursor:pointer}.ai button:hover{background:var(--velo)}
+.ai-pronte{display:flex;flex-wrap:wrap;gap:8px}.ai form{display:flex;gap:8px;margin-top:10px}.ai input{flex:1;min-width:0;font-size:16px;padding:0 12px;border:1px solid var(--filo);background:var(--carta)}.ai input::placeholder{color:var(--sec);opacity:1}.ai form button{background:var(--ink);color:var(--carta);font-weight:600}.ai form button:hover{background:var(--ink);opacity:.86}
+.ai-risposte:not(:empty){margin-top:16px;padding:16px;background:var(--velo)}.ai-q{font-weight:600;margin-bottom:8px}.ai-a{font:400 18px/1.5 var(--testo)}.ai-a ul{margin:0;padding-left:20px}.ai-a li+li,.ai-a p+p{margin-top:8px}.ai-nota{font-size:13px;line-height:1.45;color:var(--sec);margin-top:14px}.ai-nota a{text-decoration:underline;text-underline-offset:2px}
+@media print{.ai{display:none}}

@@ -1,0 +1,30 @@
+---
+// "Chiedi all'AI di questo articolo", come su gianmarcomonaco.org. Nessuna richiesta parte finché il lettore non tocca un pulsante.
+const { id, versione } = Astro.props;
+---
+<section class="ai" data-id={id} data-v={versione} aria-label="Riassumi o fai domande su questo articolo" hidden>
+  <h2>Riassumi con l'AI</h2>
+  <div class="ai-pronte"><button type="button" data-t="punti">Riassumilo in 3 punti</button><button type="button" data-t="centro">La cosa più importante</button><button type="button" data-t="semplice">Spiegamelo semplice</button></div>
+  <form autocomplete="off"><input type="text" maxlength="200" placeholder="Oppure fai una domanda" aria-label="Fai una domanda sull'articolo" /><button type="submit">Chiedi</button></form>
+  <div class="ai-risposte" aria-live="polite"></div>
+  <p class="ai-nota">Risponde un'intelligenza artificiale in base a questo articolo e può sbagliare. Non scrivere dati personali. <a href="/privacy/">Privacy</a>.</p>
+</section>
+<script>
+  const box = document.querySelector<HTMLElement>('.ai');
+  if (box) {
+    box.hidden = false; const out = box.querySelector<HTMLElement>('.ai-risposte')!, form = box.querySelector('form')!, inp = form.querySelector('input')!; let occupato = false;
+    const nodo = (t: string, c = '', x = '') => { const n = document.createElement(t); if (c) n.className = c; n.textContent = x; return n; };
+    const righe = (el: HTMLElement, x: string) => x.split('**').forEach((p, i) => el.append(i % 2 ? nodo('strong', '', p) : p));
+    const mostra = (el: HTMLElement, x: string) => { el.textContent = ''; let ul: HTMLElement | null = null; x.split('\n').map((r) => r.trim()).filter(Boolean).forEach((r) => { const v = /^([-*•]|\d+[.)])\s+/.test(r); if (v) { if (!ul) el.append((ul = nodo('ul'))); const li = nodo('li'); righe(li, r.replace(/^([-*•]|\d+[.)])\s+/, '')); ul.append(li); } else { ul = null; const p = nodo('p'); righe(p, r); el.append(p); } }); };
+    const chiedi = async (titolo: string, t?: string) => {
+      if (occupato) return; occupato = true; const a = nodo('div', 'ai-a', 'Leggo l\'articolo…'); out.replaceChildren(nodo('p', 'ai-q', titolo), a);
+      try {
+        const r = t ? await fetch(`/api/chiedi/?id=${box.dataset.id}&t=${t}&v=${box.dataset.v}`) : await fetch('/api/chiedi/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: box.dataset.id, q: titolo }) });
+        if (!r.ok) throw r.status; mostra(a, (await r.json()).risposta);
+      } catch (e) { a.textContent = e === 429 ? 'Hai fatto molte domande: riprova tra un\'ora.' : 'In questo momento non riesco a rispondere. Riprova più tardi.'; }
+      occupato = false;
+    };
+    box.querySelectorAll<HTMLButtonElement>('[data-t]').forEach((b) => b.addEventListener('click', () => chiedi(b.textContent!, b.dataset.t)));
+    form.addEventListener('submit', (e) => { e.preventDefault(); const q = inp.value.trim(); if (q.length < 3) return; inp.value = ''; chiedi(q); });
+  }
+</script>
