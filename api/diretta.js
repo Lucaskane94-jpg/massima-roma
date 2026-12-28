@@ -6,5 +6,6 @@ export default async function handler(req, res) {
   const ore = p ? (Date.now() - new Date(p.data)) / 36e5 : 99;
   if (!p || ore < -1 || ore > 5) { res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300'); return res.status(404).json({ errore: 'Nessuna diretta' }); }
   try { const s = await diretta(id); res.setHeader('Cache-Control', 'public, max-age=5, s-maxage=10, stale-while-revalidate=20'); return res.status(200).json(s || { attesa: true }); }
-  catch { res.setHeader('Cache-Control', 'public, max-age=5, s-maxage=10'); return res.status(502).json({ errore: 'Fonte non disponibile' }); }
+  // Prima della palla a due EuroCup risponde vuoto: non è un errore, si aspetta.
+  catch { res.setHeader('Cache-Control', 'public, max-age=5, s-maxage=10'); if (ore < 0.2) return res.status(200).json({ attesa: true }); return res.status(502).json({ errore: 'Fonte non disponibile' }); }
 }

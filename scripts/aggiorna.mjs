@@ -105,10 +105,10 @@ async function giro() {
 if (process.argv[1] === import.meta.filename) {
   let { dati, nuovi } = await giro(); const tutti = new Set(nuovi);
   if (process.argv.includes('--attendi')) {
-    // Gli orari di GitHub saltano anche per ore: se si gioca entro 5 ore resto acceso e aspetto.
+    // Gli orari di GitHub saltano anche per ore: se si gioca entro 15 ore resto acceso, aspetto e a fine turno passo il testimone a un nuovo avvio.
     // Prima della fine dormo. Da 75 minuti dopo la palla a due guardo solo quella partita: ogni 30 secondi, poi ogni 10.
     const min = (p) => (Date.now() - new Date(p.data)) / 6e4, limite = Date.now() + 300 * 6e4;
-    const attesa = () => dati.partite.find((p) => p.confermata && !p.verificata && min(p) > -300 && min(p) < 200);
+    const attesa = () => dati.partite.find((p) => p.confermata && !p.verificata && min(p) > -900 && min(p) < 200);
     if (nuovi.length) try { pubblica(nuovi, 'Aggiornamento automatico'); tutti.clear(); } catch (e) { console.log(e.message); }
     let p, uscita = false, completo = Date.now();
     while ((p = attesa()) && Date.now() < limite) {
