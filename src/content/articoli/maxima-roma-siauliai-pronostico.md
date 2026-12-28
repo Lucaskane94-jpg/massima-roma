@@ -44,7 +44,7 @@ E c'è [Miro Bilan](/squadra/miro-bilan/), il miglior marcatore di Roma in coppa
 
 ## Quanto conta questa partita
 
-Molto. Le prime quattro del girone vanno agli ottavi e la Maxima oggi è quarta, con cinque vittorie. Chi insegue è a una sola vittoria di distanza. Perdere in casa contro la sesta vorrebbe dire rimettere tutto in discussione.
+Molto. Le prime quattro del girone vanno agli ottavi e la Maxima oggi è quarta, con cinque vittorie. Chi insegue è a una sola vittoria di distanza. Perdere in casa contro la sesta vorrebbe dire rimettere tutto in discussione. Abbiamo messo in fila [tutte le combinazioni per gli ottavi](/articoli/maxima-roma-ottavi-eurocup-combinazioni/).
 
 ## Il nostro pronostico
 
