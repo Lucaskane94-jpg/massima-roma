@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro'; import Segui from '../components/Segui.astro'; import Notizia from '../components/Notizia.astro'; import Lungo from '../components/Lungo.astro'; import Gara from '../components/Gara.astro'; import Figurina from '../components/Figurina.astro';
 import { D, SITO, articoli, giocate, future, COMP, nome, vinta, avv, giornoLungo, giornoCorto, ora, evento, TEAM, marcatori, dec } from '../lib/dati';
 const ogni = await articoli(), tutti = ogni.filter((a) => a.data.categoria !== 'approfondimenti'), fondo = ogni.filter((a) => a.data.categoria === 'approfondimenti').slice(0, 2);
-const pros = future.find((p) => new Date(p.data).getTime() > Date.now() - 3 * 36e5), pezzo = pros && tutti.find((a) => a.data.partita === pros.slug), dopo = future.filter((p) => p !== pros && p.confermata);
+const pros = future.find((p) => new Date(p.data).getTime() > Date.now() - 3 * 36e5), pezzo = pros && tutti.find((a) => a.data.partita === pros.slug && ['presentazione', 'diretta'].includes(a.data.tipo || '')), dopo = future.filter((p) => p !== pros && p.confermata);
 // Nelle 36 ore prima della partita la presentazione va in apertura.
 const vigilia = pezzo && new Date(pros.data).getTime() - Date.now() < 36 * 36e5, art = vigilia ? [pezzo, ...tutti.filter((a) => a !== pezzo)] : tutti;
 const sa = D.classifiche.serieA, io = sa.findIndex((r: any) => r.breve === 'Maxima Roma'), ec = D.classifiche.eurocup, da = Math.max(0, Math.min(io - 2, sa.length - 6));
