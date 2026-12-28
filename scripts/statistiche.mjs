@@ -4,7 +4,8 @@
 //      node scripts/statistiche.mjs <slug>     una partita precisa
 import fs from 'node:fs'; import { json, breve } from './fonti.mjs';
 const D = JSON.parse(fs.readFileSync(new URL('../src/data/stagione.json', import.meta.url)));
-const p = process.argv[2] ? D.partite.find((x) => x.slug === process.argv[2]) : D.partite.find((x) => !x.finita && new Date(x.data) > Date.now() - 36e5);
+const slug = process.argv.slice(2).find((x) => !x.startsWith('--'));
+const p = slug ? D.partite.find((x) => x.slug === slug) : D.partite.find((x) => !x.finita && new Date(x.data) > Date.now() - 36e5);
 if (!p) { console.log('Nessuna partita in programma.'); process.exit(0); }
 const giorno = (d) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' }).format(new Date(d)), ora = new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit' }).format(new Date(p.data));
 console.log(`PARTITA ${p.casa.breve}-${p.ospite.breve} | slug ${p.slug} | ${p.comp}, giornata ${p.giornata} | ${giorno(p.data)} ore ${ora} | ${p.palazzo} | TV ${p.tv.join(', ')}`);
