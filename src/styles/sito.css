@@ -148,3 +148,9 @@ footer{border-top:3px solid var(--filo-forte);margin-top:20px;padding:26px 0 44p
 .consenso div{display:flex;gap:10px;flex:none}.consenso button{min-height:44px;min-width:112px;padding:0 18px;font:600 15px var(--gui);color:var(--ink);background:none;border:1px solid var(--ink);cursor:pointer}.consenso button:hover{background:var(--velo)}
 .piede .pref{display:block;padding:5px 0;color:var(--sec)}:where(.pref){font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}.corpo .pref,main .pref{text-decoration:underline;text-underline-offset:2px}
 @media (max-width:700px){.consenso{flex-direction:column;align-items:stretch;font-size:14px}.consenso button{flex:1}}
+
+/* ---- video ufficiali ---- */
+.corpo .v-riquadro{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:16/9;padding:18px;text-align:center;text-decoration:none;background:#121212;color:#fff;font:400 15px/1.4 var(--gui)}
+.v-riquadro strong{font:600 clamp(24px,4.5vw,36px)/1.08 var(--titoli);color:#fff}
+.v-play{width:68px;height:68px;border-radius:50%;background:#f0b429;display:grid;place-items:center}.v-play::before{content:'';margin-left:5px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #121212}
+.v-lettore{display:block;width:100%;aspect-ratio:16/9;border:0;background:#121212}

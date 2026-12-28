@@ -1,0 +1,6 @@
+---
+// Video ufficiali incorporati da YouTube: il lettore si carica solo al tocco, prima non parte nessuna richiesta a Google.
+const { v } = Astro.props, link = `https://www.youtube.com/watch?v=${v.youtube}`;
+---
+<figure class="fig dentro video"><a class="v-riquadro" href={link} rel="noopener" data-video={v.youtube} data-titolo={v.titolo}><span class="v-play" aria-hidden="true"></span><strong>{v.titolo}</strong><span>Tocca per guardare il video</span></a><figcaption>Video ufficiale del canale YouTube <a href={v.linkCanale} rel="noopener">{v.canale}</a>. Se lo avvii, YouTube riceve dati sulla tua visita: <a href="/privacy/">privacy</a>.</figcaption></figure>
+<script>document.querySelectorAll<HTMLAnchorElement>('[data-video]').forEach((a) => a.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); const f = document.createElement('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.video}?autoplay=1&playsinline=1&rel=0`; f.title = a.dataset.titolo!; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.className = 'v-lettore'; a.replaceWith(f); f.focus(); }));</script>
