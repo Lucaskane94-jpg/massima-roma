@@ -5,11 +5,11 @@ sommario: "Maxima Roma-Šiauliai finisce 124-87 in EuroCup. Aaron Holiday guida 
 categoria: "eurocup"
 tipo: "risultato"
 data: "2026-12-29T19:00:02.046Z"
-aggiornato: "2026-12-29T21:18:17.922Z"
+aggiornato: "2026-12-29T21:21:47.852Z"
 partita: "maxima-roma-siauliai-eurocup-12-giornata"
 bozza: false
 automatico: true
-impronta: "ded1532dec06"
+impronta: "e4df7a8a90b3"
 ---
 
 **La Maxima Roma domina in casa contro Šiauliai: finisce 124-87.** Nella 12ª giornata di EuroCup, al Palazzetto dello Sport, il miglior marcatore di Roma è [Aaron Holiday](/squadra/aaron-holiday/) con 33 punti, seguito da [Fatts Russell](/squadra/fatts-russell/) con 20.
@@ -67,4 +67,4 @@ Minuti, tiri, rimbalzi e assist di ogni giocatore sono nella [scheda completa de
 
 ## Classifica e prossima partita
 
-Si torna in campo sabato 2 gennaio alle 20:30: [Maxima Roma-Scafati](/partite/maxima-roma-scafati-serie-a-14-giornata/), 14ª giornata di Serie A.
+Nel girone B di EuroCup la Maxima è al quarto posto, con sei vittorie e sei sconfitte: passano le prime quattro ([classifica](/classifica/#eurocup)). Si torna in campo sabato 2 gennaio alle 20:30: [Maxima Roma-Scafati](/partite/maxima-roma-scafati-serie-a-14-giornata/), 14ª giornata di Serie A.

@@ -5,11 +5,11 @@ sommario: "Maxima Roma-Scafati di Serie A si gioca sabato 2 gennaio alle 20:30, 
 categoria: "serie-a"
 tipo: "presentazione"
 data: "2026-12-28T20:42:49.634Z"
-aggiornato: "2026-12-28T20:42:49.634Z"
+aggiornato: "2026-12-29T21:21:47.852Z"
 partita: "maxima-roma-scafati-serie-a-14-giornata"
 bozza: false
 automatico: true
-impronta: "684e7edbb462"
+impronta: "d5310e90b634"
 ---
 
 **Maxima Roma e Longobardi Scafati Basket si affrontano sabato 2 gennaio alle 20:30** al Palazzetto dello Sport (il PalaTiziano, in viale Tiziano), per la 14ª giornata di Serie A. La Maxima parte davanti in classifica: sesto posto contro 15°, con otto vittorie a tre.
@@ -28,13 +28,13 @@ La partita va in diretta su **LBATV**. La palla a due è alle **20:30 italiane**
 
 ## Come arriva la Maxima Roma
 
-La squadra di Matteo Cotelli ha vinto una delle ultime cinque partite tra campionato e coppa. L'ultima è la sconfitta [per 97-96](/partite/milano-maxima-roma-serie-a-13-giornata/) in trasferta contro Milano del 27 dicembre. La striscia aperta è di due sconfitte consecutive. In casa, in Serie A, il bilancio è di cinque vittorie e una sconfitta.
+La squadra di Matteo Cotelli ha vinto due delle ultime cinque partite tra campionato e coppa. L'ultima è la vittoria [per 124-87](/partite/maxima-roma-siauliai-eurocup-12-giornata/) in casa contro Šiauliai del 29 dicembre. In casa, in Serie A, il bilancio è di cinque vittorie e una sconfitta.
 
+- **V** [Maxima Roma-Šiauliai 124-87](/partite/maxima-roma-siauliai-eurocup-12-giornata/) (EuroCup, 29 dicembre)
 - **P** [Milano-Maxima Roma 97-96](/partite/milano-maxima-roma-serie-a-13-giornata/) (Serie A, 27 dicembre)
 - **P** [Venezia-Maxima Roma 86-79](/partite/venezia-maxima-roma-eurocup-11-giornata/) (EuroCup, 23 dicembre)
 - **V** [Maxima Roma-Trieste 107-103](/partite/maxima-roma-trieste-serie-a-12-giornata/) (Serie A, 20 dicembre)
 - **P** [Maxima Roma-Tenerife 80-85](/partite/maxima-roma-tenerife-eurocup-10-giornata/) (EuroCup, 16 dicembre)
-- **P** [Varese-Maxima Roma 114-82](/partite/varese-maxima-roma-serie-a-11-giornata/) (Serie A, 13 dicembre)
 
 ## I giocatori da seguire
 
