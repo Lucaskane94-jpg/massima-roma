@@ -5,11 +5,11 @@ sommario: "Maxima Roma-Šiauliai finisce 124-87 in EuroCup. Aaron Holiday guida 
 categoria: "eurocup"
 tipo: "risultato"
 data: "2026-12-29T19:00:02.046Z"
-aggiornato: "2026-12-29T21:21:47.852Z"
+aggiornato: "2026-12-29T21:29:18.700Z"
 partita: "maxima-roma-siauliai-eurocup-12-giornata"
 bozza: false
 automatico: true
-impronta: "e4df7a8a90b3"
+impronta: "b126c5d0e729"
 ---
 
 **La Maxima Roma domina in casa contro Šiauliai: finisce 124-87.** Nella 12ª giornata di EuroCup, al Palazzetto dello Sport, il miglior marcatore di Roma è [Aaron Holiday](/squadra/aaron-holiday/) con 33 punti, seguito da [Fatts Russell](/squadra/fatts-russell/) con 20.
@@ -59,9 +59,9 @@ Per Šiauliai i migliori marcatori sono Selim Fofana (20) e Simas Jarumbauskas (
 
 **Maxima Roma - Šiauliai Basketball 124-87**
 
-**Maxima Roma:** John Brown 10, Fatts Russell 20, Miro Bilan 8, Aaron Holiday 33, Hunter Tyson 9, Mirza Alibegovic 8, Giovanni Veronesi 4, Xavier Moon 11, Federico Bonacini 0, Carl Wheatle 6, Gora Camara 4, Matt Ryan 11.
+**Maxima Roma:** Mirza Alibegovic 8, Miro Bilan 8, Federico Bonacini 0, John Brown 10, Gora Camara 4, Aaron Holiday 33, Xavier Moon 11, Fatts Russell 20, Matt Ryan 11, Hunter Tyson 9, Giovanni Veronesi 4, Carl Wheatle 6.
 
-**Šiauliai:** Cedric Henderson Jr. 11, Selim Fofana 20, Kassim Nicholson 0, Efton Reid 9, Karolis Lukosiunas 4, Simas Jarumbauskas 18, Dayvion McKnight 8, Erikas Venskus 10, Dovydas Romancenko 5, Michael Caffey 2, Rokas Civilis 0.
+**Šiauliai:** Michael Caffey 2, Rokas Civilis 0, Selim Fofana 20, Cedric Henderson Jr. 11, Simas Jarumbauskas 18, Karolis Lukosiunas 4, Dayvion McKnight 8, Kassim Nicholson 0, Efton Reid 9, Dovydas Romancenko 5, Erikas Venskus 10.
 
 Minuti, tiri, rimbalzi e assist di ogni giocatore sono nella [scheda completa della partita](/partite/maxima-roma-siauliai-eurocup-12-giornata/).
 
