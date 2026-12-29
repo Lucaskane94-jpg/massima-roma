@@ -14,7 +14,7 @@ async function azioniEUR(id) {
   const d = await json(`${VIVO}/PlaybyPlay?gamecode=${id}&seasoncode=${STAGIONE}`, 2), az = []; let pt = [0, 0], chiusa = false, ts = 0;
   ['FirstQuarter', 'SecondQuarter', 'ThirdQuarter', 'ForthQuarter', 'ExtraTime'].forEach((k, i) => (d[k] || []).forEach((a) => {
     const tipo = String(a.PLAYTYPE).trim(), t = TIPI_EUR[tipo]; if (k === 'ExtraTime' && tipo === 'BP') ts++;
-    if (a.POINTS_A != null && a.POINTS_B != null) pt = [+a.POINTS_A, +a.POINTS_B];
+    pt = [a.POINTS_A ?? pt[0], a.POINTS_B ?? pt[1]].map(Number); // chi non ha ancora segnato arriva vuoto
     if (tipo === 'EG') chiusa = true;
     const [c, n = ''] = String(a.PLAYER || '').split(',').map((s) => s.trim()), squadra = String(a.CODETEAM || '').trim();
     az.push({ q: k === 'ExtraTime' ? 4 + Math.max(ts, 1) : i + 1, t: a.MARKERTIME || (tipo === 'EP' || tipo === 'EG' ? '00:00' : ''), pt, lato: !squadra ? null : squadra === String(d.CodeTeamA).trim() ? 'casa' : 'ospite', g: c ? persona(n, c) : null, testo: t?.[0], v: t?.[1] || 0, fine: tipo === 'EP' || tipo === 'EG' });
