@@ -1,5 +1,5 @@
 ---
-import Base from '../layouts/Base.astro'; import Segui from '../components/Segui.astro'; import Notizia from '../components/Notizia.astro'; import Lungo from '../components/Lungo.astro'; import Gara from '../components/Gara.astro'; import Figurina from '../components/Figurina.astro';
+import Base from '../layouts/Base.astro'; import Segui from '../components/Segui.astro'; import Newsletter from '../components/Newsletter.astro'; import Notizia from '../components/Notizia.astro'; import Lungo from '../components/Lungo.astro'; import Gara from '../components/Gara.astro'; import Figurina from '../components/Figurina.astro';
 import { D, SITO, articoli, giocate, future, COMP, nome, vinta, avv, giornoLungo, giornoCorto, ora, evento, TEAM, marcatori, dec } from '../lib/dati';
 const ogni = await articoli(), tutti = ogni.filter((a) => a.data.categoria !== 'approfondimenti'), fondo = ogni.filter((a) => a.data.categoria === 'approfondimenti').slice(0, 2);
 const pros = future.find((p) => new Date(p.data).getTime() > Date.now() - 3 * 36e5), pezzo = pros && tutti.find((a) => a.data.partita === pros.slug && ['presentazione', 'diretta'].includes(a.data.tipo || '')), dopo = future.filter((p) => p !== pros && p.confermata);
@@ -15,13 +15,13 @@ const strip = [...giocate.slice(-4), ...(pros ? [pros] : []), ...dopo.slice(0, 2
 <div class="largo">
 <div class="prima">
   <div class="lato">{art.slice(1, 4).map((a) => <Notizia a={a} stile="testo" />)}</div>
-  <div class="centro">{art[0] && <Notizia a={art[0]} stile="apre" subito />}</div>
+  <div class="centro">{art[0] && <Notizia a={art[0]} stile="apre" subito />}<Segui posto="home" /></div>
   <div class="colonna">
     {pros && <div class="sfida"><h2 class="cap">La prossima partita</h2><b>{nome(pros)}</b><p class="maiu">{giornoLungo(pros.data)} alle {ora(pros.data)}, {pros.palazzo}. {COMP[pros.comp]}, {pros.giornata}ª giornata.</p>{pros.tv.length > 0 && <p>In TV su {pros.tv.join(' e ')}.</p>}<p class="conto num" data-inizio={pros.data}></p><p class="az">{pezzo && <a href={`/articoli/${pezzo.id}/`}>{pezzo.data.tipo === 'diretta' ? 'Segui la diretta' : 'Dove vederla'}</a>}<a href={`/partite/${pros.slug}/`}>Scheda partita</a></p></div>}
     <div><h2 class="cap">Serie A</h2><table><tbody>{sa.slice(da, da + 6).map((r: any) => <tr class={r.breve === 'Maxima Roma' ? 'noi' : ''}><td>{r.pos}</td><td class="sx">{r.breve}</td><td>{r.pt}</td></tr>)}</tbody></table><p style="margin-top:10px"><a class="vai" style="font-size:14.5px;font-weight:600" href="/classifica/">Classifiche complete</a></p></div>
   </div>
 </div>
-<Segui />
+<Newsletter />
 {fondo.length > 0 && <section class="sezione"><div class="capo"><h2>Approfondimenti</h2><a class="vai" href="/approfondimenti/">Vedi tutti</a></div>{fondo.map((a) => <Lungo a={a} />)}</section>}
 {art.length > 4 && <section class="sezione"><div class="capo"><h2>Altre notizie</h2><a class="vai" href="/notizie/">Tutte le notizie</a></div><div class="tre">{art.slice(4, 7).map((a) => <Notizia a={a} />)}</div></section>}
 <section class="sezione"><div class="duecol">

@@ -1,0 +1,20 @@
+---
+// Iscrizione alla newsletter con Brevo (doppia conferma via email). In src/site.json, "newsletter" è l'indirizzo pubblico del modulo Brevo:
+// finché è vuoto il riquadro non compare. Senza JavaScript il modulo funziona comunque.
+import { SITO } from '../lib/dati'; const modulo = (SITO as any).newsletter;
+---
+{modulo && <section class="nl" id="newsletter"><h2>Parquet Capitale nella tua email</h2><p>Risultati, analisi e prossime partite della Maxima Roma. Gratis, e ti cancelli quando vuoi.</p>
+<form action={modulo} method="POST"><div class="nl-riga"><input type="email" name="EMAIL" required maxlength="254" autocomplete="email" inputmode="email" placeholder="La tua email" aria-label="La tua email" /><button type="submit">Iscriviti</button></div>
+<input class="nl-hp" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" /><input type="hidden" name="locale" value="it" />
+<label><input type="checkbox" required /><span>Voglio ricevere la newsletter e ho letto l'<a href="/privacy/">informativa privacy</a>.</span></label></form><p class="nl-esito" role="status"></p></section>}
+<script>
+  document.querySelectorAll<HTMLFormElement>('.nl form').forEach((f) => f.addEventListener('submit', async (e) => {
+    e.preventDefault(); const b = f.querySelector('button')!, m = f.parentElement!.querySelector('.nl-esito')!; if (b.disabled) return; b.disabled = true; b.textContent = 'Invio…'; m.textContent = '';
+    try {
+      const r = await (await fetch(`${f.action}?isAjax=1`, { method: 'POST', body: new FormData(f) })).json();
+      if (r.success) { f.hidden = true; m.textContent = "Manca un passo: apri l'email che ti abbiamo mandato e conferma l'iscrizione. Se non la vedi, guarda nello spam."; document.dispatchEvent(new Event('newsletter-ok')); }
+      else m.textContent = r.errors?.EMAIL ? "Controlla l'indirizzo email e riprova." : 'Iscrizione non riuscita. Riprova tra poco.';
+    } catch { m.textContent = 'Iscrizione non riuscita. Riprova tra poco.'; }
+    b.disabled = false; b.textContent = 'Iscriviti';
+  }));
+</script>
