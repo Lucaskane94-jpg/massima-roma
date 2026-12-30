@@ -4,9 +4,9 @@ import { grafiche } from '../../lib/social'; import { logo } from '../../lib/log
 const marchio = logo();
 export const getStaticPaths = () => grafiche.map((g) => ({ params: { id: g.id }, props: { g } }));
 export async function GET({ props: { g } }) {
-  const p = g.p, dopo = g.tipo === 'dopo', { f: bg, t, a } = C[dopo ? (vinta(p) ? 'porpora' : 'notte') : 'legno'];
+  const p = g.p, dopo = g.tipo === 'dopo', { f: bg, t, a, p: perso } = C[dopo && !vinta(p) ? 'grafite' : 'legno'];
   const largo = dopo ? 760 : 1080, z = Math.min(dopo ? 92 : 150, ...[p.casa, p.ospite].map((x) => Math.floor(largo / x.breve.length)));
-  const riga = (x, k) => h({ width: 960, justifyContent: 'space-between', alignItems: 'baseline', fontFamily: dopo ? 'Forte, ForteEst' : 'Forte, ForteEst', letterSpacing: '-0.02em', lineHeight: 1.12 }, [h({ fontSize: z, whiteSpace: 'nowrap' }, x.breve), ...(dopo ? [h({ fontFamily: 'Forte, ForteEst', fontSize: 176, lineHeight: 1.08, color: p.punti[k] > p.punti[1 - k] ? a : t }, String(p.punti[k]))] : [])]);
+  const riga = (x, k) => h({ width: 960, justifyContent: 'space-between', alignItems: 'baseline', fontFamily: dopo ? 'Forte, ForteEst' : 'Forte, ForteEst', letterSpacing: '-0.02em', lineHeight: 1.12 }, [h({ fontSize: z, whiteSpace: 'nowrap' }, x.breve), ...(dopo ? [h({ fontFamily: 'Forte, ForteEst', fontSize: 176, lineHeight: 1.08, color: p.punti[k] > p.punti[1 - k] ? a : perso }, String(p.punti[k]))] : [])]);
   const x = h({ width: 1080, height: 1350, boxSizing: 'border-box', background: bg, color: t, fontFamily: 'Testo, TestoEst', position: 'relative', flexDirection: 'column', justifyContent: 'space-between', padding: 60 }, [
     h({ fontSize: 36 }, `${dopo ? 'Risultato finale, ' : ''}${COMP[p.comp]}, ${p.giornata}ª giornata`),
     h({ flexDirection: 'column' }, [riga(p.casa, 0), riga(p.ospite, 1), h({ fontSize: 40, marginTop: 34 }, dopo ? giornoLungo(p.data) : `${giornoLungo(p.data)}, ore ${ora(p.data)}`), ...(!dopo && p.tv.length ? [h({ fontSize: 34, marginTop: 8 }, `In TV su ${p.tv.join(' e ')}`)] : [])]),
