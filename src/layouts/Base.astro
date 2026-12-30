@@ -1,5 +1,5 @@
 ---
-import '../styles/sito.css'; import Logo from '../components/Logo.astro'; import fTitoli from '../font/anybody.woff2?url'; import fTesto from '../font/hanken.woff2?url'; import Statistiche from '../components/Statistiche.astro';
+import '../styles/sito.css'; import Logo from '../components/Logo.astro'; import fInter from '../font/inter.woff2?url';  import Statistiche from '../components/Statistiche.astro';
 import { SITO, org } from '../lib/dati';
 interface Props { titolo: string; descrizione: string; immagine?: string; tipo?: string; schema?: any[]; briciole?: [string, string][]; noindex?: boolean; pubblicato?: Date; modificato?: Date; modulo?: boolean }
 const { titolo, descrizione, immagine = '/og/sito.png', tipo = 'website', schema = [], briciole, noindex, pubblicato, modificato, modulo = false } = Astro.props;
@@ -35,12 +35,12 @@ const voci = [['Notizie', '/notizie/'], ['Approfondimenti', '/approfondimenti/']
 <link rel="alternate" type="application/rss+xml" title={`${SITO.nome}, ultime notizie`} href="/rss.xml" />
 {verifica.google && <meta name="google-site-verification" content={verifica.google} />}
 {verifica.bing && <meta name="msvalidate.01" content={verifica.bing} />}
-{[fTitoli, fTesto].map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
+<link rel="preload" href={fInter} as="font" type="font/woff2" crossorigin />
 <link rel="icon" href="/icona-96.png" type="image/png" sizes="96x96" />
 <link rel="apple-touch-icon" href="/icona-180.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <meta name="theme-color" content="#ffffff" />
-<script is:inline>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('tema')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'scuro':'chiaro';d.dataset.tema=t;var m=document.querySelector('meta[name=theme-color]');if(m&&t==='scuro')m.content='#171011'})()</script>
+<script is:inline>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('tema')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'scuro':'chiaro';d.dataset.tema=t;var m=document.querySelector('meta[name=theme-color]');if(m&&t==='scuro')m.content='#000000'})()</script>
 <script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo }).replace(/</g, '\\u003c')} />
 </head>
 <body>
@@ -72,7 +72,7 @@ const voci = [['Notizie', '/notizie/'], ['Approfondimenti', '/approfondimenti/']
   tr.addEventListener('click', () => apri(!mn.classList.contains('aperto')));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mn.classList.contains('aperto')) { apri(false); tr.focus(); } });
   document.addEventListener('click', (e) => { if (!(e.target as Element).closest('.menu,.trattini') && mn.classList.contains('aperto')) apri(false); });
-  document.querySelectorAll('[data-tema-btn]').forEach((b) => b.addEventListener('click', () => { const d = document.documentElement, t = d.dataset.tema === 'scuro' ? 'chiaro' : 'scuro'; d.dataset.tema = t; document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content = t === 'scuro' ? '#171011' : '#ffffff'; try { localStorage.setItem('tema', t); } catch {} }));
+  document.querySelectorAll('[data-tema-btn]').forEach((b) => b.addEventListener('click', () => { const d = document.documentElement, t = d.dataset.tema === 'scuro' ? 'chiaro' : 'scuro'; d.dataset.tema = t; document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content = t === 'scuro' ? '#000000' : '#ffffff'; try { localStorage.setItem('tema', t); } catch {} }));
 </script>
 </body>
 </html>
