@@ -16863,7 +16863,7 @@
      "fuori": "2-4",
      "pf": 936,
      "ps": 921,
-     "qualificata": false
+     "qualificata": true
     },
     {
      "pos": 4,
@@ -16880,45 +16880,19 @@
     },
     {
      "pos": 5,
-     "nome": "Skyliners Frankfurt",
-     "breve": "Francoforte",
-     "g": 11,
-     "v": 4,
+     "nome": "U-BT Cluj-Napoca",
+     "breve": "Cluj",
+     "g": 12,
+     "v": 5,
      "p": 7,
-     "casa": "2-4",
-     "fuori": "2-3",
-     "pf": 959,
-     "ps": 1033,
+     "casa": "4-2",
+     "fuori": "1-5",
+     "pf": 1016,
+     "ps": 1108,
      "qualificata": false
     },
     {
      "pos": 6,
-     "nome": "U-BT Cluj-Napoca",
-     "breve": "Cluj",
-     "g": 11,
-     "v": 4,
-     "p": 7,
-     "casa": "3-2",
-     "fuori": "1-5",
-     "pf": 920,
-     "ps": 1018,
-     "qualificata": false
-    },
-    {
-     "pos": 7,
-     "nome": "Šiauliai Basketball",
-     "breve": "Šiauliai",
-     "g": 12,
-     "v": 4,
-     "p": 8,
-     "casa": "3-3",
-     "fuori": "1-5",
-     "pf": 972,
-     "ps": 1083,
-     "qualificata": false
-    },
-    {
-     "pos": 8,
      "nome": "Turk Telekom Ankara",
      "breve": "Türk Telekom",
      "g": 12,
@@ -16928,6 +16902,32 @@
      "fuori": "1-5",
      "pf": 1000,
      "ps": 1010,
+     "qualificata": false
+    },
+    {
+     "pos": 7,
+     "nome": "Skyliners Frankfurt",
+     "breve": "Francoforte",
+     "g": 12,
+     "v": 4,
+     "p": 8,
+     "casa": "2-4",
+     "fuori": "2-4",
+     "pf": 1049,
+     "ps": 1129,
+     "qualificata": false
+    },
+    {
+     "pos": 8,
+     "nome": "Šiauliai Basketball",
+     "breve": "Šiauliai",
+     "g": 12,
+     "v": 4,
+     "p": 8,
+     "casa": "3-3",
+     "fuori": "1-5",
+     "pf": 972,
+     "ps": 1083,
      "qualificata": false
     }
    ]
