@@ -1,4 +1,4 @@
 ---
-import Titolo from './Titolo.astro'; import { copertina, giornoAnno, lettura } from '../lib/dati'; const { a } = Astro.props, d = a.data;
+import Titolo from './Titolo.astro'; import { fotoElenco, giornoAnno, lettura } from '../lib/dati'; const { a } = Astro.props, d = a.data;
 ---
-<a class="servizio" href={`/articoli/${a.id}/`}><img src={copertina(a).src} alt="" width="1200" height="675" loading="lazy" decoding="async" /><div><h3><Titolo t={d.titolo} /></h3><p class="t">{d.sommario}</p><p class="m"><time datetime={d.data.toISOString()}>{giornoAnno(d.data)}</time>, {lettura(a.body)} minuti di lettura</p></div></a>
+<a class="servizio" href={`/articoli/${a.id}/`}>{fotoElenco(a) && <img src={fotoElenco(a)} alt="" width="1200" height="675" loading="lazy" decoding="async" />}<div><h3><Titolo t={d.titolo} /></h3>{Astro.props.sommario !== false && <p class="t">{d.sommario}</p>}<p class="m"><time datetime={d.data.toISOString()}>{giornoAnno(d.data)}</time>, {lettura(a.body)} minuti di lettura</p></div></a>

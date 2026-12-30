@@ -4,11 +4,11 @@
 const { id, versione, giaSu = false } = Astro.props;
 ---
 <section class="ai" data-id={id} data-v={versione} aria-label="Riassumi o fai domande su questo articolo" hidden>
-  <h2>Chiedi all'AI di questo articolo</h2>
+  <details><summary><h2>Chiedi all'AI di questo articolo</h2></summary>
   <form autocomplete="off"><input type="text" maxlength="200" placeholder="Fai una domanda" aria-label="Fai una domanda sull'articolo" /><button type="submit">Chiedi</button></form>
   <div class="ai-pronte">{!giaSu && <button type="button" data-t="punti">Riassumilo in 3 punti</button>}<button type="button" data-t="centro">La cosa più importante</button><button type="button" data-t="semplice">Spiegamelo semplice</button></div>
   <div class="ai-risposte" aria-live="polite"></div>
-  <p class="ai-nota">Risponde un'intelligenza artificiale in base a questo articolo e può sbagliare. Non scrivere dati personali. <a href="/privacy/">Privacy</a>.</p>
+  <p class="ai-nota">Risponde un'intelligenza artificiale in base a questo articolo e può sbagliare. Non scrivere dati personali. <a href="/privacy/">Privacy</a>.</p></details>
 </section>
 <script>
   import { nodo, mostra, ERRORE } from '../lib/risposta';

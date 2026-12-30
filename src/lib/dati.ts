@@ -46,7 +46,10 @@ export function copertina(a: any): { src: string; foto?: string; scheda?: any } 
   return { src: grafica };
 }
 /** Nei risultati la copertina resta il punteggio: la foto del palazzetto sta nel testo. */
-export const fotoTesto = (a: any) => { const p = partite.find((x) => x.slug === a.data.partita); return a.data.tipo === 'risultato' && p?.inCasa ? luogo(p, p.giornata) : a.data.tipo === 'punto' ? 'palazzetto-interno' : ''; };
+export const fotoTesto = (a: any) => { const p = partite.find((x) => x.slug === a.data.partita); return a.data.tipo === 'risultato' && p?.inCasa ? luogo(p, p.giornata) : a.data.tipo === 'punto' ? 'palazzetto-interno' : analisi(a)?.inCasa && /^\/og\//.test(copertina(a).src) ? luogo(analisi(a), analisi(a).giornata + (/-analisi/.test(a.id) ? 2 : 1)) : ''; };
+const analisi = (a: any) => /-(analisi|probabili-formazioni)/.test(a.id) ? [...partite].reverse().find((p) => p.finita && p.slug.startsWith(`${a.id.split(/-(?:analisi|probabili-formazioni)/)[0]}-`)) : undefined;
+/** Negli elenchi vanno solo foto: un grafico rimpicciolito non si legge. Vuoto = solo testo. */
+export const fotoElenco = (a: any) => { const c = copertina(a).src, k = fotoTesto(a); return !/^\/og\//.test(c) ? c : k ? `/immagini/libere/${k}.jpg` : ''; };
 export const squadra = (() => {
   const st = medie(D), sa = medie(D, 'serie-a'), ec = medie(D, 'eurocup'), r = new Map(D.rosa.map((x: any) => [x.nome, x]));
   const tutti = new Set([...D.rosa.map((x: any) => x.nome), ...st.map((x: any) => x.nome)]);

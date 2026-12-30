@@ -1,4 +1,4 @@
 ---
-import { dec } from '../lib/dati'; const { g } = Astro.props;
+const { g } = Astro.props;
 ---
-<a class="gioc" href={`/squadra/${g.slug}/`}><div class="rq num">{g.foto ? <img src={g.foto.foto} alt="" loading="lazy" /> : g.numero}</div><b>{g.nome}</b><span>{g.ruolo || 'Giocatore'}{g.stat && `, ${dec(g.stat.mpt)} punti`}</span></a>
+<a class="gioc" href={`/squadra/${g.slug}/`}><div class="rq num">{g.foto ? <img src={g.foto.foto} alt="" loading="lazy" /> : g.numero}</div><b>{g.nome}</b><span>{g.ruolo || 'Giocatore'}</span></a>

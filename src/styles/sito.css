@@ -254,6 +254,20 @@ td{padding-block:14px}th{padding-bottom:12px}tr.soglia td{border-top:2px solid v
 .condividi{margin:36px 0 0;gap:0 28px}.ai{padding:36px;margin:44px 0}.ai h2{margin-bottom:20px}.ai-pronte{margin-top:14px;gap:10px;flex-wrap:wrap}.coda{padding-bottom:56px}
 footer{margin-top:88px;padding:68px 0 52px}.nota{margin-top:44px;padding-top:24px;line-height:1.55}
 
+/* ==== meno cose, piu' leggere ==== */
+.scritta .corto{display:none}
+.gioco{height:clamp(230px,24cqw,330px)}.linee .area{background:color-mix(in srgb,var(--riga) 24%,#0000);border-width:2px}.finita .sq,.posto{color:var(--su-legno)}.linee i{border-width:2px}.gioco{border-bottom-width:2px}.attesa .sq{font-size:min(calc(30cqw/var(--n)),4.8cqw)}.finita .pt{font-size:7.6cqw}.posto b{font-size:3cqw}.palla{font-size:2.5cqw}.campo{--rc:5.4cqw}
+.casa .prima{padding:76px 0 24px;gap:72px}.casa .lato .riga{display:block;padding:24px 0}.casa .lato .riga:first-child{padding-top:0}.lato>.vai{margin-top:18px}.riga .m{margin-top:10px}
+.leggi .lato .riga{display:block;padding:22px 0}.leggi .lato{max-width:690px;margin-inline:auto}.leggi .capo{max-width:690px;margin-inline:auto;margin-bottom:12px}.leggi .riga h3{font-size:20px}
+.casa .sezione{padding:60px 0}.casa .servizio h3{font-size:clamp(21px,2vw,26px);line-height:1.25;margin-top:20px}.casa .servizio .m{margin-top:10px}.casa .capo h2{font-size:clamp(23px,2.2vw,29px)}
+.casa tbody tr:last-child td{border:0}.agenda{list-style:none;margin:0;padding:0}.agenda li+li{border-top:1px solid var(--filo)}.agenda a{display:flex;justify-content:space-between;gap:16px;min-height:52px;align-items:center;font-weight:550}.agenda time{color:var(--sec);font-weight:400;font-size:15px;white-space:nowrap}.agenda a:hover{color:var(--acc)}
+.nl{color-scheme:inherit;background:var(--velo);color:var(--ink)}.nl-riga input{background:var(--carta);color:var(--ink)}.nl-riga input::placeholder{color:var(--sec)}.nl button,[data-tema=scuro] .nl button{background:var(--vernice);color:var(--su-vernice)}.nl button:hover{background:color-mix(in srgb,var(--vernice) 84%,#8e8e93)}
+.fiume{grid-template-columns:240px minmax(0,1fr);align-items:center;padding:28px 0}.fiume.nuda{grid-template-columns:minmax(0,1fr)}.fiume h2{font-size:clamp(20px,2vw,25px);max-width:32ch}.fiume .m{color:var(--sec)}
+.stagione.blocco{background:none;padding:0 0 76px}.stagione.blocco h2{font-size:clamp(27px,2.8vw,36px)}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;font-weight:600}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:26px;font-weight:400;line-height:1;color:var(--sec)}[open]>summary::after{content:"\2212"}
+.altro>summary{margin-top:20px;padding:0 24px;border-radius:99px;background:var(--velo)}.altro>summary:hover{background:var(--tasto)}.altro .capt{margin:24px 0 8px}
+.ai{padding:14px 28px}.ai summary h2{font-size:19px;margin:0}.ai details[open]{padding-bottom:20px}.ai details[open] summary{margin-bottom:14px}
+
 @media(max-width:1080px){
   .testata{gap:14px}.menu a{padding:0 10px;font-size:15px}.scritta small{display:none}.scritta::after{content:none}
   .bordo{flex-wrap:wrap}.conto{text-align:left}.prima{grid-template-columns:1fr;gap:34px}.gara{grid-template-columns:190px minmax(0,1fr) 128px minmax(0,1fr);gap:14px}.gara .n{font-size:21px}
@@ -274,6 +288,7 @@ footer{margin-top:88px;padding:68px 0 52px}.nota{margin-top:44px;padding-top:24p
   .testata{min-height:76px;gap:4px}.nome{gap:9px}.nome .pc{--l:46px!important}.scritta strong{font-size:18px}.scritta small{font-size:13px;line-height:1.3;margin-top:4px}
   /* campo compatto: le squadre ai lati, l'orario al centro */
   .campo{--rc:37px;width:calc(100% - 28px);margin-top:18px;border-radius:26px}.gioco{height:184px}
+  .scritta .lungo{display:none}.scritta .corto{display:block}.azioni .ig{display:none}.gioco{height:172px}.campo{--rc:33px}
   .linee .area{display:none}.linee .tre-a,.linee .tre-b{width:40%;height:90%;opacity:.6;-webkit-mask:linear-gradient(#000 7%,#0000 17% 83%,#000 93%);mask:linear-gradient(#000 7%,#0000 17% 83%,#000 93%)}
   .sq,.pt,.posto{translate:none;text-align:center}.attesa .sq,.finita .sq,.finita .pt,.posto{left:10px;right:auto;width:calc(50% - 56px)}.attesa .sq.ospite,.finita .sq.ospite,.finita .pt.ospite,.posto.ospite{left:auto;right:10px}
   .attesa .sq{top:auto;bottom:92px;translate:0 50%;font-size:min(calc(60cqw/var(--n)),7cqw,27px);line-height:1.12;letter-spacing:-.03em;color:var(--su-legno)}
@@ -291,7 +306,8 @@ footer{margin-top:88px;padding:68px 0 52px}.nota{margin-top:44px;padding-top:24p
   .stagione{padding:56px 0 48px}.barre{height:250px;gap:2px;margin-inline:-8px}.barre b{font-size:13px;letter-spacing:-.06em}.barre i{border-radius:4px}
   .gara{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'q q' 'a r' 'b r';gap:5px 16px;padding:22px 2px}.gara .n,.gara .fuori{text-align:left;font-size:18px;line-height:30px}.gara .q{display:flex;flex-wrap:wrap;gap:0 8px;margin-bottom:6px}
   .gara .r{font-size:16.5px;padding:0 16px;min-height:42px;align-self:center}.gara .r i{margin:0 3px}.gara .r em{margin-right:8px}.gara .o{grid-row:2/4;grid-column:2;padding:0 14px;max-width:130px}.gara .o:not(:empty){font-size:16px}
-  .rosa,.cinque{grid-template-columns:1fr 1fr;gap:36px 18px}.arcata{padding:56px 0 48px}.rosa .rq::after{left:-13px;right:-13px}
+  .casa .prima{padding:44px 0 12px;gap:40px}.casa .lato .riga:first-child{padding-top:24px}.casa .apre .t{margin-top:22px}.casa .sezione{padding:44px 0}.casa .duecol{gap:60px}.casa .storie{gap:40px}.riga h3{font-size:18px}.fiume.nuda{grid-template-columns:minmax(0,1fr)}.fiume .m{margin-top:9px;font-size:13.5px}
+  .rosa,.cinque{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 14px}.rosa .rq{font-size:42px}.gioc b{font-size:14.5px;margin-top:10px}.gioc>span{font-size:13px}.arcata{padding:56px 0 48px}.rosa .rq::after{left:-13px;right:-13px}
   .briciole{font-size:14px}.titolo{padding:12px 0 0;margin-bottom:38px}.titolo p{font-size:18px}
   .fiume{grid-template-columns:minmax(0,1fr) 116px;gap:6px 18px;padding:26px 0}.fiume img{order:0}.fiume div{grid-row:1/3}.fiume time{order:3;grid-column:2;margin:4px 0 0;font-size:13px}.fiume h2{font-size:18px;line-height:1.32}.fiume .t{display:none}.fiume .m{margin-top:7px}
   .profilo{grid-template-columns:minmax(0,1fr) 112px;gap:12px}.pf .rq{font-size:52px}.titolo .sopra{font-size:16px}.medie{gap:8px;grid-template-columns:repeat(3,1fr)}.medie span{font-size:14.5px;display:block}

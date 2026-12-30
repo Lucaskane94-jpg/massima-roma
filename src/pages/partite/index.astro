@@ -1,11 +1,15 @@
 ---
-import Base from '../../layouts/Base.astro'; import Newsletter from '../../components/Newsletter.astro'; import Gara from '../../components/Gara.astro'; import { giocate, future, vinta, evento } from '../../lib/dati';
-const pros = future.filter((p) => p.confermata), poi = future.filter((p) => !p.confermata), v = giocate.filter(vinta).length;
+import Base from '../../layouts/Base.astro'; import Newsletter from '../../components/Newsletter.astro'; import Gara from '../../components/Gara.astro'; import { giocate, future, vinta, nome, evento } from '../../lib/dati';
+const pros = future.filter((p) => p.confermata), poi = future.filter((p) => !p.confermata), v = giocate.filter(vinta).length, ultime = [...giocate].reverse();
+const marg = (p: any) => (p.inCasa ? 1 : -1) * (p.punti[0] - p.punti[1]), maxM = Math.max(...giocate.map((p) => Math.abs(marg(p))));
 ---
 <Base titolo="Calendario Maxima Roma 2026/27: partite, orari e risultati" descrizione={`Il calendario completo della Maxima Roma in Serie A ed EuroCup: ${pros.length} prossime partite con orario e palazzetto, e i ${giocate.length} risultati già giocati.`} briciole={[['Partite', '/partite/']]} schema={pros.slice(0, 8).map((p) => evento(p, Astro.site!))} modulo>
 <div class="largo"><div class="titolo"><h1>Calendario e risultati</h1><p>Serie A ed EuroCup insieme. Finora {v} vittorie e {giocate.length - v} sconfitte.</p></div>
 <div><div class="blocco"><h2>Prossime partite</h2>{pros.map((p) => <Gara p={p} />)}</div>
-<div class="blocco"><h2>Risultati</h2>{[...giocate].reverse().map((p) => <Gara p={p} />)}</div>
-<Newsletter />
-{poi.length > 0 && <div class="blocco"><h2>Più avanti</h2><p class="capt">La Lega Basket non ha ancora fissato gli orari: il giorno può cambiare.</p>{poi.map((p) => <Gara p={p} />)}</div>}</div></div>
+<div class="blocco"><h2>Risultati</h2>{ultime.slice(0, 6).map((p) => <Gara p={p} />)}
+<details class="altro"><summary>Tutti i risultati della stagione</summary>{ultime.slice(6).map((p) => <Gara p={p} />)}</details></div>
+<div class="blocco stagione"><h2>La stagione in un colpo d'occhio</h2><p class="capt">Lo scarto di ogni partita, dalla prima all'ultima. Tocca una barra per aprire il tabellino.</p>
+  <div class="barre">{giocate.map((p) => <a href={`/partite/${p.slug}/`} class={vinta(p) ? 'v' : 'p'} title={`${nome(p)} ${p.punti.join('-')}`} aria-label={`${nome(p)} ${p.punti.join('-')}`}><i style={`--h:${Math.max(0.03, Math.abs(marg(p)) / maxM).toFixed(2)}`}><b class="num">{Math.abs(marg(p))}</b></i></a>)}</div><p class="leg"><span><i />Vittorie</span><span><i class="g" />Sconfitte</span></p>
+</div>
+{poi.length > 0 && <details class="altro blocco"><summary>Le partite più avanti</summary><p class="capt">La Lega Basket non ha ancora fissato gli orari: il giorno può cambiare.</p>{poi.map((p) => <Gara p={p} />)}</details>}</div><Newsletter /></div>
 </Base>

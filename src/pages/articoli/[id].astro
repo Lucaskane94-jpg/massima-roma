@@ -23,7 +23,7 @@ if (p) schema.push(evento(p, Astro.site!));
   <div class="condividi"><a href={`https://wa.me/?text=${encodeURIComponent(`${d.titolo} ${url}`)}`} rel="noopener">WhatsApp</a><a href={`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(d.titolo)}`} rel="noopener">Telegram</a><a href={`https://x.com/intent/post?url=${encodeURIComponent(url)}&text=${encodeURIComponent(d.titolo)}`} rel="noopener">X</a><button type="button" data-copia={url}>Copia link</button></div>
 </div>
 </article>
-<div class="largo"><section class="sezione leggi"><div class="capo"><h2>Leggi anche</h2></div><div class="tre">{altri.map((b: any) => <Notizia a={b} />)}</div></section></div>
+<div class="largo"><section class="sezione leggi"><div class="capo"><h2>Leggi anche</h2></div><div class="lato">{altri.map((b: any) => <Notizia a={b} stile="riga" />)}</div></section></div>
 <div class="art coda"><Newsletter />
   {!live && <Riassumi id={a.id} versione={+(d.aggiornato || d.data)} giaSu={lettura(a.body) >= 3} />}</div>
 <script>document.querySelector<HTMLButtonElement>('[data-copia]')?.addEventListener('click', async (e) => { const b = e.currentTarget as HTMLButtonElement; try { await navigator.clipboard.writeText(b.dataset.copia!); b.textContent = 'Link copiato'; } catch { b.textContent = 'Copia non riuscita'; } });</script>
