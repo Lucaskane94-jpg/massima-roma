@@ -5,5 +5,5 @@ const { p } = Astro.props;
 <a class="gara" href={`/partite/${p.slug}/`}>
   <span class="q"><b>{giornoLungo(p.data)}</b><small>{COMP[p.comp]}, {p.giornata}ª giornata{p.palazzo && `, ${p.palazzo}`}</small></span>
   <span class:list={['n', { io: p.inCasa }]}>{p.casa.breve}</span><span class="tr">-</span><span class:list={['n', 'fuori', { io: !p.inCasa }]}>{p.ospite.breve}</span>
-  {p.finita && p.punti ? <span class:list={['r', 'num', vinta(p) ? 'v' : 'p']}><b>{p.punti[0]}</b><i>-</i><b>{p.punti[1]}</b></span> : <span class="r o num">{p.confermata ? ora(p.data) : 'Orario da definire'}</span>}
+  {p.finita && p.punti ? <span class:list={['r', 'num', vinta(p) ? 'v' : 'p']}><em title={vinta(p) ? 'Vittoria' : 'Sconfitta'}>{vinta(p) ? 'V' : 'P'}</em><b>{p.punti[0]}</b><i>-</i><b>{p.punti[1]}</b></span> : <span class="r o num">{p.confermata ? ora(p.data) : 'Orario da definire'}</span>}
 </a>
