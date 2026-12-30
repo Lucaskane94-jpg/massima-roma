@@ -1,0 +1,5 @@
+---
+// Titolo in cui un punteggio come 124-87 non si spezza mai a fine riga. Il testo non cambia.
+const pezzi = Astro.props.t.split(/(\d+-\d+)/);
+---
+{pezzi.map((x: string, i: number) => (i % 2 ? <span class="ins">{x}</span> : x))}

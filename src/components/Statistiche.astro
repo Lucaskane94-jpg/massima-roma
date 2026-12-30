@@ -2,7 +2,7 @@
 // Consenso e Google Analytics 4. Lo script di Google si carica solo dopo "Accetta" e solo sul dominio vero.
 import { SITO } from '../lib/dati'; const id = (SITO as any).ga4;
 ---
-{id && <section class="consenso" data-ga={id} data-host={new URL(SITO.url).host} aria-label="Scelta sui cookie" hidden><p><b>Possiamo contare le visite?</b> Con il tuo consenso usiamo i cookie di Google Analytics, solo per le statistiche. <a href="/privacy/">Privacy e cookie</a></p><div><button type="button" data-scelta="no">Rifiuta</button><button type="button" data-scelta="si">Accetta</button></div></section>}
+{id && <section class="consenso" data-ga={id} data-host={new URL(SITO.url).host} aria-label="Scelta sui cookie" hidden><p><b>Possiamo contare le visite?</b> Se accetti usiamo i cookie di Google Analytics, solo per le statistiche. <a href="/privacy/">Privacy e cookie</a></p><div><button type="button" data-scelta="no">Rifiuta</button><button type="button" data-scelta="si">Accetta</button></div></section>}
 <script>
   const b = document.querySelector<HTMLElement>('.consenso');
   if (b) {

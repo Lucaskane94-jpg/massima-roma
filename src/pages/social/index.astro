@@ -1,7 +1,7 @@
 ---
 import Testo from '../../layouts/Testo.astro'; import { nome } from '../../lib/dati'; import { grafiche } from '../../lib/social';
 ---
-<Testo titolo="Grafiche per i social" h1="Grafiche per i social" percorso="/social/" noindex descrizione="Grafiche pronte per Instagram." sommario="Si aggiornano da sole a ogni partita. Dal telefono tieni premuta l'immagine per salvarla.">
+<Testo posta={false} titolo="Grafiche per i social" h1="Grafiche per i social" percorso="/social/" noindex descrizione="Grafiche pronte per Instagram." sommario="Si aggiornano da sole a ogni partita. Dal telefono tieni premuta l'immagine per salvarla.">
 {grafiche.map((g) => <section><h2>{g.tipo === 'prima' ? 'Prima di' : 'Dopo'} {nome(g.p)}</h2><p><img src={`/social/${g.id}.png`} width="1080" height="1350" alt={`Grafica ${nome(g.p)}`} loading="lazy" style="width:100%;max-width:420px;height:auto" /></p><p class="testo-social" style="white-space:pre-line">{g.testo}</p><p><button type="button" class="copia" style="min-height:44px;padding:0 18px;border:1px solid currentColor;background:none;color:inherit;font:inherit;cursor:pointer">Copia il testo</button></p></section>)}
 <script>document.querySelectorAll<HTMLButtonElement>('.copia').forEach((b) => b.addEventListener('click', async () => { const t = b.closest('section')!.querySelector<HTMLElement>('.testo-social')!.innerText; try { await navigator.clipboard.writeText(t); b.textContent = 'Testo copiato'; } catch { b.textContent = 'Tieni premuto il testo per copiarlo'; } }));</script>
 </Testo>

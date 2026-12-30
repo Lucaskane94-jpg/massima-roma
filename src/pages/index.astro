@@ -1,5 +1,5 @@
 ---
-import Base from '../layouts/Base.astro'; import Segui from '../components/Segui.astro'; import Newsletter from '../components/Newsletter.astro'; import Notizia from '../components/Notizia.astro'; import Lungo from '../components/Lungo.astro'; import Gara from '../components/Gara.astro'; import Figurina from '../components/Figurina.astro';
+import Base from '../layouts/Base.astro'; import Segui from '../components/Segui.astro'; import Newsletter from '../components/Newsletter.astro'; import Notizia from '../components/Notizia.astro'; import Lungo from '../components/Lungo.astro'; import Gara from '../components/Gara.astro'; import Campo from '../components/Campo.astro'; import Figurina from '../components/Figurina.astro';
 import { D, SITO, articoli, giocate, future, COMP, nome, vinta, avv, giornoLungo, giornoCorto, ora, evento, TEAM, marcatori, dec } from '../lib/dati';
 const ogni = await articoli(), tutti = ogni.filter((a) => a.data.categoria !== 'approfondimenti'), fondo = ogni.filter((a) => a.data.categoria === 'approfondimenti').slice(0, 2);
 const pros = future.find((p) => new Date(p.data).getTime() > Date.now() - 3 * 36e5), pezzo = pros && tutti.find((a) => a.data.partita === pros.slug && ['presentazione', 'diretta'].includes(a.data.tipo || '')), dopo = future.filter((p) => p !== pros && p.confermata);
@@ -9,27 +9,34 @@ const sa = D.classifiche.serieA, io = sa.findIndex((r: any) => r.breve === 'Maxi
 const marg = (p: any) => (p.inCasa ? 1 : -1) * (p.punti[0] - p.punti[1]), maxM = Math.max(...giocate.map((p) => Math.abs(marg(p)))), v = giocate.filter(vinta).length;
 const strip = [...giocate.slice(-4), ...(pros ? [pros] : []), ...dopo.slice(0, 2)];
 ---
-<Base titolo="Parquet Capitale: il sito di chi tifa Maxima Roma" descrizione={SITO.descrizione} schema={[TEAM, ...(pros ? [evento(pros, Astro.site!)] : [])]}>
+<Base titolo="Parquet Capitale: il sito di chi tifa Maxima Roma" descrizione={SITO.descrizione} schema={[TEAM, ...(pros ? [evento(pros, Astro.site!)] : [])]} modulo>
 <h1 class="salta">Parquet Capitale, notizie sulla Maxima Roma basket</h1>
-<div class="tabellone"><div class="largo scorri"><ol>{strip.map((p) => <li class={p === pros ? 'pross' : ''}><a href={`/partite/${p.slug}/`}><span class="q">{p === pros ? 'Prossima' : giornoCorto(p.data)}, {COMP[p.comp]}</span>{[p.casa, p.ospite].map((s: any, k: number) => <span class:list={['s', { w: p.finita && p.punti[k] > p.punti[1 - k] }]}><span>{s.breve}</span><span class="num">{p.finita ? p.punti[k] : k === 0 ? ora(p.data) : ''}</span></span>)}</a></li>)}</ol></div></div>
+{pros ? <Campo p={pros}>
+  <div class="quando"><h2>La prossima partita</h2><p class="maiu"><b>{giornoLungo(pros.data)} alle {ora(pros.data)}</b>{pros.palazzo && `, ${pros.palazzo}`}.</p><p>{COMP[pros.comp]}, {pros.giornata}ª giornata.{pros.tv.length > 0 && ` In TV su ${pros.tv.join(' e ')}.`}</p></div>
+  <p class="conto num" data-inizio={pros.data}></p>
+  <p class="az">{pezzo && <a class="pieno" href={`/articoli/${pezzo.id}/`}>{pezzo.data.tipo === 'diretta' ? 'Segui la diretta' : 'Dove vederla'}</a>}<a class="vuoto" href={`/partite/${pros.slug}/`}>Scheda partita</a></p></Campo> : giocate.length > 0 && <Campo p={giocate.at(-1)}><p class="az"><a class="pieno" href={`/partite/${giocate.at(-1).slug}/`}>Tabellino</a></p></Campo>}
+<div class="tabellone"><div class="largo scorri" tabindex="0" role="region" aria-label="Ultimi risultati e prossime partite"><ol>{strip.map((p) => <li class={p === pros ? 'pross' : p.finita ? (vinta(p) ? 'vinta' : 'persa') : 'futura'}><a href={`/partite/${p.slug}/`}><span class="q">{p === pros ? 'Prossima' : giornoCorto(p.data)}, {COMP[p.comp]}</span>{[p.casa, p.ospite].map((s: any, k: number) => <span class:list={['s', { w: p.finita && p.punti[k] > p.punti[1 - k] }]}><span>{s.breve}</span><span class="num">{p.finita ? p.punti[k] : k === 0 ? ora(p.data) : ''}</span></span>)}</a></li>)}</ol></div></div>
 <div class="largo">
 <div class="prima">
-  <div class="lato">{art.slice(1, 4).map((a) => <Notizia a={a} stile="testo" />)}</div>
-  <div class="centro">{art[0] && <Notizia a={art[0]} stile="apre" subito />}<Segui posto="home" /></div>
-  <div class="colonna">
-    {pros && <div class="sfida"><h2 class="cap">La prossima partita</h2><b>{nome(pros)}</b><p class="maiu">{giornoLungo(pros.data)} alle {ora(pros.data)}, {pros.palazzo}. {COMP[pros.comp]}, {pros.giornata}ª giornata.</p>{pros.tv.length > 0 && <p>In TV su {pros.tv.join(' e ')}.</p>}<p class="conto num" data-inizio={pros.data}></p><p class="az">{pezzo && <a href={`/articoli/${pezzo.id}/`}>{pezzo.data.tipo === 'diretta' ? 'Segui la diretta' : 'Dove vederla'}</a>}<a href={`/partite/${pros.slug}/`}>Scheda partita</a></p></div>}
-    <div><h2 class="cap">Serie A</h2><table><tbody>{sa.slice(da, da + 6).map((r: any) => <tr class={r.breve === 'Maxima Roma' ? 'noi' : ''}><td>{r.pos}</td><td class="sx">{r.breve}</td><td>{r.pt}</td></tr>)}</tbody></table><p style="margin-top:10px"><a class="vai" style="font-size:14.5px;font-weight:600" href="/classifica/">Classifiche complete</a></p></div>
-  </div>
+  <div class="centro">{art[0] && <Notizia a={art[0]} stile="apre" subito />}</div>
+  <div class="lato">{art.slice(1, 4).map((a) => <Notizia a={a} stile="riga" />)}</div>
 </div>
-<Newsletter />
-{fondo.length > 0 && <section class="sezione"><div class="capo"><h2>Approfondimenti</h2><a class="vai" href="/approfondimenti/">Vedi tutti</a></div>{fondo.map((a) => <Lungo a={a} />)}</section>}
-{art.length > 4 && <section class="sezione"><div class="capo"><h2>Altre notizie</h2><a class="vai" href="/notizie/">Tutte le notizie</a></div><div class="tre">{art.slice(4, 7).map((a) => <Notizia a={a} />)}</div></section>}
+<div class="inviti"><Newsletter /><Segui posto="home" /></div>
+{fondo.length > 0 && <section class="sezione"><div class="capo"><h2>Approfondimenti</h2><a class="vai" href="/approfondimenti/">Vedi tutti</a></div><div class="storie">{fondo.map((a) => <Lungo a={a} />)}</div></section>}
+</div>
+<section class="stagione"><div class="largo">
+  <div class="capo"><h2>{v} vittorie e {giocate.length - v} sconfitte</h2><a class="vai" href="/partite/">Tutti i risultati</a></div><p class="capt">Lo scarto di ogni partita della stagione, dalla prima all'ultima. Tocca una barra per aprire il tabellino.</p>
+  <div class="barre">{giocate.map((p) => <a href={`/partite/${p.slug}/`} class={vinta(p) ? 'v' : 'p'} title={`${nome(p)} ${p.punti.join('-')}`} aria-label={`${nome(p)} ${p.punti.join('-')}`}><i style={`--h:${Math.max(0.03, Math.abs(marg(p)) / maxM).toFixed(2)}`}><b class="num">{Math.abs(marg(p))}</b></i></a>)}</div><p class="leg"><span><i />Vittorie</span><span><i class="g" />Sconfitte</span></p>
+</div></section>
+<div class="largo">
 <section class="sezione"><div class="duecol">
-  <div><div class="capo"><h2>{v} vittorie e {giocate.length - v} sconfitte</h2></div><p class="capt">Lo scarto di ogni partita della stagione, dalla prima all'ultima. Tocca una barra per aprire il tabellino.</p>
-    <div class="barre">{giocate.map((p) => <a href={`/partite/${p.slug}/`} class={vinta(p) ? 'v' : 'p'} title={`${nome(p)} ${p.punti.join('-')}`} aria-label={`${nome(p)} ${p.punti.join('-')}`}><i style={`height:${Math.max(3, Math.round((Math.abs(marg(p)) / maxM) * 100))}%`} /></a>)}</div><p class="leg"><span><i />Vittorie</span><span><i class="g" />Sconfitte</span></p></div>
+  <div><div class="capo"><h2>Serie A</h2><a class="vai" href="/classifica/">Classifiche complete</a></div><table><thead><tr><th>#</th><th class="sx">Squadra</th><th>Punti</th></tr></thead><tbody>{sa.slice(da, da + 6).map((r: any) => <tr class={r.breve === 'Maxima Roma' ? 'noi' : ''}><td>{r.pos}</td><td class="sx">{r.breve}</td><td>{r.pt}</td></tr>)}</tbody></table></div>
   <div><div class="capo"><h2>EuroCup, girone {ec.gruppo}</h2></div><table><thead><tr><th>#</th><th class="sx">Squadra</th><th>Vinte</th><th>Perse</th></tr></thead><tbody>{ec.righe.map((r: any) => <tr class:list={[{ noi: r.breve === 'Maxima Roma', soglia: r.pos === 5 }]}><td>{r.pos}</td><td class="sx">{r.breve}</td><td>{r.v}</td><td>{r.p}</td></tr>)}</tbody></table><p class="capt" style="margin-top:10px">Le prime quattro passano agli ottavi.</p></div>
 </div></section>
-<section class="sezione"><div class="capo"><h2>I migliori marcatori</h2><a class="vai" href="/squadra/">Tutta la squadra</a></div><div class="rosa cinque">{marcatori.slice(0, 6).map((g: any) => <Figurina g={g} />)}</div></section>
+{art.length > 4 && <section class="sezione"><div class="capo"><h2>Altre notizie</h2><a class="vai" href="/notizie/">Tutte le notizie</a></div><div class="tre">{art.slice(4, 7).map((a) => <Notizia a={a} />)}</div></section>}
+</div>
+<section class="arcata"><div class="largo"><div class="capo"><h2>I migliori marcatori</h2><a class="vai" href="/squadra/">Tutta la squadra</a></div><div class="rosa cinque">{marcatori.slice(0, 6).map((g: any) => <Figurina g={g} />)}</div></div></section>
+<div class="largo">
 <section class="sezione"><div class="capo"><h2>In calendario</h2><a class="vai" href="/partite/">Calendario completo</a></div>{dopo.slice(0, 5).map((p) => <Gara p={p} />)}</section>
 </div>
 <script>

@@ -1,0 +1,6 @@
+---
+// Il logo 3D: di fronte è una P, di lato una C (sorgente in scripts/logo3d.py). Fermo è una sola immagine leggera.
+// gira: 'testata' ruota al primo arrivo, al passaggio del mouse e al focus; 'scorri' segue anche lo scorrimento; 'piede' è quello grande.
+const { gira = 'testata', lato = 56, grande = false } = Astro.props, f = grande ? 'pc-grande' : 'pc';
+---
+<span class="pc" data-gira={gira} data-foto={`/logo/${f}-giro.webp`} style={`--l:${lato}px`}><img src={`/logo/${f}.webp`} width={lato} height={lato} alt="" loading={grande ? 'lazy' : undefined} decoding="async" /></span>

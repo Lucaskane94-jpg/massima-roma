@@ -3,7 +3,7 @@ import Testo from '../layouts/Testo.astro'; import { SITO } from '../lib/dati'; 
 // Se cambiano strumenti, tempi o contatto, aggiorna anche questa data.
 const AGGIORNATA = '30 dicembre 2026';
 ---
-<Testo titolo="Privacy e cookie" h1="Informativa privacy e cookie" percorso="/privacy/" noindex descrizione="Chi gestisce Parquet Capitale, quali dati raccoglie e come scegliere." sommario={`Ultimo aggiornamento: ${AGGIORNATA}`}>
+<Testo posta={false} titolo="Privacy e cookie" h1="Informativa privacy e cookie" percorso="/privacy/" noindex descrizione="Chi gestisce Parquet Capitale, quali dati raccoglie e come scegliere." sommario={`Ultimo aggiornamento: ${AGGIORNATA}`}>
 <p><strong>Parquet Capitale conta le visite solo se accetti. Non mostra pubblicità, non crea profili e non chiede di registrarti.</strong></p>
 <h2>Chi è il titolare</h2>
 <p>Il titolare del trattamento è Gianmarco Monaco, che cura Parquet Capitale. Puoi contattarlo dal suo sito, <a href="https://www.gianmarcomonaco.org/">gianmarcomonaco.org</a>.</p>

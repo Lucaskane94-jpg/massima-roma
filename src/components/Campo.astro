@@ -1,0 +1,19 @@
+---
+// La partita disegnata sul campo visto dall'alto. Prima di giocare: i nomi sul parquet e la classifica nelle aree. Dopo: il punteggio.
+// L'area con la lunetta ha la forma di un arco romano: è il segno che torna nelle figurine dei giocatori.
+import { D, COMP, ora } from '../lib/dati';
+const { p, titolo = 'p' } = Astro.props, fin = p.finita && p.verificata, H = titolo;
+const lista: any[] = p.comp === 'eurocup' ? D.classifiche.eurocup.righe : D.classifiche.serieA, posto = (s: any) => lista.find((r) => r.breve === s.breve)?.pos;
+const lungo = Math.max(...[p.casa, p.ospite].flatMap((s: any) => s.breve.split(' ')).map((x: string) => x.length));
+const intero = Math.max(p.casa.breve.length, p.ospite.breve.length);
+const S = [{ s: p.casa, k: 0, c: 'casa' }, { s: p.ospite, k: 1, c: 'ospite' }];
+---
+<section class:list={['campo', fin ? 'finita' : 'attesa']} style={`--n:${Math.max(lungo, 6)};--m:${Math.max(intero, 9)}`} aria-label={titolo === 'h1' ? undefined : 'La prossima partita sul campo'}>
+  <div class="gioco">
+    <div class="linee" aria-hidden="true"><i class="tre-a"></i><i class="tre-b"></i><i class="mezz"></i><i class="cerchio"></i><i class="area a"></i><i class="area b"></i></div>
+    <H class="squadre"><span class="sq casa">{p.casa.breve}</span><span class="tr">-</span><span class="sq ospite">{p.ospite.breve}</span>{fin && <> <span class="num punti"><span class:list={['pt casa', { w: p.punti[0] > p.punti[1] }]}>{p.punti[0]}</span><span class="tr">-</span><span class:list={['pt ospite', { w: p.punti[1] > p.punti[0] }]}>{p.punti[1]}</span></span></>}</H>
+    {!fin && S.map(({ s, c }) => posto(s) && <p class:list={['posto', c]}><b>{posto(s)}ª</b><span>in {COMP[p.comp]}</span></p>)}
+    <p class="palla num">{fin ? <span>Finale</span> : p.confermata ? ora(p.data) : "?"}</p>
+  </div>
+  <div class="largo bordo"><slot /></div>
+</section>

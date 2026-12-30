@@ -1,4 +1,4 @@
 ---
-import Base from './Base.astro'; const { titolo, h1, descrizione, sommario, percorso, noindex, schema } = Astro.props;
+import Base from './Base.astro'; import Newsletter from '../components/Newsletter.astro'; const { titolo, h1, descrizione, sommario, percorso, noindex, schema, posta = true } = Astro.props;
 ---
-<Base titolo={titolo} descrizione={descrizione} briciole={[[h1, percorso]]} noindex={noindex} schema={schema}><div class="art"><header class="testo-art"><h1>{h1}</h1><p class="somm">{sommario}</p></header><div class="corpo"><slot /></div></div></Base>
+<Base titolo={titolo} descrizione={descrizione} briciole={[[h1, percorso]]} noindex={noindex} modulo={posta} schema={schema}><div class="art"><header class="testo-art"><h1>{h1}</h1><p class="somm">{sommario}</p></header><div class="corpo"><slot /></div>{posta && <Newsletter />}</div></Base>

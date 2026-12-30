@@ -74,3 +74,11 @@ export const evento = (p: any, site: URL) => ({
   homeTeam: { '@type': 'SportsTeam', name: p.casa.nome }, awayTeam: { '@type': 'SportsTeam', name: p.ospite.nome },
   ...(p.palazzo ? { location: { '@type': 'Place', name: p.palazzo, address: LUOGHI[p.palazzo] ? { '@type': 'PostalAddress', ...LUOGHI[p.palazzo] } : p.palazzo } } : {}),
 });
+/** Leggi anche: prima gli articoli della stessa partita, poi la vigilia della prossima, la stessa categoria, gli approfondimenti. Mai le vigilie di partite già finite. */
+export function correlati(a: any, t: any[]): any[] {
+  const partita = (b: any) => b.data.partita || partite.find((p) => /-(probabili-formazioni|pronostico|analisi)/.test(b.id) && p.slug.startsWith(`${b.id.split(/-(?:probabili-formazioni|pronostico|analisi)/)[0]}-`))?.slug || '';
+  const vigilia = (b: any) => b.data.tipo === 'presentazione' || /-(probabili-formazioni|pronostico)/.test(b.id), chiusa = (b: any) => partite.find((p) => p.slug === partita(b))?.finita;
+  const l = t.filter((b) => b.id !== a.id && !(vigilia(b) && chiusa(b))), qui = partita(a);
+  const giri = [(b: any) => qui && partita(b) === qui, vigilia, (b: any) => b.data.categoria === a.data.categoria, (b: any) => b.data.categoria === 'approfondimenti', () => true];
+  return [...new Set(giri.flatMap((g, i) => (i === 1 ? l.filter(g).slice(-1) : l.filter(g))))].slice(0, 3);
+}
