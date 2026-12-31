@@ -4,7 +4,7 @@ const { id, versione } = Astro.props;
 ---
 <div class="ai-su" data-id={id} data-v={versione}>
   <button type="button" aria-expanded="false" aria-controls="ai-breve">Riassumi in 3 punti</button>
-  <div class="ai-breve" id="ai-breve" aria-live="polite" hidden><div class="ai-a"></div><p class="ai-nota">Riassunto scritto da un'intelligenza artificiale, può contenere errori.</p></div>
+  <div class="ai-breve" id="ai-breve" aria-live="polite" hidden><div class="ai-a"></div><p class="ai-nota">Riassunto scritto da un'intelligenza artificiale, può contenere errori. Funzione AI realizzata da <a href="https://www.gianmarcomonaco.org/" rel="noopener">Gianmarco Monaco</a>.</p></div>
 </div>
 <script>
   import { mostra, ERRORE } from '../lib/risposta';
