@@ -4,6 +4,7 @@ const { id, versione } = Astro.props;
 ---
 <div class="ai-su" data-id={id} data-v={versione}>
   <button type="button" aria-expanded="false" aria-controls="ai-breve">Riassumi in 3 punti</button>
+  <p class="ai-firma">Funzione AI realizzata da <a href="https://www.gianmarcomonaco.org/" rel="noopener">Gianmarco Monaco</a></p>
   <div class="ai-breve" id="ai-breve" aria-live="polite" hidden><div class="ai-a"></div><p class="ai-nota">Riassunto scritto da un'intelligenza artificiale, può contenere errori. Funzione AI realizzata da <a href="https://www.gianmarcomonaco.org/" rel="noopener">Gianmarco Monaco</a>.</p></div>
 </div>
 <script>
@@ -20,3 +21,9 @@ const { id, versione } = Astro.props;
     });
   }
 </script>
+<style>
+  /* A riassunto aperto la firma è già nella nota del riquadro. */
+  .ai-firma{margin:8px 0 0;font-size:12.5px;line-height:1.4;color:var(--sec)}
+  .ai-firma a{text-decoration:underline;text-underline-offset:2px}
+  button[aria-expanded="true"] + .ai-firma{display:none}
+</style>
