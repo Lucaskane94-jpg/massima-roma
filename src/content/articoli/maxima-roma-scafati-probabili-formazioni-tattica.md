@@ -6,7 +6,7 @@ sommario: >-
   I probabili quintetti, i dubbi e le tre chiavi della gara delle 20:30.
 categoria: serie-a
 data: 2027-01-02T08:42:45Z
-aggiornato: 2027-01-02T08:42:45Z
+aggiornato: 2027-01-02T08:57:23Z
 bozza: false
 grafico:
   - voce: Primo quarto
@@ -25,6 +25,10 @@ fonti:
     link: https://www.legabasket.it/news/140473/preview-maxima-roma-scafati
   - nome: Sportando
     link: https://sportando.basketball/maxima-roma-verso-scafati-aaron-holiday-guida-lassalto-alla-final-eight/
+  - nome: Pianeta Basket, gli assenti
+    link: https://www.pianetabasket.com/legabasket-serie-a/live-maxima-roma-vs-scafati-basket-preview-dove-in-tv-diretta
+  - nome: Sportando, l'infortunio di Offurum
+    link: https://sportando.basketball/scafati-basket-mezie-offurum-esce-per-infortunio-contro-reggio-emilia/
   - nome: Pianeta Basket, Cotelli alla vigilia
     link: https://news.google.com/rss/articles/CBMizgFBVV95cUxOd0ppanMtWDdERFp2bXRhMWo4TGU5d052S01TNlQwQmxaT1ZCVXY0ZnE4OUlFMW9TUzRwVkJ0blc4QksyanoyakNPQ0E1MEs5bVNMVExOOXFhOGo0Y2FENlkzVWQ1bmprVWlINkNEaFlYUUFhWDZkSUpWRXVxaXlpbF9HR2xGQXJHcnpEei1YVXZoYlVEdGEyMnJacC1VUW45d25KUUV0OUtPWjM0WnlyR3hfdXlsanNDQ3NZZ2pLMHlEVE01V0ZDRFBqbFU2QQ?oc=5
 tipo: approfondimento
@@ -35,7 +39,7 @@ automatico: false
 ## Gli assenti
 
 - **Maxima Roma:** fuori [Brynton Lemar](/squadra/brynton-lemar/), infortunato. [Matt Ryan](/squadra/matt-ryan/) è recuperato secondo Sportando e martedì in EuroCup ha segnato 11 punti. In campionato però non gioca dal 4 ottobre: non ci sono conferme sulla sua presenza.
-- **Scafati:** non abbiamo trovato conferme su assenze o rientri. Dai tabellini, Brandon Johnson non ha giocato il 27 dicembre contro Reggio Emilia e Ze'Rik Onyema non gioca dal 22 novembre. Mezie Offurum, sempre contro Reggio Emilia, è rimasto in campo solo sei minuti.
+- **Scafati:** fuori Mezie Offurum, 11,7 punti di media. Secondo Pianeta Basket ha una lesione alla caviglia: era uscito nel primo quarto contro Reggio Emilia. Su altri due giocatori non abbiamo trovato conferme. Dai tabellini, Brandon Johnson non ha giocato quella partita e Ze'Rik Onyema non gioca dal 22 novembre.
 
 ## I probabili quintetti
 
@@ -43,11 +47,11 @@ automatico: false
 | ----------- | ---------------------------------- | ------- |
 | Playmaker | [Moon](/squadra/xavier-moon/) | Moore |
 | Guardia | [Holiday](/squadra/aaron-holiday/) | Mascolo |
-| Ala piccola | [Wheatle](/squadra/carl-wheatle/) | Offurum |
+| Ala piccola | [Wheatle](/squadra/carl-wheatle/) | McGruder |
 | Ala grande | [Tyson](/squadra/hunter-tyson/) | Amzil |
 | Centro | [Bilan](/squadra/miro-bilan/) | Bellamy |
 
-Roma è partita con questi cinque nelle **ultime otto giornate**. Per Scafati riproponiamo il quintetto dell'ultima gara, il settimo diverso in 13 partite. Se Johnson torna, può cambiare. I ruoli dei campani sono indicativi.
+Roma è partita con questi cinque nelle **ultime otto giornate**. Per Scafati è un'ipotesi: partiamo dal quintetto dell'ultima gara, con McGruder al posto di Offurum. Se Johnson torna, può cambiare. I ruoli dei campani sono indicativi.
 
 ## Chiave 1: i primi dieci minuti
 
@@ -79,7 +83,7 @@ Il secondo compito è non lasciare liberi i tiratori. Contro Reggio Emilia i pas
 | McGruder e Amzil | 11 su 15 | 73,3% |
 | Tutti gli altri | 5 su 20 | 25,0% |
 
-Rodney McGruder ha chiuso con 31 punti partendo dalla panchina. Moustapha Amzil, alla prima gara con Scafati, ne ha fatti 20 con 8 rimbalzi. Su di lui c'è una sola partita da studiare.
+Rodney McGruder ha chiuso con 31 punti partendo dalla panchina, in 33 minuti. Moustapha Amzil, alla prima gara con Scafati, ne ha fatti 20 con 8 rimbalzi. Su di lui c'è una sola partita da studiare.
 
 ## Che partita aspettarsi
 
