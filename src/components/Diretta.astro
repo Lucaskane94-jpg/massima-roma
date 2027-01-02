@@ -2,7 +2,7 @@
 // Tabellone della diretta: il browser legge /api/diretta ogni 15 secondi. Senza JavaScript resta la cronaca scritta per quarti.
 const { p } = Astro.props;
 ---
-<section class="diretta" data-id={p.id} data-casa={p.casa.breve} data-ospite={p.ospite.breve} aria-label="Punteggio in diretta">
+<section class="diretta" data-id={p.id} data-inizio={+new Date(p.data)} data-casa={p.casa.breve} data-ospite={p.ospite.breve} aria-label="Punteggio in diretta">
   <p class="d-stato" aria-live="polite"><span data-stato>In attesa della palla a due</span></p>
   <table class="d-punti"><thead><tr data-testa><th scope="col">Squadra</th><th scope="col">Punti</th></tr></thead>
     <tbody><tr data-riga="0"><th scope="row">{p.casa.breve}</th><td class="d-tot">0</td></tr><tr data-riga="1"><th scope="row">{p.ospite.breve}</th><td class="d-tot">0</td></tr></tbody></table>
@@ -24,7 +24,8 @@ const { p } = Astro.props;
       $('[data-azioni]').replaceChildren(...s.azioni.map((a: any) => { const l = document.createElement('li'); l.append(crea('span', `${a.q <= 4 ? `${a.q}°` : 'TS'} ${a.t}`), crea('b', a.pt.join('-')), crea('span', `${a.testo[0].toUpperCase()}${a.testo.slice(1)}${a.g ? `, ${a.g}` : ''}${a.lato ? ` (${nomi[a.lato === 'casa' ? 0 : 1]})` : ''}`)); return l; }));
     };
     const leggi = async () => {
-      if (document.hidden) return;
+      // /api/diretta risponde da un'ora prima della palla a due: fino ad allora si aspetta e basta.
+      if (document.hidden || Date.now() < Number(el.dataset.inizio) - 35e5) return;
       try {
         if (chiusa) { const h = await (await fetch(location.pathname, { cache: 'no-store' })).text(); if (!h.includes('class="diretta')) location.reload(); return; }
         const r = await fetch(`/api/diretta/?id=${el.dataset.id}`); if (!r.ok) throw 0; const s = await r.json(); errori = 0; if (!s.attesa) { disegna(s); chiusa = s.finita; }
